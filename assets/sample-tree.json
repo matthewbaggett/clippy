@@ -1,0 +1,43 @@
+{
+  "title": "Release",
+  "start": "hi",
+  "nodes": {
+    "hi": {
+      "text": "Hi! The build is green. Want help shipping it?",
+      "mood": "happy",
+      "next": "env"
+    },
+    "env": {
+      "text": "Where should it go?",
+      "choices": [
+        {
+          "label": "Staging",
+          "value": "staging",
+          "next": "who"
+        },
+        {
+          "label": "Production",
+          "value": "prod",
+          "next": "sure"
+        }
+      ]
+    },
+    "sure": {
+      "text": "Production touches real users. Sure?",
+      "mood": "alert",
+      "yes": "who",
+      "no": "env"
+    },
+    "who": {
+      "text": "Who is shipping this?",
+      "var": "name",
+      "placeholder": "Your name",
+      "next": "bye"
+    },
+    "bye": {
+      "type": "end",
+      "mood": "happy",
+      "text": "Done, {{name}}. I will watch the rollout."
+    }
+  }
+}

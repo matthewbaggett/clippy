@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | Clippy</title>
+
+
+<meta name="description" content="Clippy is a small animated helper. It sits at the edge of your screen and talks to you in a balloon. Any program can make it appear, say something, ask a...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Overview | Clippy">
+<meta property="og:description" content="Clippy is a small animated helper. It sits at the edge of your screen and talks to you in a balloon. Any program can make it appear, say something, ask a...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Overview | Clippy">
+<meta name="twitter:description" content="Clippy is a small animated helper. It sits at the edge of your screen and talks to you in a balloon. Any program can make it appear, say something, ask a...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html" aria-current="page">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Start</p>
+    <h1 class="doc-title">Overview</h1>
+    <div class="prose">
+<h1 id="clippy">Clippy</h1>
+<p>Clippy is a small animated helper. It sits at the edge of your screen and talks to you in a
+balloon. Any program can make it appear, say something, ask a question, or walk you through
+a decision tree.</p>
+<p><img src="img/hero.png" alt="Clippy and its balloons"></p>
+<p>The helper has three parts. They share one core.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What you get</th>
+<th>Where it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The core</td>
+<td>Go code with no operating system calls. It holds the animation, the balloons, the trees, and the settings. It draws each frame.</td>
+<td>Everywhere</td>
+</tr>
+<tr>
+<td>The desktop binary</td>
+<td>One program, <code>clippy</code>. It's both the daemon and the client.</td>
+<td>macOS, Linux, and Windows</td>
+</tr>
+<tr>
+<td>The browser library</td>
+<td>The same core, built as WebAssembly, with a small JavaScript wrapper.</td>
+<td>Any modern browser</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-it-can-do">What it can do</h2>
+<ul>
+<li>Show a message in a balloon, with a mood that picks the animation.</li>
+<li>Ask a question. The user answers with a line of text, with up to four buttons, or with yes or no.</li>
+<li>Walk the user through a decision tree that you write as plain JSON.</li>
+<li>Run on the desktop, driven by any process that can write to a socket.</li>
+<li>Run in a web page, driven by a script.</li>
+<li>Offer a right-click menu and a settings panel, both drawn by the core.</li>
+<li>Play idle animations while you work, and fall asleep when you leave it alone.</li>
+<li>Ask the user a question when they select Clippy, and hand the answer to your code.</li>
+</ul>
+<h2 id="balloons">Balloons</h2>
+<p>A message, a question with buttons, a yes or no question, and a text question look like this.</p>
+<p><img src="img/balloon-say.png" alt="A message balloon"></p>
+<p><img src="img/balloon-buttons.png" alt="A question with four buttons"></p>
+<p><img src="img/balloon-yesno.png" alt="A yes or no question"></p>
+<p><img src="img/balloon-input.png" alt="A text question"></p>
+<h2 id="the-built-in-character">The built-in character</h2>
+<p>Clippy is the default character wherever the art is present. The core also ships one original
+character, Pip, as the fallback, in three colours. Code draws Pip, so it needs no
+image files. Its bulb shows the mood.</p>
+<p><img src="img/pip-states.png" alt="Pip in each of its states"></p>
+<p>The core can also play characters from the Clippy.JS format. That's how you use the original
+Office characters. The art is never part of this repository. See <a href="characters.html">Characters</a>.</p>
+<h2 id="a-decision-tree-in-action">A decision tree in action</h2>
+<p><img src="img/tree-walk.gif" alt="A decision tree, step by step"></p>
+<p>The tree behind this picture is in <a href="decision-trees.html">Decision trees</a>.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li>To start, read <a href="getting-started.html">Getting started</a>.</li>
+<li>To see how the parts fit, read <a href="architecture.html">Architecture</a>.</li>
+<li>To drive Clippy from a shell or a script, read <a href="desktop.html">The desktop binary</a>.</li>
+<li>To script it in a page, read <a href="browser.html">Clippy in the browser</a>.</li>
+<li>To write a tree, read <a href="decision-trees.html">Decision trees</a>.</li>
+<li>To write a client in another language, read <a href="protocol.html">Wire protocol</a>.</li>
+<li>Read <a href="building.html">Building and testing</a> for the build and the tests.</li>
+</ul>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <span></span>
+      <a class="next" href="getting-started.html"><span>Next</span>Getting started</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#what-it-can-do">What it can do</a></li><li class="l2"><a href="#balloons">Balloons</a></li><li class="l2"><a href="#the-built-in-character">The built-in character</a></li><li class="l2"><a href="#a-decision-tree-in-action">A decision tree in action</a></li><li class="l2"><a href="#where-to-go-next">Where to go next</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

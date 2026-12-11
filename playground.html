@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground | Clippy</title>
+
+
+<meta name="description" content="Clippy is a small animated helper. One Go core runs as a desktop daemon and as a WebAssembly library.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Playground | Clippy">
+<meta property="og:description" content="Clippy is a small animated helper. One Go core runs as a desktop daemon and as a WebAssembly library.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Playground | Clippy">
+<meta name="twitter:description" content="Clippy is a small animated helper. One Go core runs as a desktop daemon and as a WebAssembly library.">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-playground">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html">Docs</a>
+      <a href="playground.html" aria-current="page">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<section class="pg">
+  <div class="pg-head">
+    <h1>Playground</h1>
+    <p>Run a script or a decision tree on the real core. It runs as WebAssembly in this tab. Nothing leaves your browser.</p>
+  </div>
+
+  <div class="pg-grid">
+    <div class="pane">
+      <div class="pane-head">
+        <h2>Script</h2>
+        <label class="sel">Example
+          <select id="example" aria-label="Example script">
+            <option value="ex-hello">Hello</option>
+            <option value="ex-ask">Ask and branch</option>
+            <option value="ex-moods">Moods</option>
+            <option value="ex-voice">Babble voice</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="script" class="code" spellcheck="false" aria-label="Script" rows="16"></textarea>
+      <p class="hint">The script is async. It gets <code>clippy</code>, <code>sleep</code>, and <code>log</code>.</p>
+      <div class="row">
+        <button class="btn primary" type="button" id="run-script">Run script</button>
+        <button class="btn" type="button" id="stop">Stop and dismiss</button>
+        <button class="btn ghost" type="button" id="toggle">Show or hide</button>
+      </div>
+    </div>
+
+    <div class="pane">
+      <div class="pane-head">
+        <h2>Decision tree</h2>
+        <span class="status" id="tree-status" aria-live="polite"></span>
+      </div>
+      <textarea id="tree" class="code" spellcheck="false" aria-label="Decision tree as JSON" rows="16">{
+  &#34;title&#34;: &#34;Release&#34;,
+  &#34;start&#34;: &#34;hi&#34;,
+  &#34;nodes&#34;: {
+    &#34;hi&#34;: {
+      &#34;text&#34;: &#34;Hi! The build is green. Want help shipping it?&#34;,
+      &#34;mood&#34;: &#34;happy&#34;,
+      &#34;next&#34;: &#34;env&#34;
+    },
+    &#34;env&#34;: {
+      &#34;text&#34;: &#34;Where should it go?&#34;,
+      &#34;choices&#34;: [
+        {
+          &#34;label&#34;: &#34;Staging&#34;,
+          &#34;value&#34;: &#34;staging&#34;,
+          &#34;next&#34;: &#34;who&#34;
+        },
+        {
+          &#34;label&#34;: &#34;Production&#34;,
+          &#34;value&#34;: &#34;prod&#34;,
+          &#34;next&#34;: &#34;sure&#34;
+        }
+      ]
+    },
+    &#34;sure&#34;: {
+      &#34;text&#34;: &#34;Production touches real users. Sure?&#34;,
+      &#34;mood&#34;: &#34;alert&#34;,
+      &#34;yes&#34;: &#34;who&#34;,
+      &#34;no&#34;: &#34;env&#34;
+    },
+    &#34;who&#34;: {
+      &#34;text&#34;: &#34;Who is shipping this?&#34;,
+      &#34;var&#34;: &#34;name&#34;,
+      &#34;placeholder&#34;: &#34;Your name&#34;,
+      &#34;next&#34;: &#34;bye&#34;
+    },
+    &#34;bye&#34;: {
+      &#34;type&#34;: &#34;end&#34;,
+      &#34;mood&#34;: &#34;happy&#34;,
+      &#34;text&#34;: &#34;Done, {{name}}. I will watch the rollout.&#34;
+    }
+  }
+}</textarea>
+      <p class="hint">A node has <code>text</code> and one of <code>next</code>, <code>choices</code>, <code>yes</code> and <code>no</code>, or <code>var</code>.</p>
+      <div class="row">
+        <button class="btn primary" type="button" id="run-tree">Run tree</button>
+        <button class="btn" type="button" id="check-tree">Check tree</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane policy">
+    <div class="pane-head">
+      <h2>Policy</h2>
+      <span class="status" id="policy-status" aria-live="polite"></span>
+    </div>
+    <p class="hint">A page decides what the user may change. Clear a box and Clippy follows at once. The code below makes the same choice in your own page.</p>
+    <div class="policy-grid">
+      <fieldset>
+        <legend>Settings in the panel</legend>
+        <label class="chk"><input type="checkbox" data-group="settings" value="character" checked> character</label>
+        <label class="chk"><input type="checkbox" data-group="settings" value="scale" checked> scale</label>
+        <label class="chk"><input type="checkbox" data-group="settings" value="opacity" checked> opacity</label>
+        <label class="chk"><input type="checkbox" data-group="settings" value="idle" checked> idle</label>
+        <label class="chk"><input type="checkbox" data-group="settings" value="balloonTime" checked> balloonTime</label>
+        <label class="chk"><input type="checkbox" data-group="settings" value="theme" checked> theme</label>
+        <label class="chk"><input type="checkbox" data-group="settings" value="quiet" checked> quiet</label>
+        <label class="chk"><input type="checkbox" data-group="settings" value="corner" checked> corner</label>
+      </fieldset>
+      <fieldset>
+        <legend>Right-click menu</legend>
+        <label class="chk"><input type="checkbox" data-group="menu" value="settings" checked> settings</label>
+        <label class="chk"><input type="checkbox" data-group="menu" value="animate" checked> animate</label>
+        <label class="chk"><input type="checkbox" data-group="menu" value="quiet" checked> quiet</label>
+        <label class="chk"><input type="checkbox" data-group="menu" value="hide" checked> hide</label>
+        <p class="hint small">The Settings item hides itself when no setting is left.</p>
+      </fieldset>
+      <fieldset>
+        <legend>Click on Clippy</legend>
+        <label class="chk"><input type="checkbox" id="p-click" checked> Open a text prompt</label>
+        <label class="field">Words of the prompt
+          <input type="text" id="p-click-text" value="What would you like to say?" autocomplete="off">
+        </label>
+        <p class="hint small">The text arrives in <code>onPrompt</code> and in the <code>prompt</code> event.</p>
+      </fieldset>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="open-menu">Open the menu</button>
+      <button class="btn" type="button" id="open-settings">Open the settings</button>
+      <button class="btn ghost" type="button" id="policy-reset">Allow everything</button>
+    </div>
+    <div class="pane-head code-head">
+      <h3>The options</h3>
+      <span id="policy-copy-slot"></span>
+    </div>
+    <pre id="policy-code" class="log" tabindex="0" aria-label="Options for Clippy.create"></pre>
+  </div>
+
+  <div class="pane out">
+    <div class="pane-head"><h2>Output</h2><button class="btn ghost small" type="button" id="clear">Clear</button></div>
+    <pre id="out" class="log" aria-live="polite">Press Run. Clippy appears at the bottom right.</pre>
+  </div>
+</section>
+
+<script type="text/plain" id="ex-hello">
+await clippy.show();
+await clippy.say("Hello! I run on a WebAssembly core.", { mood: "happy" });
+await clippy.say("Close me with the x, or wait.", { timeout: 3 });
+log("done");
+</script>
+<script type="text/plain" id="ex-ask">
+const ok = await clippy.yesNo("Do you want a short tour?");
+log("yes or no:", ok);
+if (ok === null) return;
+if (!ok) {
+  await clippy.say("No problem.", { mood: "sad", timeout: 3 });
+  return;
+}
+const topic = await clippy.choose("What first?", ["Balloons", "Trees", "Moods", "Quit"]);
+log("chosen:", topic);
+const answer = await clippy.ask("What is your name?", { kind: "text", placeholder: "Your name" });
+const name = answer && answer.text;
+log("name:", name);
+if (name) await clippy.say("Nice to meet you, " + name + ".", { mood: "wave" });
+</script>
+<script type="text/plain" id="ex-moods">
+for (const mood of ["happy", "alert", "sad", "think", "wave"]) {
+  await clippy.say("Mood: " + mood, { mood, timeout: 2.4 });
+}
+await clippy.play("Wave");
+log("done");
+</script>
+<script type="text/plain" id="ex-voice">
+clippy.voice(true);
+await clippy.say("Hello! [em]Listen[/em] to me babble...{p=500} beep.", { voice: "pip", personality: "pip", timeout: 6 });
+await clippy.say("Now in a [whisper]quiet[/whisper] robot voice.", { voice: "robot", personality: "robot", timeout: 6 });
+await clippy.say("And a villager, one sound for each syllable.", { voice: "villager", timeout: 6 });
+clippy.voice(false);
+log("done");
+</script>
+<script src="assets/playground.js" defer></script>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice and typing | Clippy</title>
+
+
+<meta name="description" content="Clippy can babble while it types. The voice is a stream of short blips, one for every second letter, in the style of a character that talks in a made-up...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Voice and typing | Clippy">
+<meta property="og:description" content="Clippy can babble while it types. The voice is a stream of short blips, one for every second letter, in the style of a character that talks in a made-up...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Voice and typing | Clippy">
+<meta name="twitter:description" content="Clippy can babble while it types. The voice is a stream of short blips, one for every second letter, in the style of a character that talks in a made-up...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html" aria-current="page">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Use</p>
+    <h1 class="doc-title">Voice and typing</h1>
+    <div class="prose">
+<h1 id="voice-and-typing">Voice and typing</h1>
+<p>Clippy can babble while it types. The voice is a stream of short blips, one for every second
+letter, in the style of a character that talks in a made-up language. The core makes the plan
+and the sound. It uses no recording. The voice is off by default.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>The core reads the text of a balloon. It removes the markup and applies the personality.</li>
+<li>It makes a plan: when each letter shows, and which letters get a blip.</li>
+<li>The same plan drives the typing and the sound, so the two never drift apart.</li>
+<li>The core sends a <code>speak</code> event with the blips. A host plays them.</li>
+</ol>
+<p>A blip is a short saw, pulse, or square tone through two band-pass filters. The filters give it
+a vowel colour. The pitch comes from a hash of the letter, on a pentatonic scale. The same text
+always sounds the same. A question mark bends the last blip up. A full stop lets the pitch fall.</p>
+<p>The desktop binary plays the blips with the <code>oto</code> library. The browser library plays them with
+WebAudio. Both call the same <code>core.Synthesize</code>, so the voice sounds the same everywhere.</p>
+<h2 id="turn-it-on">Turn it on</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings panel</td>
+<td>The Voice tab. Turn on <strong>Babble voice</strong>.</td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td><code>clippy config set voice=true</code></td>
+</tr>
+<tr>
+<td>Browser</td>
+<td><code>clippy.voice(true)</code>, called from a press handler</td>
+</tr>
+<tr>
+<td>One request</td>
+<td><code>&quot;voice&quot;: &quot;pip&quot;</code> in a JSON request, or on a tree node. <code>&quot;voice&quot;: &quot;off&quot;</code> mutes it.</td>
+</tr>
+</tbody>
+</table>
+<p>A browser keeps audio locked until the user acts on the page. Call <code>clippy.voice(true)</code> from a
+press handler, or let the user press anything on the page first.</p>
+<p>Quiet mode mutes the voice too. Turn the typing on with no sound by setting <code>typewriter</code> and
+leaving <code>voice</code> off.</p>
+<h2 id="settings">Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voice</code></td>
+<td><code>false</code></td>
+<td>Play the babble.</td>
+</tr>
+<tr>
+<td><code>voiceVolume</code></td>
+<td><code>0.5</code></td>
+<td>0 to 1. The core caps the loudest blip.</td>
+</tr>
+<tr>
+<td><code>voicePreset</code></td>
+<td><code>clippy</code></td>
+<td><code>clippy</code>, <code>pip</code>, <code>robot</code>, or <code>villager</code>.</td>
+</tr>
+<tr>
+<td><code>typewriter</code></td>
+<td><code>false</code></td>
+<td>Type the text out letter by letter, even with the voice off. With the voice on, the text always types out.</td>
+</tr>
+</tbody>
+</table>
+<p>The user changes these in the Voice tab. A host can hide them with the
+<a href="settings.html">policy</a>. The desktop flag <code>--no-audio</code>, or <code>CLIPPY_NO_AUDIO=1</code>, plays no sound.</p>
+<h2 id="the-villager-voice">The villager voice</h2>
+<p>The first three voices make one blip for every second letter. The <code>villager</code> voice is
+different. It says one short sound for each syllable of a word, in the style of a game
+villager. The same syllable always makes the same sound. The Go package <code>core/voice</code> makes it.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Blip voices</th>
+<th>Villager</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sound</td>
+<td>A blip for every second letter</td>
+<td>A sound for each syllable</td>
+</tr>
+<tr>
+<td>Timing</td>
+<td>The plan of the text, with its pauses and speeds</td>
+<td>The voice sets it. The letters type in step with the syllables</td>
+</tr>
+<tr>
+<td>Markup</td>
+<td><code>{p=}</code>, <code>{s=}</code>, <code>[em]</code>, and the rest all work</td>
+<td>The styles show, but pauses and speeds have no effect</td>
+</tr>
+<tr>
+<td><code>speak</code> event</td>
+<td>Carries <code>blips</code></td>
+<td>Carries <code>text</code> and <code>gain</code>. The host renders the sound</td>
+</tr>
+<tr>
+<td>Letters it can say</td>
+<td>Any</td>
+<td><code>a</code> to <code>z</code>, the apostrophe, and digits. It skips other letters</td>
+</tr>
+</tbody>
+</table>
+<p>The voice stops after 20 seconds of speech. The text keeps typing.</p>
+<h2 id="pacing">Pacing</h2>
+<p>The core types one letter every 36 ms with a blip voice. Pauses make it feel like speech.
+The villager voice sets its own pace.</p>
+<table>
+<thead>
+<tr>
+<th>After</th>
+<th>Pause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a comma</td>
+<td>120 ms</td>
+</tr>
+<tr>
+<td><code>.</code>, <code>!</code>, <code>?</code></td>
+<td>260 ms</td>
+</tr>
+<tr>
+<td>an ellipsis</td>
+<td>400 ms</td>
+</tr>
+</tbody>
+</table>
+<p>A space gets no blip. A press on the balloon, or the Enter key, types four times faster. A
+second press shows the whole line and stops the voice. A <code>say</code> balloon doesn't time out while
+the text is still typing.</p>
+<h2 id="markup">Markup</h2>
+<p>All markup is optional. A backslash before a bracket, as in <code>\[</code>, keeps it as plain text.
+Text that looks like markup but isn't one of these tags stays as it is.</p>
+<table>
+<thead>
+<tr>
+<th>Markup</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{p=300}</code></td>
+<td>Pause for 300 ms.</td>
+</tr>
+<tr>
+<td><code>{s=0.5}</code></td>
+<td>Type at half speed from here. <code>{s=1}</code> sets it back.</td>
+</tr>
+<tr>
+<td><code>[em]...[/em]</code></td>
+<td>Bold text and a louder blip.</td>
+</tr>
+<tr>
+<td><code>[shake]...[/shake]</code></td>
+<td>The letters shake.</td>
+</tr>
+<tr>
+<td><code>[c=accent]...[/c]</code></td>
+<td>The accent colour of the theme.</td>
+</tr>
+<tr>
+<td><code>[whisper]...[/whisper]</code></td>
+<td>Faded text and a quiet blip.</td>
+</tr>
+</tbody>
+</table>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy config <span class="nb">set</span> <span class="nv">voice</span><span class="o">=</span><span class="nb">true</span> <span class="nv">voicePreset</span><span class="o">=</span>pip
+</span></span><span class="line"><span class="cl">clippy say <span class="s2">&#34;Wait for it...{p=600} [em]now![/em]&#34;</span>
+</span></span></code></pre><h2 id="personality">Personality</h2>
+<p>A personality rewrites the end of some lines, so the character sounds like itself.</p>
+<table>
+<thead>
+<tr>
+<th>Personality</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pip</code></td>
+<td>A line that ends in a full stop sometimes gets the ending <code>... beep.</code>, <code>... bloop.</code>, or <code>... bip.</code></td>
+</tr>
+<tr>
+<td><code>robot</code></td>
+<td>A line sometimes gets the ending <code>. Beep boop.</code> or <code>. Processing complete.</code></td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>No change. The default.</td>
+</tr>
+</tbody>
+</table>
+<p>The same text always gets the same ending. Set <code>personality</code> on a request or on a tree node.</p>
+<h2 id="in-a-decision-tree">In a decision tree</h2>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;start&#34;</span><span class="p">:</span> <span class="s2">&#34;hi&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;nodes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;hi&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Hello! [em]Ready?[/em]&#34;</span><span class="p">,</span> <span class="nt">&#34;voice&#34;</span><span class="p">:</span> <span class="s2">&#34;pip&#34;</span><span class="p">,</span> <span class="nt">&#34;personality&#34;</span><span class="p">:</span> <span class="s2">&#34;pip&#34;</span><span class="p">,</span> <span class="nt">&#34;yes&#34;</span><span class="p">:</span> <span class="s2">&#34;go&#34;</span><span class="p">,</span> <span class="nt">&#34;no&#34;</span><span class="p">:</span> <span class="s2">&#34;go&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;go&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Off we go.&#34;</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre><p><code>voice</code> and <code>personality</code> work on every node that shows text. A node with neither uses the
+settings of the user.</p>
+<h2 id="the-speak-event">The <code>speak</code> event</h2>
+<p>The core sends this when a balloon starts to talk. See <a href="protocol.html">the protocol</a>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;event&#34;</span><span class="p">:</span><span class="s2">&#34;speak&#34;</span><span class="p">,</span><span class="nt">&#34;id&#34;</span><span class="p">:</span><span class="s2">&#34;c1/3&#34;</span><span class="p">,</span><span class="nt">&#34;speak&#34;</span><span class="p">:{</span><span class="nt">&#34;preset&#34;</span><span class="p">:</span><span class="s2">&#34;pip&#34;</span><span class="p">,</span><span class="nt">&#34;ms&#34;</span><span class="p">:</span><span class="mi">1840</span><span class="p">,</span><span class="nt">&#34;blips&#34;</span><span class="p">:[</span>
+</span></span><span class="line"><span class="cl">  <span class="p">{</span><span class="nt">&#34;at&#34;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">&#34;dur&#34;</span><span class="p">:</span><span class="mi">45</span><span class="p">,</span><span class="nt">&#34;hz&#34;</span><span class="p">:</span><span class="mi">330</span><span class="p">,</span><span class="nt">&#34;gain&#34;</span><span class="p">:</span><span class="mf">0.7</span><span class="p">,</span><span class="nt">&#34;vowel&#34;</span><span class="p">:</span><span class="s2">&#34;a&#34;</span><span class="p">}]}}</span>
+</span></span></code></pre><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>preset</code></td>
+<td>The voice that makes the sound.</td>
+</tr>
+<tr>
+<td><code>ms</code></td>
+<td>The length of the line.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>The villager voice only: the visible text to say.</td>
+</tr>
+<tr>
+<td><code>gain</code></td>
+<td>The villager voice only: the volume from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>blips[].at</code></td>
+<td>Start time in ms from the start of the line.</td>
+</tr>
+<tr>
+<td><code>blips[].dur</code></td>
+<td>Length in ms.</td>
+</tr>
+<tr>
+<td><code>blips[].hz</code></td>
+<td>Pitch.</td>
+</tr>
+<tr>
+<td><code>blips[].gain</code></td>
+<td>Loudness from 0 to 1.</td>
+</tr>
+<tr>
+<td><code>blips[].vowel</code></td>
+<td><code>a</code>, <code>o</code>, or <code>e</code>. Picks the filters.</td>
+</tr>
+</tbody>
+</table>
+<p>A <code>speak</code> event with reason <code>skipped</code> and no payload means the user skipped the typing. A host
+stops the sound.</p>
+<p>The browser has the helpers <code>clippyCore.synthSpeak(speakJSON)</code>, which makes the samples of any
+<code>speak</code> event, <code>clippyCore.synthesize(preset, blipsJSON)</code>, which makes blips only, and
+<code>clippyCore.voicePresets()</code>. The samples come as a <code>Float32Array</code> at <code>clippyCore.sampleRate</code>.
+In Go, call <code>core.SynthSpeak</code>.</p>
+<h2 id="try-it">Try it</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy voice <span class="nb">test</span> --preset robot
+</span></span></code></pre><p>The command turns the voice on for one line, says it, and puts the settings back.</p>
+<h2 id="credit">Credit</h2>
+<p>The villager voice is also original code, with a syllable table of its own. The blip recipe follows the idea of <a href="https://github.com/hakihakii/bibibobo">bibibobo</a>, an MIT
+project. Clippy ports the idea in Go and adds no dependency and no sound file. The personality
+lines are original.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="decision-trees.html"><span>Previous</span>Decision trees</a>
+      <a class="next" href="browser.html"><span>Next</span>Clippy in the browser</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#turn-it-on">Turn it on</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#the-villager-voice">The villager voice</a></li><li class="l2"><a href="#pacing">Pacing</a></li><li class="l2"><a href="#markup">Markup</a></li><li class="l2"><a href="#personality">Personality</a></li><li class="l2"><a href="#in-a-decision-tree">In a decision tree</a></li><li class="l2"><a href="#the-speak-event">The speak event</a></li><li class="l2"><a href="#try-it">Try it</a></li><li class="l2"><a href="#credit">Credit</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

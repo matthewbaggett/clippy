@@ -1,0 +1,120 @@
+{
+  "character": "Pip",
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "columns": 8,
+  "animations": [
+    {
+      "name": "Rest",
+      "row": 0,
+      "frames": 8,
+      "ms": 3200,
+      "loop": true
+    },
+    {
+      "name": "Show",
+      "row": 1,
+      "frames": 8,
+      "ms": 550,
+      "loop": false
+    },
+    {
+      "name": "Hide",
+      "row": 2,
+      "frames": 8,
+      "ms": 350,
+      "loop": false
+    },
+    {
+      "name": "Blink",
+      "row": 3,
+      "frames": 8,
+      "ms": 240,
+      "loop": false
+    },
+    {
+      "name": "Look",
+      "row": 4,
+      "frames": 8,
+      "ms": 1500,
+      "loop": false
+    },
+    {
+      "name": "Speak",
+      "row": 5,
+      "frames": 8,
+      "ms": 1000,
+      "loop": true
+    },
+    {
+      "name": "Think",
+      "row": 6,
+      "frames": 8,
+      "ms": 1800,
+      "loop": true
+    },
+    {
+      "name": "Happy",
+      "row": 7,
+      "frames": 8,
+      "ms": 1000,
+      "loop": false
+    },
+    {
+      "name": "Sad",
+      "row": 8,
+      "frames": 8,
+      "ms": 1600,
+      "loop": false
+    },
+    {
+      "name": "Alert",
+      "row": 9,
+      "frames": 8,
+      "ms": 900,
+      "loop": false
+    },
+    {
+      "name": "Wave",
+      "row": 10,
+      "frames": 8,
+      "ms": 1500,
+      "loop": false
+    },
+    {
+      "name": "IdleSway",
+      "row": 11,
+      "frames": 8,
+      "ms": 2600,
+      "loop": false
+    },
+    {
+      "name": "IdleTap",
+      "row": 12,
+      "frames": 8,
+      "ms": 1800,
+      "loop": false
+    },
+    {
+      "name": "IdleScratch",
+      "row": 13,
+      "frames": 8,
+      "ms": 2000,
+      "loop": false
+    },
+    {
+      "name": "IdleBrow",
+      "row": 14,
+      "frames": 8,
+      "ms": 1300,
+      "loop": false
+    },
+    {
+      "name": "IdleSnooze",
+      "row": 15,
+      "frames": 8,
+      "ms": 3400,
+      "loop": true
+    }
+  ]
+}

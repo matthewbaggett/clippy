@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clippy in the browser | Clippy</title>
+
+
+<meta name="description" content="The browser library is the same Go core as the desktop binary, built as WebAssembly. A small JavaScript file, clippy.js , loads it, draws it on a canvas,...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Clippy in the browser | Clippy">
+<meta property="og:description" content="The browser library is the same Go core as the desktop binary, built as WebAssembly. A small JavaScript file, clippy.js , loads it, draws it on a canvas,...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clippy in the browser | Clippy">
+<meta name="twitter:description" content="The browser library is the same Go core as the desktop binary, built as WebAssembly. A small JavaScript file, clippy.js , loads it, draws it on a canvas,...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html" aria-current="page">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Use</p>
+    <h1 class="doc-title">Clippy in the browser</h1>
+    <div class="prose">
+<h1 id="clippy-in-the-browser">Clippy in the browser</h1>
+<p>The browser library is the same Go core as the desktop binary, built as WebAssembly. A small
+JavaScript file, <code>clippy.js</code>, loads it, draws it on a canvas, and wraps it in promises. A page
+can script Clippy with <code>async</code> and <code>await</code>.</p>
+<h2 id="build-the-bundle">Build the bundle</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">tools/build-web.sh            <span class="c1"># writes dist/web</span>
+</span></span><span class="line"><span class="cl">tools/build-web.sh OUT_DIR    <span class="c1"># writes to another folder</span>
+</span></span></code></pre><p>The bundle has three files.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clippy.wasm</code></td>
+<td>The core. About 5.6 MiB, or about 1.6 MB with gzip.</td>
+</tr>
+<tr>
+<td><code>wasm_exec.js</code></td>
+<td>The glue of the Go toolchain. It must match the compiler that built the module, so the script copies it from your Go install.</td>
+</tr>
+<tr>
+<td><code>clippy.js</code></td>
+<td>The wrapper that this page describes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="load-it">Load it</h2>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&#34;/clippy/clippy.js&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;module&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span> <span class="nx">show</span><span class="o">:</span> <span class="kc">true</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="s2">&#34;Hello from the page.&#34;</span><span class="p">,</span> <span class="p">{</span> <span class="nx">mood</span><span class="o">:</span> <span class="s2">&#34;wave&#34;</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span></code></pre><p><code>Clippy.create</code> looks for <code>clippy.wasm</code> and <code>wasm_exec.js</code> next to <code>clippy.js</code>. Use the
+<code>wasm</code> and <code>exec</code> options to name other URLs. The module loads once for the page. A second
+<code>create</code> reuses it.</p>
+<p>Clippy appears as a canvas that stays fixed to the viewport. It sits 16 pixels from the bottom
+right corner by default.</p>
+<h2 id="options-of-clippycreate">Options of <code>Clippy.create</code></h2>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wasm</code>, <code>exec</code></td>
+<td>next to <code>clippy.js</code></td>
+<td>The URLs of <code>clippy.wasm</code> and <code>wasm_exec.js</code>.</td>
+</tr>
+<tr>
+<td><code>parent</code></td>
+<td><code>document.body</code></td>
+<td>The element that gets the canvas.</td>
+</tr>
+<tr>
+<td><code>offset</code></td>
+<td><code>{x: 16, y: 16}</code></td>
+<td>The gap from the corner.</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>the device pixel ratio, 1 to 3</td>
+<td>Device pixels for each CSS pixel.</td>
+</tr>
+<tr>
+<td><code>draggable</code></td>
+<td>true</td>
+<td>Set it to <code>false</code> to pin Clippy.</td>
+</tr>
+<tr>
+<td><code>show</code></td>
+<td>false</td>
+<td>Show Clippy at once.</td>
+</tr>
+<tr>
+<td><code>fps</code></td>
+<td>30</td>
+<td>Frames each second.</td>
+</tr>
+<tr>
+<td><code>zIndex</code></td>
+<td>2147483000</td>
+<td>The stacking order.</td>
+</tr>
+<tr>
+<td><code>persist</code></td>
+<td>true</td>
+<td>Set it to <code>false</code> to keep the settings out of local storage.</td>
+</tr>
+<tr>
+<td><code>storageKey</code></td>
+<td><code>clippy.settings</code></td>
+<td>The local storage key.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>true</td>
+<td>What the user may change. See <a href="#control-what-the-user-can-change">Control what the user can change</a>.</td>
+</tr>
+<tr>
+<td><code>menu</code></td>
+<td>true</td>
+<td>The items of the right-click menu.</td>
+</tr>
+<tr>
+<td><code>click</code></td>
+<td>true</td>
+<td>What happens when the user selects Clippy.</td>
+</tr>
+<tr>
+<td><code>onPrompt</code></td>
+<td>none</td>
+<td>A function that gets the text from the text prompt.</td>
+</tr>
+<tr>
+<td><code>characters</code></td>
+<td>none</td>
+<td>Extra characters to offer. See <a href="#characters">Characters</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-methods">The methods</h2>
+<p>Every method that talks to the core returns a promise. A method that fails rejects with an
+<code>Error</code>.</p>
+<h3 id="appear-and-move">Appear and move</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show()</code></td>
+<td>Makes Clippy appear.</td>
+</tr>
+<tr>
+<td><code>hide()</code></td>
+<td>Makes Clippy go away. Open balloons close.</td>
+</tr>
+<tr>
+<td><code>toggle()</code></td>
+<td>Shows or hides.</td>
+</tr>
+<tr>
+<td><code>play(name)</code></td>
+<td>Plays an animation, such as <code>Wave</code>, <code>Happy</code>, <code>Alert</code>, <code>Sad</code>, <code>Think</code>, <code>Blink</code>, or <code>Look</code>.</td>
+</tr>
+<tr>
+<td><code>move(x, y)</code></td>
+<td>Moves Clippy so its top left corner sits at <code>x</code>, <code>y</code> in the viewport.</td>
+</tr>
+<tr>
+<td><code>dismiss()</code></td>
+<td>Closes the open balloon.</td>
+</tr>
+<tr>
+<td><code>state()</code></td>
+<td>Returns the state as an object, at once. It's not a promise.</td>
+</tr>
+<tr>
+<td><code>sleep(ms)</code></td>
+<td>Resolves after <code>ms</code> milliseconds.</td>
+</tr>
+<tr>
+<td><code>destroy()</code></td>
+<td>Removes Clippy from the page.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="talk">Talk</h3>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="s2">&#34;Build finished.&#34;</span><span class="p">,</span> <span class="p">{</span> <span class="nx">mood</span><span class="o">:</span> <span class="s2">&#34;happy&#34;</span><span class="p">,</span> <span class="nx">title</span><span class="o">:</span> <span class="s2">&#34;CI&#34;</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">reason</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="s2">&#34;Heads up&#34;</span><span class="p">,</span> <span class="p">{</span> <span class="nx">timeout</span><span class="o">:</span> <span class="mi">3</span> <span class="p">});</span>     <span class="c1">// &#34;timeout&#34;
+</span></span></span><span class="line"><span class="cl"><span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="s2">&#34;Fire and forget&#34;</span><span class="p">,</span> <span class="p">{</span> <span class="nx">wait</span><span class="o">:</span> <span class="kc">false</span> <span class="p">});</span>            <span class="c1">// resolves at once
+</span></span></span></code></pre><p><code>say</code> resolves when the balloon closes. It gives the reason, such as <code>timeout</code> or <code>dismissed</code>.
+With <code>wait: false</code> it resolves as soon as the core accepts the balloon.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Resolves with</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>say(text, opts)</code></td>
+<td>The reason the balloon closed, or the id of the button the user pressed.</td>
+</tr>
+<tr>
+<td><code>ask(text, opts)</code></td>
+<td><code>{value, button, text}</code>, or <code>null</code> when the user closed the balloon.</td>
+</tr>
+<tr>
+<td><code>choose(text, options, opts)</code></td>
+<td>The id of the button, or <code>null</code>. Up to 4 options.</td>
+</tr>
+<tr>
+<td><code>yesNo(text, opts)</code></td>
+<td><code>true</code>, <code>false</code>, or <code>null</code>.</td>
+</tr>
+<tr>
+<td><code>input(text, opts)</code></td>
+<td>The text, or <code>null</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>opts</code> object takes <code>title</code>, <code>mood</code>, <code>timeout</code>, <code>placeholder</code>, <code>kind</code>, <code>buttons</code>, <code>voice</code>, and
+<code>personality</code>. An
+option in <code>choose</code> is a string, or an object with an <code>id</code> and a <code>label</code>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">env</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">choose</span><span class="p">(</span><span class="s2">&#34;Where to?&#34;</span><span class="p">,</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">  <span class="p">{</span> <span class="nx">id</span><span class="o">:</span> <span class="s2">&#34;staging&#34;</span><span class="p">,</span> <span class="nx">label</span><span class="o">:</span> <span class="s2">&#34;Staging&#34;</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="p">{</span> <span class="nx">id</span><span class="o">:</span> <span class="s2">&#34;prod&#34;</span><span class="p">,</span> <span class="nx">label</span><span class="o">:</span> <span class="s2">&#34;Production&#34;</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl"><span class="p">]);</span>
+</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="nx">env</span> <span class="o">===</span> <span class="s2">&#34;prod&#34;</span> <span class="o">&amp;&amp;</span> <span class="o">!</span><span class="p">(</span><span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">yesNo</span><span class="p">(</span><span class="s2">&#34;Production. Sure?&#34;</span><span class="p">)))</span> <span class="k">return</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">name</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">input</span><span class="p">(</span><span class="s2">&#34;Who is shipping this?&#34;</span><span class="p">,</span> <span class="p">{</span> <span class="nx">placeholder</span><span class="o">:</span> <span class="s2">&#34;Your name&#34;</span> <span class="p">});</span>
+</span></span></code></pre><h3 id="voice">Voice</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voice(on)</code></td>
+<td>Turns the babble voice on or off. Call it from a press handler, so the browser unlocks the audio.</td>
+</tr>
+<tr>
+<td><code>voices()</code></td>
+<td>The voices the user can pick: <code>[{id, name}]</code>.</td>
+</tr>
+<tr>
+<td><code>unlockAudio()</code></td>
+<td>Unlocks the audio with no other change.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="voice.html">Voice and typing</a>.</p>
+<h3 id="decision-trees">Decision trees</h3>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">runTree</span><span class="p">(</span><span class="nx">tree</span><span class="p">,</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">onStep</span><span class="o">:</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;now at&#34;</span><span class="p">,</span> <span class="nx">e</span><span class="p">.</span><span class="nx">node</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">onAnswer</span><span class="o">:</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;answered&#34;</span><span class="p">,</span> <span class="nx">e</span><span class="p">.</span><span class="nx">value</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="c1">// { completed, reason, path, vars }
+</span></span></span></code></pre><p><code>tree</code> is an object, a JSON string, or the selector of a script tag, such as <code>&quot;#tour&quot;</code>. See
+<a href="decision-trees.html">Decision trees</a>. <code>Clippy.checkTree(tree)</code> checks a tree and resolves
+<code>{ok: true}</code> or <code>{ok: false, error}</code>.</p>
+<h3 id="settings-and-menus">Settings and menus</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openMenu()</code></td>
+<td>Opens the right-click menu.</td>
+</tr>
+<tr>
+<td><code>openSettings()</code></td>
+<td>Opens the settings panel.</td>
+</tr>
+<tr>
+<td><code>settings()</code></td>
+<td>Returns the settings as an object, at once.</td>
+</tr>
+<tr>
+<td><code>configure(patch)</code></td>
+<td>Merges a patch into the settings. Resolves with all the settings. It rejects on an unknown key.</td>
+</tr>
+<tr>
+<td><code>setPolicy(patch)</code></td>
+<td>Changes what the user may do. See below.</td>
+</tr>
+<tr>
+<td><code>characters()</code></td>
+<td>Returns the list of characters the user can pick.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="events">Events</h3>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="nx">clippy</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">&#34;answer&#34;</span><span class="p">,</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span> <span class="nx">e</span><span class="p">.</span><span class="nx">value</span><span class="p">));</span>
+</span></span><span class="line"><span class="cl"><span class="nx">clippy</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">&#34;*&#34;</span><span class="p">,</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">e</span><span class="p">));</span>   <span class="c1">// every event
+</span></span></span><span class="line"><span class="cl"><span class="nx">clippy</span><span class="p">.</span><span class="nx">off</span><span class="p">(</span><span class="s2">&#34;answer&#34;</span><span class="p">,</span> <span class="nx">handler</span><span class="p">);</span>
+</span></span></code></pre><p>The events are the ones of the <a href="protocol.html">wire protocol</a>: <code>ok</code>, <code>error</code>, <code>shown</code>, <code>answer</code>,
+<code>closed</code>, <code>done</code>, <code>state</code>, <code>settings</code>, <code>visible</code>, <code>character</code>, and <code>speak</code>. The library adds one,
+<code>prompt</code>. See <a href="#the-text-prompt">The text prompt</a>.</p>
+<h3 id="scripts">Scripts</h3>
+<p><code>script</code> runs a function and hands it Clippy and <code>sleep</code>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">script</span><span class="p">(</span><span class="kr">async</span> <span class="p">(</span><span class="nx">c</span><span class="p">,</span> <span class="nx">sleep</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">await</span> <span class="nx">c</span><span class="p">.</span><span class="nx">show</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">await</span> <span class="nx">c</span><span class="p">.</span><span class="nx">say</span><span class="p">(</span><span class="s2">&#34;Watch this.&#34;</span><span class="p">,</span> <span class="p">{</span> <span class="nx">mood</span><span class="o">:</span> <span class="s2">&#34;think&#34;</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">await</span> <span class="nx">c</span><span class="p">.</span><span class="nx">play</span><span class="p">(</span><span class="s2">&#34;Happy&#34;</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">await</span> <span class="nx">sleep</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">await</span> <span class="nx">c</span><span class="p">.</span><span class="nx">hide</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre><h2 id="the-text-prompt">The text prompt</h2>
+<p>When the user selects Clippy, a text prompt opens. The default words are <code>What would you like to say?</code>. The answer is a normal <code>answer</code> event. It has the id <code>click</code> and the kind <code>text</code>.</p>
+<p>The library also raises a <code>prompt</code> event with the text, and it calls <code>onPrompt</code>. When
+<code>onPrompt</code> returns a string, or a promise of one, Clippy says it back.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">show</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">click</span><span class="o">:</span> <span class="p">{</span> <span class="nx">text</span><span class="o">:</span> <span class="s2">&#34;Ask me anything.&#34;</span><span class="p">,</span> <span class="nx">placeholder</span><span class="o">:</span> <span class="s2">&#34;Type a question&#34;</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">onPrompt</span><span class="o">:</span> <span class="kr">async</span> <span class="p">(</span><span class="nx">text</span><span class="p">,</span> <span class="nx">clippy</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="kr">const</span> <span class="nx">reply</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="s2">&#34;/api/ask?q=&#34;</span> <span class="o">+</span> <span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">text</span><span class="p">)).</span><span class="nx">then</span><span class="p">((</span><span class="nx">r</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">r</span><span class="p">.</span><span class="nx">text</span><span class="p">());</span>
+</span></span><span class="line"><span class="cl">    <span class="k">return</span> <span class="nx">reply</span><span class="p">;</span>                       <span class="c1">// Clippy says it
+</span></span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nx">clippy</span><span class="p">.</span><span class="nx">on</span><span class="p">(</span><span class="s2">&#34;prompt&#34;</span><span class="p">,</span> <span class="p">(</span><span class="nx">e</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">&#34;the user typed&#34;</span><span class="p">,</span> <span class="nx">e</span><span class="p">.</span><span class="nx">text</span><span class="p">));</span>
+</span></span></code></pre><p>Set <code>click: false</code> to turn the prompt off. Selecting Clippy then only plays a short happy
+animation.</p>
+<h2 id="control-what-the-user-can-change">Control what the user can change</h2>
+<p>The page decides which settings, which menu items, and which prompt the user gets.
+This is the policy. A policy limits the user only. A script can still change every setting with
+<code>configure</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings</code></td>
+<td><code>true</code>, <code>false</code>, or a list of names</td>
+<td>The settings the user can change in the panel. <code>true</code> is every setting. <code>false</code> is none, so the panel never opens.</td>
+</tr>
+<tr>
+<td><code>menu</code></td>
+<td><code>true</code>, <code>false</code>, or a list of items</td>
+<td>The items of the right-click menu. <code>true</code> is every item that fits. <code>false</code> turns the menu off.</td>
+</tr>
+<tr>
+<td><code>click</code></td>
+<td><code>true</code>, <code>false</code>, or <code>{text, placeholder}</code></td>
+<td>The text prompt. <code>false</code> turns it off.</td>
+</tr>
+</tbody>
+</table>
+<p>The setting names are <code>character</code>, <code>scale</code>, <code>opacity</code>, <code>idle</code>, <code>balloonTime</code>, <code>theme</code>,
+<code>quiet</code>, and <code>corner</code>. A page can't keep itself on top of other windows, and it can't quit. So <code>onTop</code> has no
+effect there. The menu items are <code>settings</code>, <code>animate</code>, <code>quiet</code>, and <code>hide</code>.</p>
+<p>The menu shows the item <code>Settings...</code> only when the user can change at least one setting. It
+shows <code>Quiet mode</code> only when the page lists <code>quiet</code>.</p>
+<p>Give the user only the size and the theme:</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">show</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">settings</span><span class="o">:</span> <span class="p">[</span><span class="s2">&#34;scale&#34;</span><span class="p">,</span> <span class="s2">&#34;theme&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">menu</span><span class="o">:</span> <span class="p">[</span><span class="s2">&#34;settings&#34;</span><span class="p">,</span> <span class="s2">&#34;hide&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre><p>Turn everything off. The user can still read balloons and answer questions.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">show</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">settings</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">menu</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">click</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre><p>Change the policy later. Keys that you leave out stay as they are. An open panel or menu
+closes.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="nx">clippy</span><span class="p">.</span><span class="nx">setPolicy</span><span class="p">({</span> <span class="nx">settings</span><span class="o">:</span> <span class="p">[</span><span class="s2">&#34;theme&#34;</span><span class="p">]</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="nx">clippy</span><span class="p">.</span><span class="nx">setPolicy</span><span class="p">({</span> <span class="nx">menu</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span> <span class="nx">click</span><span class="o">:</span> <span class="p">{</span> <span class="nx">text</span><span class="o">:</span> <span class="s2">&#34;Need help?&#34;</span> <span class="p">}</span> <span class="p">});</span>
+</span></span><span class="line"><span class="cl"><span class="nx">clippy</span><span class="p">.</span><span class="nx">setPolicy</span><span class="p">({</span> <span class="nx">settings</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">menu</span><span class="o">:</span> <span class="kc">false</span> <span class="p">});</span>
+</span></span></code></pre><p><code>setPolicy</code> throws on an unknown setting name or menu item.</p>
+<h2 id="settings-and-local-storage">Settings and local storage</h2>
+<p>The settings panel saves the choices of the user. The library keeps them in local storage
+under <code>clippy.settings</code>. It loads them when it creates Clippy. Use <code>persist: false</code> to turn
+this off, and <code>storageKey</code> to use another key.</p>
+<p>The browser host passes the feature <code>corner</code> to the core. The Position tab shows the four
+corners and no &quot;Always on top&quot; switch. The user can drag Clippy out of its corner. The
+setting then reads <code>free</code>, and a saved <code>free</code> starts in the default corner.</p>
+<p>The system theme follows <code>prefers-color-scheme</code>. See <a href="settings.html">Settings</a>.</p>
+<h2 id="characters">Characters</h2>
+<p>With no <code>characters</code> option, the library reads <code>characters/characters.json</code> next to
+<code>clippy.js</code>. A release bundle ships that list, with one folder for each art character and one
+sprite sheet for each. Clippy is the default. The page fetches only the character in use, so
+Merlin's sprite sheet never loads until someone picks Merlin. A bundle with no art has no list,
+and Clippy is Pip, the original character. Set <code>art: false</code> to use Pip anyway. Set <code>artBase</code> to
+serve the list from another folder.</p>
+<p>To add a character in the Clippy.JS layout yourself, give the URLs of its two files.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">characters</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">clippy</span><span class="o">:</span> <span class="p">{</span> <span class="nx">name</span><span class="o">:</span> <span class="s2">&#34;Clippy&#34;</span><span class="p">,</span> <span class="nx">agent</span><span class="o">:</span> <span class="s2">&#34;/art/clippy/agent.js&#34;</span><span class="p">,</span> <span class="nx">map</span><span class="o">:</span> <span class="s2">&#34;/art/clippy/map.png&#34;</span><span class="p">,</span> <span class="nx">art</span><span class="o">:</span> <span class="kc">true</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="p">},</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>The name in the settings panel. It defaults to the id.</td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>The web address of the <code>agent.js</code> file.</td>
+</tr>
+<tr>
+<td><code>map</code></td>
+<td>The web address of the <code>map.png</code> sprite sheet.</td>
+</tr>
+<tr>
+<td><code>art</code></td>
+<td>True for third party art, such as the Microsoft set. The core lists art first and makes it the default.</td>
+</tr>
+</tbody>
+</table>
+<p>The page fetches the two files when the user picks the character, or at once when it's the
+default. The core sends a <code>character</code> event, with the reason <code>loading</code> and then <code>ready</code>.</p>
+<p>A bundle built with no art, such as a CI build, holds no Microsoft art. A bundle built with
+<code>tools/build-release.sh --art</code> ships the art as separate files in <code>characters/</code>, with Clippy as
+the default. See <a href="characters.html">Characters</a>.</p>
+<h2 id="declarative-use">Declarative use</h2>
+<p>A page can hold a tree and run it with no script. Put the tree in a script tag of the type
+<code>application/clippy+json</code>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">script</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;application/clippy+json&#34;</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;tour&#34;</span> <span class="na">data-trigger</span><span class="o">=</span><span class="s">&#34;#help&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;start&#34;</span><span class="o">:</span> <span class="s2">&#34;hi&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="s2">&#34;nodes&#34;</span><span class="o">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;hi&#34;</span><span class="o">:</span>  <span class="p">{</span><span class="s2">&#34;text&#34;</span><span class="o">:</span> <span class="s2">&#34;Want a quick tour?&#34;</span><span class="p">,</span> <span class="s2">&#34;yes&#34;</span><span class="o">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="s2">&#34;no&#34;</span><span class="o">:</span> <span class="s2">&#34;bye&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;end&#34;</span><span class="o">:</span> <span class="p">{</span><span class="s2">&#34;type&#34;</span><span class="o">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="s2">&#34;text&#34;</span><span class="o">:</span> <span class="s2">&#34;That is the tour.&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="s2">&#34;bye&#34;</span><span class="o">:</span> <span class="p">{</span><span class="s2">&#34;type&#34;</span><span class="o">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="s2">&#34;text&#34;</span><span class="o">:</span> <span class="s2">&#34;Maybe later.&#34;</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">button</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;help&#34;</span><span class="p">&gt;</span>Help<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">script</span> <span class="na">src</span><span class="o">=</span><span class="s">&#34;clippy.js&#34;</span> <span class="na">data-autoload</span><span class="p">&gt;&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+</span></span></code></pre><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data-autoload</code> on the <code>clippy.js</code> tag</td>
+<td>Calls <code>Clippy.autoload</code> when the script loads. It sets <code>window.clippy</code>.</td>
+</tr>
+<tr>
+<td><code>data-wasm</code> on the <code>clippy.js</code> tag</td>
+<td>The web address of <code>clippy.wasm</code>.</td>
+</tr>
+<tr>
+<td><code>data-autorun</code> on a tree tag</td>
+<td>Runs the tree when the page loads.</td>
+</tr>
+<tr>
+<td><code>data-trigger=&quot;SELECTOR&quot;</code> on a tree tag</td>
+<td>Runs the tree when the user presses a matching element.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Clippy.autoload(opts)</code> does nothing when the page has no tree tags. Trees by id are in
+<code>Clippy.trees</code>.</p>
+<h2 id="input">Input</h2>
+<p>The library sends the pointer, the keys, and the typed text to the core.</p>
+<ul>
+<li>A press on Clippy or on its balloon starts a drag after 5 pixels of movement. A drag selects
+nothing.</li>
+<li>The right button opens the menu. The page menu doesn't show on the canvas.</li>
+<li>On a touch screen, a long press of 550 ms opens the menu.</li>
+<li>Keys go to the core only while a balloon is open. A key that the core uses doesn't reach
+the page. Keys with Ctrl, Meta, or Alt, and keys typed in another field of the page, stay with
+the page.</li>
+<li>In a button question, the keys 1 to 4 press a button. In a yes or no question, <code>y</code> and <code>n</code>
+answer. Escape closes a balloon.</li>
+<li>A text question takes the focus of a hidden input, so a phone raises its keyboard. Paste
+works.</li>
+</ul>
+<h2 id="hosting-notes">Hosting notes</h2>
+<ul>
+<li>Serve <code>clippy.wasm</code> with the type <code>application/wasm</code>. The library falls back to a slower
+load when a server sends another type, but the right type starts faster.</li>
+<li>Turn on gzip or Brotli for <code>.wasm</code> files. It cuts the download to about a third.</li>
+<li>A page with a Content Security Policy needs <code>'wasm-unsafe-eval'</code> in <code>script-src</code>.</li>
+<li>The three files can sit on another site. Give <code>Clippy.create</code> the <code>wasm</code> and <code>exec</code> addresses.
+That site must send cross-origin headers that permit the fetch.</li>
+<li>The core runs in the main thread. It draws a new frame only when something changes.</li>
+</ul>
+<p>The documentation site has a playground that runs scripts and trees on the real core. Build the
+site with <code>tools/build-site.sh</code>. See <a href="building.html">Building and testing</a>.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="voice.html"><span>Previous</span>Voice and typing</a>
+      <a class="next" href="characters.html"><span>Next</span>Characters</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#build-the-bundle">Build the bundle</a></li><li class="l2"><a href="#load-it">Load it</a></li><li class="l2"><a href="#options-of-clippycreate">Options of Clippy.create</a></li><li class="l2"><a href="#the-methods">The methods</a></li><li class="l3"><a href="#appear-and-move">Appear and move</a></li><li class="l3"><a href="#talk">Talk</a></li><li class="l3"><a href="#voice">Voice</a></li><li class="l3"><a href="#decision-trees">Decision trees</a></li><li class="l3"><a href="#settings-and-menus">Settings and menus</a></li><li class="l3"><a href="#events">Events</a></li><li class="l3"><a href="#scripts">Scripts</a></li><li class="l2"><a href="#the-text-prompt">The text prompt</a></li><li class="l2"><a href="#control-what-the-user-can-change">Control what the user can change</a></li><li class="l2"><a href="#settings-and-local-storage">Settings and local storage</a></li><li class="l2"><a href="#characters">Characters</a></li><li class="l2"><a href="#declarative-use">Declarative use</a></li><li class="l2"><a href="#input">Input</a></li><li class="l2"><a href="#hosting-notes">Hosting notes</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

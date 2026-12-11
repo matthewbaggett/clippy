@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch" viewBox="0 0 640 590" role="img" aria-labelledby="arch-t arch-d" font-family="var(--font, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif)">
+  <title id="arch-t">How Clippy fits together</title>
+  <desc id="arch-d">Any process talks to the desktop binary over a socket with JSON lines. A page script talks to the WebAssembly library with promises. Both hosts send input and time to the portable Go core, and get frames and events back. The core holds state and timing, the raster, decision trees, settings and policy, and characters.</desc>
+  <style>
+    svg.arch { --a-bg: var(--surface, #ffffff); --a-ink: var(--ink, #182033); --a-muted: var(--muted, #4b5468); --a-line: var(--line, #c3cddf); --a-accent: var(--accent, #0b7f6d); --a-soft: var(--accent-soft, #d8f6f0); }
+    @media (prefers-color-scheme: dark) { svg.arch { --a-bg: var(--surface, #141c36); --a-ink: var(--ink, #e6ebf6); --a-muted: var(--muted, #98a3bd); --a-line: var(--line, #3a4870); --a-accent: var(--accent, #2fd4b8); --a-soft: var(--accent-soft, #123a40); } }
+    svg.arch .box { fill: var(--a-bg); stroke: var(--a-line); stroke-width: 2; }
+    svg.arch .core { fill: var(--a-soft); stroke: var(--a-accent); stroke-width: 2.5; }
+    svg.arch .part { fill: var(--a-bg); stroke: var(--a-accent); stroke-width: 1.5; }
+    svg.arch .t { fill: var(--a-ink); font-size: 18px; font-weight: 700; }
+    svg.arch .p { fill: var(--a-ink); font-size: 15px; font-weight: 700; }
+    svg.arch .s { fill: var(--a-muted); font-size: 13.5px; }
+    svg.arch .h { fill: var(--a-accent); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    svg.arch .l { fill: var(--a-muted); font-size: 13.5px; }
+    svg.arch .arrow { stroke: var(--a-accent); stroke-width: 2.4; fill: none; }
+    svg.arch .head { fill: var(--a-accent); }
+    svg.arch .c { text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arch-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Callers -->
+  <text class="h" x="20" y="20">Callers</text>
+  <rect class="box" x="20" y="30" width="280" height="84" rx="14"/>
+  <text class="t c" x="160" y="62">Any process</text>
+  <text class="s c" x="160" y="84">a script, a CI job, a program</text>
+  <text class="s c" x="160" y="102">clippy say, clippy ask</text>
+
+  <rect class="box" x="340" y="30" width="280" height="84" rx="14"/>
+  <text class="t c" x="480" y="62">Page script</text>
+  <text class="s c" x="480" y="84">async and await</text>
+  <text class="s c" x="480" y="102">in any web page</text>
+
+  <!-- Callers to hosts -->
+  <line class="arrow" x1="160" y1="116" x2="160" y2="196" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="174" y="152">JSON lines</text>
+  <text class="l" x="174" y="170">on a socket</text>
+  <line class="arrow" x1="480" y1="116" x2="480" y2="196" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="494" y="152">promises</text>
+  <text class="l" x="494" y="170">and events</text>
+
+  <!-- Hosts -->
+  <text class="h" x="20" y="214">Hosts</text>
+  <rect class="box" x="20" y="224" width="280" height="84" rx="14"/>
+  <text class="t c" x="160" y="256">Desktop binary</text>
+  <text class="s c" x="160" y="278">daemon and client in one</text>
+  <text class="s c" x="160" y="296">window, terminal, headless</text>
+
+  <rect class="box" x="340" y="224" width="280" height="84" rx="14"/>
+  <text class="t c" x="480" y="256">WebAssembly library</text>
+  <text class="s c" x="480" y="278">clippy.js and a canvas</text>
+  <text class="s c" x="480" y="296">the same core, compiled</text>
+
+  <!-- Hosts to core -->
+  <line class="arrow" x1="160" y1="310" x2="160" y2="400" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="174" y="346">frames out</text>
+  <text class="l" x="174" y="364">input and time in</text>
+  <line class="arrow" x1="480" y1="310" x2="480" y2="400" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="494" y="346">frames out</text>
+  <text class="l" x="494" y="364">input and time in</text>
+
+  <!-- Core -->
+  <rect class="core" x="20" y="402" width="600" height="176" rx="18"/>
+  <text class="t" x="40" y="432">Portable Go core</text>
+  <text class="s" x="212" y="432">no operating system code</text>
+
+  <rect class="part" x="36" y="446" width="184" height="54" rx="10"/>
+  <text class="p" x="50" y="468">State and timing</text>
+  <text class="s" x="50" y="488">animation, idle, queue</text>
+  <rect class="part" x="228" y="446" width="184" height="54" rx="10"/>
+  <text class="p" x="242" y="468">Raster</text>
+  <text class="s" x="242" y="488">character, balloon, menu</text>
+  <rect class="part" x="420" y="446" width="184" height="54" rx="10"/>
+  <text class="p" x="434" y="468">Decision trees</text>
+  <text class="s" x="434" y="488">buttons, yes or no, text</text>
+
+  <rect class="part" x="36" y="510" width="280" height="54" rx="10"/>
+  <text class="p" x="50" y="532">Settings and policy</text>
+  <text class="s" x="50" y="552">what the user may change</text>
+  <rect class="part" x="324" y="510" width="280" height="54" rx="10"/>
+  <text class="p" x="338" y="532">Characters</text>
+  <text class="s" x="338" y="552">Pip, and art that you install</text>
+</svg>

@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clippy for desktop programs | Clippy</title>
+
+
+<meta name="description" content="This page shows three ways to use the Go part of Clippy. Pick the one that fits your program.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Clippy for desktop programs | Clippy">
+<meta property="og:description" content="This page shows three ways to use the Go part of Clippy. Pick the one that fits your program.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clippy for desktop programs | Clippy">
+<meta name="twitter:description" content="This page shows three ways to use the Go part of Clippy. Pick the one that fits your program.">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html" aria-current="page">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Start</p>
+    <h1 class="doc-title">Clippy for desktop programs</h1>
+    <div class="prose">
+<h1 id="clippy-for-desktop-programs">Clippy for desktop programs</h1>
+<p>This page shows three ways to use the Go part of Clippy. Pick the one that fits your program.</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Use it when</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Run the binary</td>
+<td>A script or a tool wants a helper on the screen</td>
+<td>One command</td>
+</tr>
+<tr>
+<td>Talk to the daemon</td>
+<td>A Go program wants to ask the user things, and keeps its own window or none</td>
+<td>A socket and JSON lines</td>
+</tr>
+<tr>
+<td>Embed the core</td>
+<td>A Go program draws Clippy itself, in its own window or a game</td>
+<td>You write the host</td>
+</tr>
+</tbody>
+</table>
+<p>For the browser, see <a href="javascript.html">Clippy on a web page</a>.</p>
+<h2 id="run-the-binary">Run the binary</h2>
+<p>Download the binary for your system from the <a href="download.html">download page</a>. Each release on
+GitHub holds one file for each target, and a <code>SHA256SUMS</code> file to check them.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clippy-&lt;version&gt;-darwin-arm64</code>, <code>-darwin-amd64</code></td>
+<td>macOS</td>
+</tr>
+<tr>
+<td><code>clippy-&lt;version&gt;-windows-amd64.exe</code></td>
+<td>Windows</td>
+</tr>
+<tr>
+<td><code>clippy-&lt;version&gt;-linux-amd64</code>, <code>-linux-arm64</code></td>
+<td>Linux, with no window</td>
+</tr>
+</tbody>
+</table>
+<p>The binary holds the Microsoft art. Clippy is the default character. The Linux binary has no
+window frontend, because the window needs cgo and X11. It runs in a terminal and with no
+screen. To get a window on a Linux desktop, build from source.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy show
+</span></span><span class="line"><span class="cl">clippy say <span class="s2">&#34;Build finished.&#34;</span> --mood happy
+</span></span><span class="line"><span class="cl"><span class="k">if</span> clippy yesno <span class="s2">&#34;Deploy to production?&#34;</span><span class="p">;</span> <span class="k">then</span> ./deploy.sh<span class="p">;</span> <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="nv">branch</span><span class="o">=</span><span class="k">$(</span>clippy choose <span class="s2">&#34;Which branch?&#34;</span> main next hotfix<span class="k">)</span> <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span>
+</span></span></code></pre><p>Each command starts the daemon when none runs. The exit code tells a script what happened.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Done, or the user said yes</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The user said no</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The balloon closed with no answer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A failure, such as a bad tree</td>
+</tr>
+<tr>
+<td>4</td>
+<td>No daemon, and none could start</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="desktop.html">The desktop binary</a> for every command.</p>
+<h2 id="talk-to-the-daemon-from-go">Talk to the daemon from Go</h2>
+<p>The daemon speaks JSON lines over a Unix socket. A Go program needs only the standard library.
+It holds the connection open while it waits for an answer. The daemon drops the balloons of a
+client that goes away.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;bufio&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;encoding/json&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;fmt&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;net&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;os&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;path/filepath&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">socketPath</span><span class="p">()</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nf">Getenv</span><span class="p">(</span><span class="s">&#34;CLIPPY_SOCKET&#34;</span><span class="p">);</span><span class="w"> </span><span class="nx">p</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">&#34;&#34;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">p</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nf">Getenv</span><span class="p">(</span><span class="s">&#34;XDG_RUNTIME_DIR&#34;</span><span class="p">);</span><span class="w"> </span><span class="nx">d</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">&#34;&#34;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">return</span><span class="w"> </span><span class="nx">filepath</span><span class="p">.</span><span class="nf">Join</span><span class="p">(</span><span class="nx">d</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;clippy.sock&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="nx">_</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">os</span><span class="p">.</span><span class="nf">UserCacheDir</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="nx">filepath</span><span class="p">.</span><span class="nf">Join</span><span class="p">(</span><span class="nx">c</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;clippy&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;clippy.sock&#34;</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">conn</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">net</span><span class="p">.</span><span class="nf">Dial</span><span class="p">(</span><span class="s">&#34;unix&#34;</span><span class="p">,</span><span class="w"> </span><span class="nf">socketPath</span><span class="p">())</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">if</span><span class="w"> </span><span class="nx">err</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Fprintln</span><span class="p">(</span><span class="nx">os</span><span class="p">.</span><span class="nx">Stderr</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;no daemon:&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">err</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="nx">os</span><span class="p">.</span><span class="nf">Exit</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">defer</span><span class="w"> </span><span class="nx">conn</span><span class="p">.</span><span class="nf">Close</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">json</span><span class="p">.</span><span class="nf">NewEncoder</span><span class="p">(</span><span class="nx">conn</span><span class="p">).</span><span class="nf">Encode</span><span class="p">(</span><span class="kd">map</span><span class="p">[</span><span class="kt">string</span><span class="p">]</span><span class="kt">any</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="s">&#34;id&#34;</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;q1&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;op&#34;</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;ask&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;kind&#34;</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;yesno&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;text&#34;</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;Deploy to production?&#34;</span><span class="p">,</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">})</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">sc</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">bufio</span><span class="p">.</span><span class="nf">NewScanner</span><span class="p">(</span><span class="nx">conn</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="nx">sc</span><span class="p">.</span><span class="nf">Scan</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="kd">var</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="kd">struct</span><span class="p">{</span><span class="w"> </span><span class="nx">Event</span><span class="p">,</span><span class="w"> </span><span class="nx">ID</span><span class="p">,</span><span class="w"> </span><span class="nx">Value</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="nx">json</span><span class="p">.</span><span class="nf">Unmarshal</span><span class="p">(</span><span class="nx">sc</span><span class="p">.</span><span class="nf">Bytes</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">e</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">ID</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&#34;q1&#34;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Event</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&#34;answer&#34;</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">Event</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&#34;closed&#34;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="nx">e</span><span class="p">.</span><span class="nx">Event</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">Value</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="k">return</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre><p>The program doesn't start the daemon. Run <code>clippy daemon</code> first, or run any <code>clippy</code> command,
+which starts it. The program then reads an <code>answer</code> event with the value <code>yes</code> or <code>no</code>. A
+<code>closed</code> event means the user gave no answer. Its <code>reason</code> says why.</p>
+<p>The <a href="protocol.html">wire protocol</a> lists each request, event, and closing reason. A client can
+ask, show a <a href="decision-trees.html">decision tree</a>, play an animation, and read the settings.</p>
+<p>To read what the user types after selecting Clippy, send <code>{&quot;op&quot;:&quot;subscribe&quot;}</code>, and read the events with
+the id <code>click</code>.</p>
+<h2 id="embed-the-core">Embed the core</h2>
+<p>The core is a Go package with no operating system code. It builds for every <code>GOOS</code>, and for
+<code>GOOS=js GOARCH=wasm</code>. A host paints the frame, sends the pointer and the keys, and plays the
+events. The desktop binary and the browser library are two hosts of the same core.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">go get git.grey.ooo/packages/clippy/core
+</span></span></code></pre><p>The source lives on <code>git.grey.ooo</code>, not on GitHub. A module that sits on a private host needs
+<code>GOPRIVATE=git.grey.ooo</code> and access to the repository.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kn">package</span><span class="w"> </span><span class="nx">main</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kn">import</span><span class="w"> </span><span class="p">(</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;fmt&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;time&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="s">&#34;git.grey.ooo/packages/clippy/core&#34;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="kd">func</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">events</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nb">make</span><span class="p">(</span><span class="kd">chan</span><span class="w"> </span><span class="nx">core</span><span class="p">.</span><span class="nx">Event</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">a</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">core</span><span class="p">.</span><span class="nf">New</span><span class="p">(</span><span class="nx">core</span><span class="p">.</span><span class="nx">Options</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="nx">Emit</span><span class="p">:</span><span class="w"> </span><span class="kd">func</span><span class="p">(</span><span class="nx">e</span><span class="w"> </span><span class="nx">core</span><span class="p">.</span><span class="nx">Event</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">events</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="p">},</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">})</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">a</span><span class="p">.</span><span class="nf">Do</span><span class="p">(</span><span class="nx">core</span><span class="p">.</span><span class="nx">Request</span><span class="p">{</span><span class="nx">ID</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;1&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">Op</span><span class="p">:</span><span class="w"> </span><span class="nx">core</span><span class="p">.</span><span class="nx">OpShow</span><span class="p">})</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">a</span><span class="p">.</span><span class="nf">Do</span><span class="p">(</span><span class="nx">core</span><span class="p">.</span><span class="nx">Request</span><span class="p">{</span><span class="nx">ID</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;2&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">Op</span><span class="p">:</span><span class="w"> </span><span class="nx">core</span><span class="p">.</span><span class="nx">OpAsk</span><span class="p">,</span><span class="w"> </span><span class="nx">Kind</span><span class="p">:</span><span class="w"> </span><span class="nx">core</span><span class="p">.</span><span class="nx">KindYesNo</span><span class="p">,</span><span class="w"> </span><span class="nx">Text</span><span class="p">:</span><span class="w"> </span><span class="s">&#34;Ship it?&#34;</span><span class="p">})</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="nx">tick</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nf">NewTicker</span><span class="p">(</span><span class="mi">33</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nx">Millisecond</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">defer</span><span class="w"> </span><span class="nx">tick</span><span class="p">.</span><span class="nf">Stop</span><span class="p">()</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="k">for</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">select</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">case</span><span class="w"> </span><span class="o">&lt;-</span><span class="nx">tick</span><span class="p">.</span><span class="nx">C</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="nx">a</span><span class="p">.</span><span class="nf">Update</span><span class="p">(</span><span class="mi">33</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">time</span><span class="p">.</span><span class="nx">Millisecond</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">a</span><span class="p">.</span><span class="nf">Render</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">Changed</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">Img</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">				</span><span class="nx">_</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="nx">f</span><span class="p">.</span><span class="nx">Img</span><span class="w"> </span><span class="c1">// paint the pixels in your window</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="k">case</span><span class="w"> </span><span class="nx">e</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="o">&lt;-</span><span class="nx">events</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="k">if</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">Event</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&#34;answer&#34;</span><span class="w"> </span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">				</span><span class="nx">fmt</span><span class="p">.</span><span class="nf">Println</span><span class="p">(</span><span class="s">&#34;the user said&#34;</span><span class="p">,</span><span class="w"> </span><span class="nx">e</span><span class="p">.</span><span class="nx">Value</span><span class="p">)</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">				</span><span class="k">return</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">			</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">		</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">	</span><span class="p">}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">}</span><span class="w">
+</span></span></span></code></pre><p>A host does four jobs.</p>
+<ol>
+<li>Call <code>Update(dt)</code> often. This moves time forward.</li>
+<li>Call <code>Render(scale)</code> and put the picture on the screen. The frame holds premultiplied
+pixels, and <code>Changed</code> tells you when to repaint.</li>
+<li>Send <code>Pointer</code>, <code>Key</code>, and <code>Text</code> calls from your window system.</li>
+<li>Read the events from <code>Emit</code>. The core can't move a window or read a file, so your host
+does that.</li>
+</ol>
+<p><code>Options.Features</code> tells the core what the host can do. The settings panel shows a control only
+when the host can act on it. <code>Options.Policy</code> limits what the user may change. All methods of
+<code>Agent</code> are safe to call from many goroutines. The <a href="architecture.html">architecture page</a> lists
+each method.</p>
+<h3 id="characters">Characters</h3>
+<p>With no <code>Source</code>, the core offers Pip, the original character. To offer the Clippy art, pass a
+<code>CharacterSource</code> that reads Clippy.JS character folders. The daemon does this with the flag
+<code>--characters DIR</code>. The release binary has the art built in. See <a href="characters.html">Characters</a>.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>You need Go 1.26 or later.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">go build -o clippy ./cmd/clippy
+</span></span><span class="line"><span class="cl"><span class="nv">CGO_ENABLED</span><span class="o">=</span><span class="m">0</span> go <span class="nb">test</span> ./...
+</span></span></code></pre><p>The art isn't in the repository. A source build holds Pip only. To build with the art, run
+<code>tools/build-release.sh --art ART_REPO</code>. See <a href="building.html">Building and testing</a>.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="javascript.html"><span>Previous</span>Clippy on a web page</a>
+      <a class="next" href="architecture.html"><span>Next</span>Architecture</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#run-the-binary">Run the binary</a></li><li class="l2"><a href="#talk-to-the-daemon-from-go">Talk to the daemon from Go</a></li><li class="l2"><a href="#embed-the-core">Embed the core</a></li><li class="l3"><a href="#characters">Characters</a></li><li class="l2"><a href="#build-from-source">Build from source</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture | Clippy</title>
+
+
+<meta name="description" content="Clippy has one core and several hosts. The core does all the work. A host only shows the pictures and passes on the input.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Architecture | Clippy">
+<meta property="og:description" content="Clippy has one core and several hosts. The core does all the work. A host only shows the pictures and passes on the input.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Architecture | Clippy">
+<meta name="twitter:description" content="Clippy has one core and several hosts. The core does all the work. A host only shows the pictures and passes on the input.">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html" aria-current="page">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Start</p>
+    <h1 class="doc-title">Architecture</h1>
+    <div class="prose">
+<h1 id="architecture">Architecture</h1>
+<p>Clippy has one core and several hosts. The core does all the work. A host only shows the
+pictures and passes on the input.</p>
+<p><figure class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="arch" viewBox="0 0 640 590" role="img" aria-labelledby="arch-t arch-d" font-family="var(--font, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif)">
+  <title id="arch-t">How Clippy fits together</title>
+  <desc id="arch-d">Any process talks to the desktop binary over a socket with JSON lines. A page script talks to the WebAssembly library with promises. Both hosts send input and time to the portable Go core, and get frames and events back. The core holds state and timing, the raster, decision trees, settings and policy, and characters.</desc>
+  <style>
+    svg.arch { --a-bg: var(--surface, #ffffff); --a-ink: var(--ink, #182033); --a-muted: var(--muted, #4b5468); --a-line: var(--line, #c3cddf); --a-accent: var(--accent, #0b7f6d); --a-soft: var(--accent-soft, #d8f6f0); }
+    @media (prefers-color-scheme: dark) { svg.arch { --a-bg: var(--surface, #141c36); --a-ink: var(--ink, #e6ebf6); --a-muted: var(--muted, #98a3bd); --a-line: var(--line, #3a4870); --a-accent: var(--accent, #2fd4b8); --a-soft: var(--accent-soft, #123a40); } }
+    svg.arch .box { fill: var(--a-bg); stroke: var(--a-line); stroke-width: 2; }
+    svg.arch .core { fill: var(--a-soft); stroke: var(--a-accent); stroke-width: 2.5; }
+    svg.arch .part { fill: var(--a-bg); stroke: var(--a-accent); stroke-width: 1.5; }
+    svg.arch .t { fill: var(--a-ink); font-size: 18px; font-weight: 700; }
+    svg.arch .p { fill: var(--a-ink); font-size: 15px; font-weight: 700; }
+    svg.arch .s { fill: var(--a-muted); font-size: 13.5px; }
+    svg.arch .h { fill: var(--a-accent); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    svg.arch .l { fill: var(--a-muted); font-size: 13.5px; }
+    svg.arch .arrow { stroke: var(--a-accent); stroke-width: 2.4; fill: none; }
+    svg.arch .head { fill: var(--a-accent); }
+    svg.arch .c { text-anchor: middle; }
+  </style>
+  <defs>
+    <marker id="arch-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="head" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- Callers -->
+  <text class="h" x="20" y="20">Callers</text>
+  <rect class="box" x="20" y="30" width="280" height="84" rx="14"/>
+  <text class="t c" x="160" y="62">Any process</text>
+  <text class="s c" x="160" y="84">a script, a CI job, a program</text>
+  <text class="s c" x="160" y="102">clippy say, clippy ask</text>
+
+  <rect class="box" x="340" y="30" width="280" height="84" rx="14"/>
+  <text class="t c" x="480" y="62">Page script</text>
+  <text class="s c" x="480" y="84">async and await</text>
+  <text class="s c" x="480" y="102">in any web page</text>
+
+  <!-- Callers to hosts -->
+  <line class="arrow" x1="160" y1="116" x2="160" y2="196" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="174" y="152">JSON lines</text>
+  <text class="l" x="174" y="170">on a socket</text>
+  <line class="arrow" x1="480" y1="116" x2="480" y2="196" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="494" y="152">promises</text>
+  <text class="l" x="494" y="170">and events</text>
+
+  <!-- Hosts -->
+  <text class="h" x="20" y="214">Hosts</text>
+  <rect class="box" x="20" y="224" width="280" height="84" rx="14"/>
+  <text class="t c" x="160" y="256">Desktop binary</text>
+  <text class="s c" x="160" y="278">daemon and client in one</text>
+  <text class="s c" x="160" y="296">window, terminal, headless</text>
+
+  <rect class="box" x="340" y="224" width="280" height="84" rx="14"/>
+  <text class="t c" x="480" y="256">WebAssembly library</text>
+  <text class="s c" x="480" y="278">clippy.js and a canvas</text>
+  <text class="s c" x="480" y="296">the same core, compiled</text>
+
+  <!-- Hosts to core -->
+  <line class="arrow" x1="160" y1="310" x2="160" y2="400" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="174" y="346">frames out</text>
+  <text class="l" x="174" y="364">input and time in</text>
+  <line class="arrow" x1="480" y1="310" x2="480" y2="400" marker-end="url(#arch-head)" marker-start="url(#arch-head)"/>
+  <text class="l" x="494" y="346">frames out</text>
+  <text class="l" x="494" y="364">input and time in</text>
+
+  <!-- Core -->
+  <rect class="core" x="20" y="402" width="600" height="176" rx="18"/>
+  <text class="t" x="40" y="432">Portable Go core</text>
+  <text class="s" x="212" y="432">no operating system code</text>
+
+  <rect class="part" x="36" y="446" width="184" height="54" rx="10"/>
+  <text class="p" x="50" y="468">State and timing</text>
+  <text class="s" x="50" y="488">animation, idle, queue</text>
+  <rect class="part" x="228" y="446" width="184" height="54" rx="10"/>
+  <text class="p" x="242" y="468">Raster</text>
+  <text class="s" x="242" y="488">character, balloon, menu</text>
+  <rect class="part" x="420" y="446" width="184" height="54" rx="10"/>
+  <text class="p" x="434" y="468">Decision trees</text>
+  <text class="s" x="434" y="488">buttons, yes or no, text</text>
+
+  <rect class="part" x="36" y="510" width="280" height="54" rx="10"/>
+  <text class="p" x="50" y="532">Settings and policy</text>
+  <text class="s" x="50" y="552">what the user may change</text>
+  <rect class="part" x="324" y="510" width="280" height="54" rx="10"/>
+  <text class="p" x="338" y="532">Characters</text>
+  <text class="s" x="338" y="552">Pip, and art that you install</text>
+</svg>
+</figure></p>
+<p>Callers talk to a host. A host talks to the core.</p>
+<h2 id="the-core">The core</h2>
+<p>The <code>core</code> package has no operating system code. It builds for the desktop and for
+<code>GOOS=js GOARCH=wasm</code> from the same source. It owns:</p>
+<ul>
+<li>The animation state, and the idle timer.</li>
+<li>The balloon queue, and the layout and painting of each balloon.</li>
+<li>The decision tree runner.</li>
+<li>The settings, the right-click menu, and the settings panel.</li>
+<li>The list of characters, and the loaders for them.</li>
+</ul>
+<p>The core draws with <code>github.com/fogleman/gg</code> and the Go fonts. It doesn't touch a window, a
+socket, a file, or a clock. A host gives it time.</p>
+<h2 id="the-host">The host</h2>
+<p>A host does four things.</p>
+<ol>
+<li>It calls <code>Update(dt)</code> often. This moves time forward.</li>
+<li>It calls <code>Render(scale)</code> and puts the picture on the screen.</li>
+<li>It sends pointer events, key presses, and typed text to the core.</li>
+<li>It reads the events the core emits, and it applies the settings the core can't apply.</li>
+</ol>
+<p>The core can't move a window, keep it on top of other windows, or read a file. These are the
+jobs of the host. A host tells the core which of them it can do through the <code>Features</code> option. The
+settings panel shows a control only when the host can act on it.</p>
+<h2 id="the-agent-interface">The agent interface</h2>
+<p>An <code>Agent</code> holds the whole state of one helper. All its methods are safe to call from many
+goroutines.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>New(Options)</code></td>
+<td>Make an agent. It starts hidden.</td>
+</tr>
+<tr>
+<td><code>Do(Request)</code></td>
+<td>Run one request. Every answer goes to the <code>Emit</code> callback.</td>
+</tr>
+<tr>
+<td><code>Update(dt)</code></td>
+<td>Move time forward. Call it at most 60 times a second.</td>
+</tr>
+<tr>
+<td><code>Render(scale)</code></td>
+<td>Return a <code>Frame</code>: premultiplied pixels, the logical size, and a <code>Changed</code> flag.</td>
+</tr>
+<tr>
+<td><code>Pointer(kind, x, y)</code></td>
+<td>Send a pointer event. It returns the thing under the pointer.</td>
+</tr>
+<tr>
+<td><code>Key(name)</code></td>
+<td>Send a named key. It returns true when the core used it.</td>
+</tr>
+<tr>
+<td><code>Text(s)</code></td>
+<td>Send typed text.</td>
+</tr>
+<tr>
+<td><code>Answer(button, text)</code></td>
+<td>Answer the open balloon from code.</td>
+</tr>
+<tr>
+<td><code>Regions()</code></td>
+<td>Report where the character, the balloon, and the buttons are.</td>
+</tr>
+<tr>
+<td><code>State()</code></td>
+<td>Report the state of the agent.</td>
+</tr>
+<tr>
+<td><code>Settings()</code>, <code>SetSettings</code>, <code>Config</code></td>
+<td>Read and change the settings.</td>
+</tr>
+<tr>
+<td><code>SetSystemDark(bool)</code></td>
+<td>Tell the core that the system prefers a dark look.</td>
+</tr>
+<tr>
+<td><code>UseCharacter(id, c)</code></td>
+<td>Give the core a character that the host fetched.</td>
+</tr>
+<tr>
+<td><code>SetPolicy(Policy)</code></td>
+<td>Change what the user may do.</td>
+</tr>
+<tr>
+<td><code>Cancel(prefix)</code></td>
+<td>Drop the balloons whose request id starts with the prefix.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>Options</code> struct sets the starting character, the theme, the random seed, the <code>Emit</code> and
+<code>OnMove</code> callbacks, a <code>CharacterSource</code>, the saved settings, the host features, the system
+theme, and the <code>Policy</code>.</p>
+<h3 id="the-policy">The policy</h3>
+<p>A <code>Policy</code> limits what the user can do. A page or a daemon that embeds Clippy sets it. It has
+three parts: <code>Allow</code>, the settings the user can change, <code>Menu</code>, the items of the right-click
+menu, and <code>Click</code>, what happens when the user selects the character. The host and any client can still change
+every setting with <code>Config</code>. The policy limits the user only. See <a href="settings.html">Settings</a>.</p>
+<p><code>SetPolicy</code> replaces the policy and closes an open panel or menu. <code>SetPolicyJSON</code> merges a JSON
+patch and rejects unknown setting names and menu items.</p>
+<h3 id="the-text-prompt">The text prompt</h3>
+<p>When the user selects the character, it plays a short happy animation and opens a text prompt.
+The policy can turn the prompt off. The answer is an <code>answer</code> event with the id <code>click</code> and the
+kind <code>text</code>.
+No client owns that id, so a host decides who gets it. The daemon sends it to every client that
+subscribed. A page raises a <code>prompt</code> event and calls its <code>onPrompt</code> function.</p>
+<h3 id="pointer-kinds-and-hits">Pointer kinds and hits</h3>
+<p>A pointer event is one of <code>PointerMove</code>, <code>PointerDown</code>, <code>PointerUp</code>, <code>PointerLeave</code>,
+<code>PointerCancel</code>, or <code>PointerContext</code>. The context kind is the right button or a long press. It
+opens the menu.</p>
+<p>A host that turns a press into a drag of its window sends <code>PointerCancel</code> in place of
+<code>PointerUp</code>. Then the core doesn't count the drag as a press.</p>
+<p>The core answers with a <code>Hit</code>: <code>HitNone</code>, <code>HitCharacter</code>, <code>HitBalloon</code>, <code>HitButton</code>,
+<code>HitField</code>, or <code>HitClose</code>. A host uses it to pick a cursor and to decide when a press starts a
+drag.</p>
+<h3 id="keys">Keys</h3>
+<p><code>Key</code> takes <code>Backspace</code>, <code>Delete</code>, <code>Enter</code>, <code>Escape</code>, <code>ArrowLeft</code>, <code>ArrowRight</code>, <code>Home</code>, and
+<code>End</code>. <code>Text</code> takes typed characters. In a button question the keys 1 to 4 press a button. In a
+yes or no question, <code>y</code> and <code>n</code> answer.</p>
+<h2 id="event-flow">Event flow</h2>
+<ol>
+<li>A client sends a <code>Request</code>. On the desktop it arrives on the socket. In a page it comes from
+a method of <code>clippy.js</code>.</li>
+<li>The agent queues a balloon. If Clippy is out of sight, the agent shows it first.</li>
+<li>The agent emits <code>ok</code>, then <code>shown</code> when the balloon opens.</li>
+<li>The user presses a button or types. The host sends the pointer or key events to the core.</li>
+<li>The agent emits <code>answer</code>, or <code>closed</code> when nobody answers. A tree also emits <code>done</code>.</li>
+</ol>
+<p>Each event that belongs to a request carries the id of that request. Events with no id, such
+as <code>visible</code> and <code>settings</code>, are broadcasts. The <a href="protocol.html">wire protocol</a> lists them all.</p>
+<h2 id="why-one-core">Why one core</h2>
+<p>The desktop binary and the web page run the same Go code. A balloon looks the same in both. A
+decision tree gives the same answer in both. The tests run once, on the core.</p>
+<p>The same code also makes the pictures in this documentation. <code>clippy render DIR</code> runs the core
+with a fixed seed and saves the frames.</p>
+<h2 id="packages">Packages</h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core/</code></td>
+<td>The portable core.</td>
+</tr>
+<tr>
+<td><code>internal/daemon/</code></td>
+<td>The socket server and the client library.</td>
+</tr>
+<tr>
+<td><code>internal/assets/</code></td>
+<td>The code that draws the pictures of the docs.</td>
+</tr>
+<tr>
+<td><code>cmd/clippy/</code></td>
+<td>The desktop binary: daemon, client, and frontends.</td>
+</tr>
+<tr>
+<td><code>cmd/clippy-wasm/</code></td>
+<td>The WebAssembly build of the core.</td>
+</tr>
+<tr>
+<td><code>cmd/sitegen/</code></td>
+<td>The generator of the documentation site.</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td><code>clippy.js</code>, the browser wrapper.</td>
+</tr>
+<tr>
+<td><code>site-src/</code></td>
+<td>The templates and static files of the site.</td>
+</tr>
+<tr>
+<td><code>packaging/</code></td>
+<td>The Arch and Alpine packages of the Win-TC assistant. See <a href="packaging.html">Packaging</a>.</td>
+</tr>
+</tbody>
+</table>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="go.html"><span>Previous</span>Clippy for desktop programs</a>
+      <a class="next" href="features.html"><span>Next</span>Features</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#the-core">The core</a></li><li class="l2"><a href="#the-host">The host</a></li><li class="l2"><a href="#the-agent-interface">The agent interface</a></li><li class="l3"><a href="#the-policy">The policy</a></li><li class="l3"><a href="#the-text-prompt">The text prompt</a></li><li class="l3"><a href="#pointer-kinds-and-hits">Pointer kinds and hits</a></li><li class="l3"><a href="#keys">Keys</a></li><li class="l2"><a href="#event-flow">Event flow</a></li><li class="l2"><a href="#why-one-core">Why one core</a></li><li class="l2"><a href="#packages">Packages</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

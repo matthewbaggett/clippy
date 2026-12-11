@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characters | Clippy</title>
+
+
+<meta name="description" content="A character draws the helper. The default is Clippy, from the Microsoft art. The core also has one built-in character, Pip, in three colours, which it...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Characters | Clippy">
+<meta property="og:description" content="A character draws the helper. The default is Clippy, from the Microsoft art. The core also has one built-in character, Pip, in three colours, which it...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Characters | Clippy">
+<meta name="twitter:description" content="A character draws the helper. The default is Clippy, from the Microsoft art. The core also has one built-in character, Pip, in three colours, which it...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html" aria-current="page">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Use</p>
+    <h1 class="doc-title">Characters</h1>
+    <div class="prose">
+<h1 id="characters">Characters</h1>
+<p>A character draws the helper. The default is Clippy, from the Microsoft art. The core also has
+one built-in character, Pip, in three colours, which it uses when a build has no art. It can
+play characters in the Clippy.JS format, which is how you use the original Office
+characters.</p>
+<p><img src="img/pip-states.png" alt="Pip in each of its states"></p>
+<h2 id="the-art-rule">The art rule</h2>
+<p>The Microsoft characters are the default art. The art comes from the private repository
+<code>os/win-tc-assistant-art</code>. The owner set these rules on 2026-12-06.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>In git</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A screenshot or a render that shows the art</td>
+<td>Permitted. It may go in the README, the docs, and the site.</td>
+</tr>
+<tr>
+<td>A final binary that holds the art</td>
+<td>Permitted. The desktop <code>clippy</code> and the web bundle may embed it.</td>
+</tr>
+<tr>
+<td>A source file of the art: <code>agent.js</code>, <code>map.png</code>, a sound file</td>
+<td><strong>No.</strong> Never commit one.</td>
+</tr>
+<tr>
+<td>The package <code>grey-clippy-art</code> on a public registry</td>
+<td><strong>No.</strong> The owner decides that apart.</td>
+</tr>
+</tbody>
+</table>
+<p>Clippy is the default character wherever the art is present. Pip is the fallback for a build with
+no art, such as a build in CI.</p>
+<p>A build with <code>-tags art</code> embeds the art in the desktop binary. <code>tools/build-release.sh --art</code>
+reads the art from the private repository, embeds it, and builds the binaries and the web
+bundle. The build leaves the source files in the git-ignored folder
+<code>internal/chars/embedded/characters/</code>. Remove them from the host after a run.</p>
+<p>The web bundle does not embed the art in the WebAssembly module. It ships one folder for each
+character in <code>characters/</code>, with that character's <code>agent.js</code> and its own sprite sheet
+<code>map.png</code>. The file <code>characters/characters.json</code> lists them. <code>clippy.js</code> reads the list, and
+it fetches only the character in use. A page that never picks Merlin never downloads Merlin.
+<code>tools/build-web.sh</code> builds this with <code>CLIPPY_ART=DIR</code>. <code>CLIPPY_CHARACTERS=Clippy,Merlin</code> ships
+only those characters.</p>
+<p><code>clippy render docs/img</code> makes the pictures of Pip. With <code>--art DIR</code>, it makes the same
+pictures with the Clippy art. Those files end in <code>-art</code>.</p>
+<p><img src="img/settings-panel-art.png" alt="Clippy in the settings panel"></p>
+<p>Microsoft owns the original characters. The owner chose them as the default art on 2026-11-17
+and took the risk. See <a href="packaging.html">Packaging</a>.</p>
+<h2 id="pip">Pip</h2>
+<p>Pip is original art. It's a small grey pebble with an antenna. Its bulb shows the mood. Code
+draws it, so it needs no image files.</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Name</th>
+<th>Look</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pip</code></td>
+<td>Pip</td>
+<td>Grey body, teal bulb</td>
+</tr>
+<tr>
+<td><code>dusk</code></td>
+<td>Dusk</td>
+<td>Lilac body, pink bulb</td>
+</tr>
+<tr>
+<td><code>moss</code></td>
+<td>Moss</td>
+<td>Green body, amber bulb</td>
+</tr>
+</tbody>
+</table>
+<h3 id="animations">Animations</h3>
+<p>Every animation name works with <code>clippy play NAME</code> and <code>clippy.play(NAME)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Plays</th>
+<th>Length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Rest</code></td>
+<td>The pose between other animations. It loops.</td>
+<td>3.2 s</td>
+</tr>
+<tr>
+<td><code>Show</code></td>
+<td>Pip pops in with a bounce.</td>
+<td>0.55 s</td>
+</tr>
+<tr>
+<td><code>Hide</code></td>
+<td>Pip shrinks away.</td>
+<td>0.35 s</td>
+</tr>
+<tr>
+<td><code>Speak</code></td>
+<td>Pip talks while a balloon is open. It loops.</td>
+<td>1 s</td>
+</tr>
+<tr>
+<td><code>Think</code></td>
+<td>Pip looks up and to the side. The bulb turns blue and dots show. It loops.</td>
+<td>1.8 s</td>
+</tr>
+<tr>
+<td><code>Happy</code></td>
+<td>Pip jumps twice, with happy eyes and raised arms.</td>
+<td>1 s</td>
+</tr>
+<tr>
+<td><code>Sad</code></td>
+<td>Pip droops. The bulb turns blue and dim.</td>
+<td>1.6 s</td>
+</tr>
+<tr>
+<td><code>Alert</code></td>
+<td>Pip shakes and hops. The bulb flashes amber and red, and a <code>!</code> shows.</td>
+<td>0.9 s</td>
+</tr>
+<tr>
+<td><code>Wave</code></td>
+<td>Pip waves.</td>
+<td>1.5 s</td>
+</tr>
+<tr>
+<td><code>Blink</code></td>
+<td>One blink.</td>
+<td>0.24 s</td>
+</tr>
+<tr>
+<td><code>Look</code></td>
+<td>Pip's eyes glance from side to side.</td>
+<td>1.5 s</td>
+</tr>
+</tbody>
+</table>
+<p>When a balloon opens, Pip plays the animation of its <code>mood</code> first, if it has one. Then it
+plays <code>Speak</code> for as long as the text needs, up to 2.6 seconds, and returns to <code>Rest</code>. It does
+not keep talking while a question waits for an answer.</p>
+<table>
+<thead>
+<tr>
+<th>Mood words</th>
+<th>Animation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>happy</code>, <code>glad</code>, <code>success</code></td>
+<td><code>Happy</code></td>
+</tr>
+<tr>
+<td><code>alert</code>, <code>urgent</code>, <code>warning</code>, <code>error</code></td>
+<td><code>Alert</code></td>
+</tr>
+<tr>
+<td><code>sad</code>, <code>sorry</code></td>
+<td><code>Sad</code></td>
+</tr>
+<tr>
+<td><code>think</code>, <code>thinking</code>, <code>busy</code></td>
+<td><code>Think</code></td>
+</tr>
+<tr>
+<td><code>wave</code>, <code>hello</code></td>
+<td><code>Wave</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="idle-animations">Idle animations</h3>
+<p>While Clippy rests and nobody does anything, it plays an idle animation every 2.5 to 6
+seconds. This is the same idea as the idle animations of the original Office Assistant. The
+<code>idle</code> setting turns it off.</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Plays</th>
+<th>Length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Blink</code></td>
+<td>A blink. It comes up twice as often as the others.</td>
+<td>0.24 s</td>
+</tr>
+<tr>
+<td><code>Look</code></td>
+<td>Pip's eyes glance from side to side.</td>
+<td>1.5 s</td>
+</tr>
+<tr>
+<td><code>IdleSway</code></td>
+<td>Pip rocks from side to side.</td>
+<td>2.6 s</td>
+</tr>
+<tr>
+<td><code>IdleTap</code></td>
+<td>Pip taps a foot.</td>
+<td>1.8 s</td>
+</tr>
+<tr>
+<td><code>IdleScratch</code></td>
+<td>Pip scratches its head.</td>
+<td>2 s</td>
+</tr>
+<tr>
+<td><code>IdleBrow</code></td>
+<td>Pip raises its eyes.</td>
+<td>1.3 s</td>
+</tr>
+<tr>
+<td><code>IdleSnooze</code></td>
+<td>Pip falls asleep, with a <code>z</code> mark.</td>
+<td>7 s</td>
+</tr>
+</tbody>
+</table>
+<p>Pip plays <code>IdleSnooze</code> only after more than 40 seconds of quiet. Any request, key press, pointer
+press, or open balloon wakes it.</p>
+<p>The &quot;Animate!&quot; item of the menu and the &quot;Play an animation&quot; button of the settings panel play
+a random animation that isn't a plain pose.</p>
+<h2 id="sprite-sheet-characters">Sprite sheet characters</h2>
+<p>The Clippy.JS format describes a character as a folder with two files.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agent.js</code></td>
+<td>The frame size and the animations. Each animation lists frames, with a duration and the places of its images on the sheet.</td>
+</tr>
+<tr>
+<td><code>map.png</code></td>
+<td>The sprite sheet.</td>
+</tr>
+</tbody>
+</table>
+<p>The loader accepts the usual <code>agent.js</code> file, which wraps its object in a call. It reads the
+object between the first <code>{</code> and the last <code>}</code>. It needs a frame size and at least one
+animation. The loader ignores a <code>sounds-*.js</code> file in the folder.</p>
+<h3 id="names">Names</h3>
+<p>The core asks for the standard animation names. The loader maps each one to the first name the
+character has.</p>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Tries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Rest</code></td>
+<td><code>RestPose</code>, <code>Idle1_1</code></td>
+</tr>
+<tr>
+<td><code>Show</code></td>
+<td><code>Show</code>, <code>Greeting</code></td>
+</tr>
+<tr>
+<td><code>Hide</code></td>
+<td><code>Hide</code>, <code>GoodBye</code></td>
+</tr>
+<tr>
+<td><code>Speak</code></td>
+<td><code>Explain</code>, <code>Writing</code>, <code>Searching</code>, <code>Thinking</code></td>
+</tr>
+<tr>
+<td><code>Think</code></td>
+<td><code>Thinking</code>, <code>Processing</code>, <code>Searching</code></td>
+</tr>
+<tr>
+<td><code>Happy</code></td>
+<td><code>Congratulate</code>, <code>Congratulate_2</code>, <code>Greeting</code>, <code>Wave</code></td>
+</tr>
+<tr>
+<td><code>Sad</code></td>
+<td><code>EmptyTrash</code>, <code>LookDown</code>, <code>Hide</code></td>
+</tr>
+<tr>
+<td><code>Alert</code></td>
+<td><code>GetAttention</code>, <code>Alert</code>, <code>GestureUp</code></td>
+</tr>
+<tr>
+<td><code>Wave</code></td>
+<td><code>Wave</code>, <code>Greeting</code></td>
+</tr>
+<tr>
+<td><code>Look</code></td>
+<td><code>LookLeft</code>, <code>LookRight</code>, <code>LookUp</code>, <code>LookDown</code></td>
+</tr>
+</tbody>
+</table>
+<p>A native name works too, so <code>clippy play Congratulate</code> plays that animation as it is.</p>
+<p><code>Rest</code>, <code>Speak</code>, and <code>Think</code> loop. The others play once.</p>
+<h3 id="idle-animations-of-a-loaded-character">Idle animations of a loaded character</h3>
+<p>The idle timer plays every native animation whose name starts with <code>Idle</code>, except <code>Idle1_1</code>,
+which is the rest pose. A name that contains <code>Snooze</code> plays only after a long quiet, as it does
+for Pip.</p>
+<h3 id="branching">Branching</h3>
+<p>Many original animations branch. A frame can list other frames to jump to, each with a weight.
+Each play follows the branches at random, so the idle animations vary from one play to the next.</p>
+<p>The core calls this a sequence. A character that can branch implements <code>Sequencer</code>. Its
+<code>Sequence(name, rng)</code> picks one path and returns a <code>Seq</code> with a total duration and a <code>Draw</code>
+method. The loader caps a path at 400 frames and 25 seconds.</p>
+<h3 id="exit-branching">Exit branching</h3>
+<p>An animation can end early, for example when a balloon opens in the middle of an idle
+animation. The original characters use exit branches for this. A frame can name the frame to
+go to when the animation must stop. Following them, the character settles into its rest pose
+with no jump.</p>
+<p>A <code>Seq</code> that can do this also implements <code>Exiter</code>. <code>Exit(t)</code> follows the exit branches from the
+frame that shows at time <code>t</code>. It returns the new total duration and the time inside it.</p>
+<h3 id="where-the-loader-looks">Where the loader looks</h3>
+<p>On the desktop, the binary scans these folders for characters. A folder counts when it holds
+an <code>agent.js</code> and a <code>map.png</code>. Each folder under these paths is one character, and its folder
+name is its id.</p>
+<ol>
+<li>Each folder in <code>CLIPPY_CHARACTERS</code>, a path list like <code>PATH</code>.</li>
+<li><code>clippy/characters</code> and <code>wintc/assistant/characters</code> under <code>XDG_DATA_HOME</code>, which defaults
+to <code>~/.local/share</code>.</li>
+<li>The same two names under each folder in <code>XDG_DATA_DIRS</code>, which defaults to
+<code>/usr/local/share:/usr/share</code>.</li>
+<li>On macOS, <code>~/Library/Application Support/clippy/characters</code>.</li>
+</ol>
+<p>The binary rescans each time it needs the list. Art that you install later shows up with no
+restart. A missing folder adds nothing. When two folders hold the same id, the first
+one wins.</p>
+<p>The package <code>grey-clippy-art</code> installs into <code>/usr/share/wintc/assistant/characters</code>, so
+Clippy finds it with no setup.</p>
+<p>In a browser, the page fetches the files itself and hands them to the core. See
+<a href="browser.html">Clippy in the browser</a>.</p>
+<h3 id="install-the-art">Install the art</h3>
+<p>You need read access to the private repository <code>os/win-tc-assistant-art</code>. It holds one folder
+for each character under <code>agents/</code>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">git clone ssh://git@git.grey.ooo:222/os/win-tc-assistant-art.git art
+</span></span><span class="line"><span class="cl">mkdir -p ~/.local/share/clippy/characters
+</span></span><span class="line"><span class="cl">cp -R art/agents/* ~/.local/share/clippy/characters/
+</span></span></code></pre><p>On macOS, use <code>~/Library/Application Support/clippy/characters</code> as the target. Then run
+<code>clippy characters</code> to check the list. The scan marks every character it finds as art.</p>
+<h3 id="the-default-character">The default character</h3>
+<p>When the <code>character</code> setting is empty, the core picks the character for you. Clippy wins when
+you have installed it. Otherwise it picks the first art character. With no art, it picks the
+first original character, which is Pip.</p>
+<p>The settings panel lists art characters before the original ones and marks them with the note
+<code>art pack</code>. A user can pick any of them. The host saves the choice. See <a href="settings.html">Settings</a>.</p>
+<h2 id="write-your-own-character">Write your own character</h2>
+<p>Implement the <code>Character</code> interface in Go.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Name()</code></td>
+<td>The name of the character.</td>
+</tr>
+<tr>
+<td><code>Size()</code></td>
+<td>The width and height of one frame in logical pixels.</td>
+</tr>
+<tr>
+<td><code>Animations()</code></td>
+<td>The animation names that <code>Draw</code> knows.</td>
+</tr>
+<tr>
+<td><code>Duration(anim)</code></td>
+<td>The length of one play, whether it loops, and whether the name exists.</td>
+</tr>
+<tr>
+<td><code>Draw(dc, anim, t)</code></td>
+<td>Paints the frame at time <code>t</code>. The origin of the context is the top left of the frame.</td>
+</tr>
+</tbody>
+</table>
+<p>A character can also implement <code>Idler</code>, with an <code>Idles()</code> method that lists its idle
+animation names. It can implement <code>Sequencer</code> and <code>Exiter</code>, as the earlier sections describe.</p>
+<p>Pass the character in <code>Options.Character</code>. Or offer it through a <code>CharacterSource</code>, so the
+user can pick it in the settings panel. The core ships three sources: <code>BuiltinSource</code>, a
+<code>Registry</code> that a host fills, and <code>Combined</code>, which joins several. The first source that knows
+an id wins.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="browser.html"><span>Previous</span>Clippy in the browser</a>
+      <a class="next" href="protocol.html"><span>Next</span>Wire protocol</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#the-art-rule">The art rule</a></li><li class="l2"><a href="#pip">Pip</a></li><li class="l3"><a href="#animations">Animations</a></li><li class="l3"><a href="#idle-animations">Idle animations</a></li><li class="l2"><a href="#sprite-sheet-characters">Sprite sheet characters</a></li><li class="l3"><a href="#names">Names</a></li><li class="l3"><a href="#idle-animations-of-a-loaded-character">Idle animations of a loaded character</a></li><li class="l3"><a href="#branching">Branching</a></li><li class="l3"><a href="#exit-branching">Exit branching</a></li><li class="l3"><a href="#where-the-loader-looks">Where the loader looks</a></li><li class="l3"><a href="#install-the-art">Install the art</a></li><li class="l3"><a href="#the-default-character">The default character</a></li><li class="l2"><a href="#write-your-own-character">Write your own character</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

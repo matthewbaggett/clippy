@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The desktop binary | Clippy</title>
+
+
+<meta name="description" content="clippy is one binary. It&#39;s the daemon and the client. clippy daemon runs the helper. Every other command talks to the daemon, and starts it when it isn&#39;t...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="The desktop binary | Clippy">
+<meta property="og:description" content="clippy is one binary. It&#39;s the daemon and the client. clippy daemon runs the helper. Every other command talks to the daemon, and starts it when it isn&#39;t...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The desktop binary | Clippy">
+<meta name="twitter:description" content="clippy is one binary. It&#39;s the daemon and the client. clippy daemon runs the helper. Every other command talks to the daemon, and starts it when it isn&#39;t...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html" aria-current="page">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Use</p>
+    <h1 class="doc-title">The desktop binary</h1>
+    <div class="prose">
+<h1 id="the-desktop-binary">The desktop binary</h1>
+<p><code>clippy</code> is one binary. It's the daemon and the client. <code>clippy daemon</code> runs the helper. Every
+other command talks to the daemon, and starts it when it isn't running. Any process that can
+run a command, or write to a socket, can make Clippy appear, disappear, speak, and ask.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>You run a command, such as <code>clippy say &quot;Hi&quot;</code>.</li>
+<li>The command looks for the daemon on the socket. If none runs, it starts <code>clippy daemon</code> in
+its own session, with no flags. The daemon outlives the command.</li>
+<li>The command waits up to eight seconds for the socket to open.</li>
+<li>The command sends one request and prints the answer.</li>
+</ol>
+<p>The daemon logs to <code>clippy/clippy.log</code> in the user cache directory. A command that can't
+start the daemon points at that file.</p>
+<p>To start the daemon with flags, run it yourself before the first command.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy daemon --characters ~/art --policy policy.json <span class="p">&amp;</span>
+</span></span></code></pre><h2 id="the-socket">The socket</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You set <code>CLIPPY_SOCKET</code></td>
+<td>That path</td>
+</tr>
+<tr>
+<td>You set <code>XDG_RUNTIME_DIR</code></td>
+<td><code>$XDG_RUNTIME_DIR/clippy.sock</code></td>
+</tr>
+<tr>
+<td>Otherwise</td>
+<td><code>clippy/clippy.sock</code> in the user cache directory</td>
+</tr>
+</tbody>
+</table>
+<p>The daemon makes the folder with mode <code>0700</code> and the socket with mode <code>0600</code>. Only your user
+can connect. A new daemon removes a stale socket file. A second daemon on the
+same socket exits at once, and says so.</p>
+<p>Use <code>CLIPPY_SOCKET</code> to run a second Clippy, for a test, or to forward the socket to another
+machine. The protocol is in <a href="protocol.html">Wire protocol</a>.</p>
+<h2 id="frontends">Frontends</h2>
+<p>The daemon needs a frontend to show the agent. <code>--frontend</code> picks one.</p>
+<table>
+<thead>
+<tr>
+<th>Frontend</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>window</code></td>
+<td>Shows Clippy in a transparent window with no frame. It stays on top of other windows when the <code>onTop</code> setting is on. It has no Dock or taskbar entry.</td>
+</tr>
+<tr>
+<td><code>term</code></td>
+<td>Prints each balloon as text on standard error. It reads answers from standard input. Use it over a remote shell or in a test.</td>
+</tr>
+<tr>
+<td><code>headless</code></td>
+<td>Draws nothing. The agent still runs, so clients get all their events.</td>
+</tr>
+<tr>
+<td><code>auto</code></td>
+<td>The default. It uses <code>window</code> when the build has one. Otherwise it uses <code>term</code> when standard input is a terminal, and <code>headless</code> when it isn't.</td>
+</tr>
+</tbody>
+</table>
+<p>The window frontend is in the builds for macOS and Windows. On Linux it needs cgo. The build
+tag <code>nowindow</code> leaves it out, and so does <code>CGO_ENABLED=0</code> on Linux.</p>
+<h3 id="the-window">The window</h3>
+<ul>
+<li>The window is as big as the picture. It resizes with the balloon.</li>
+<li>Drag Clippy or its balloon to move it. A drag of less than 5 pixels counts as a press.</li>
+<li>A right-click on Clippy opens the <a href="settings.html">menu</a>. So does a right-click on its balloon.</li>
+<li>Pressing Clippy opens the text prompt. See <a href="#the-text-prompt">The text prompt</a>.</li>
+<li>Clippy starts in the corner that the <code>corner</code> setting names, which is the bottom right by
+default. The margin is 16 pixels. On macOS the margins clear the menu bar and the Dock.</li>
+<li>When you drag Clippy out of its corner, the <code>corner</code> setting becomes <code>free</code>. A <code>move</code> command
+does the same.</li>
+<li>On macOS the process has no Dock icon and no menu bar.</li>
+<li>The theme <code>auto</code> follows the system look on macOS. The daemon checks it every 15 seconds. On
+other systems <code>auto</code> means light.</li>
+</ul>
+<h3 id="the-terminal-frontend">The terminal frontend</h3>
+<pre class="chroma"><code><span class="line"><span class="cl">Pip says: Deploy to production?
+</span></span><span class="line"><span class="cl">  (y/n)
+</span></span></code></pre><p>Type <code>y</code> or <code>n</code>. For a button question, type the number of the button, or its id. For a text
+question, type a line. An empty line closes the balloon.</p>
+<h2 id="commands">Commands</h2>
+<h3 id="appear-and-disappear">Appear and disappear</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clippy show</code></td>
+<td>Makes Clippy appear.</td>
+</tr>
+<tr>
+<td><code>clippy hide</code></td>
+<td>Makes Clippy go away.</td>
+</tr>
+<tr>
+<td><code>clippy toggle</code></td>
+<td>Shows when hidden, hides when shown.</td>
+</tr>
+<tr>
+<td><code>clippy dismiss</code></td>
+<td>Closes the open balloon.</td>
+</tr>
+<tr>
+<td><code>clippy stop</code></td>
+<td>Stops the daemon.</td>
+</tr>
+<tr>
+<td><code>clippy state</code></td>
+<td>Prints the state as JSON. It prints <code>{&quot;running&quot;:false}</code> when no daemon runs.</td>
+</tr>
+</tbody>
+</table>
+<p><code>hide</code>, <code>dismiss</code>, <code>stop</code>, and <code>state</code> never start a daemon. With no daemon they do nothing and
+exit with 0.</p>
+<h3 id="talk">Talk</h3>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy say TEXT <span class="o">[</span>--mood M<span class="o">]</span> <span class="o">[</span>--title T<span class="o">]</span> <span class="o">[</span>--timeout S<span class="o">]</span> <span class="o">[</span>--wait<span class="o">]</span>
+</span></span></code></pre><p><code>say</code> shows a message and returns. <code>--wait</code> holds the command until the balloon closes.
+<code>--timeout</code> is in seconds. 0 picks a time from the length of the text. <code>-1</code> never closes the
+balloon. <code>--mood</code> is <code>happy</code>, <code>alert</code>, <code>sad</code>, <code>think</code>, or <code>wave</code>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy ask TEXT --button <span class="nv">ID</span><span class="o">=</span>LABEL ...    <span class="c1"># up to 4 buttons</span>
+</span></span><span class="line"><span class="cl">clippy choose TEXT OPTION ...            <span class="c1"># up to 4 options</span>
+</span></span><span class="line"><span class="cl">clippy yesno TEXT
+</span></span><span class="line"><span class="cl">clippy input TEXT <span class="o">[</span>--placeholder P<span class="o">]</span>
+</span></span></code></pre><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Prints</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ask</code></td>
+<td>The id of the button</td>
+<td>With no <code>--button</code>, it asks yes or no.</td>
+</tr>
+<tr>
+<td><code>choose</code></td>
+<td>The option</td>
+<td>The option is both the id and the label.</td>
+</tr>
+<tr>
+<td><code>yesno</code></td>
+<td><code>yes</code> or <code>no</code></td>
+<td>Exits with 0 for yes and 1 for no.</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>The text</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Each of them takes <code>--mood</code>, <code>--title</code>, and <code>--timeout</code>. The timeout is the time to wait for an
+answer. 0 waits for ever. <code>--json</code> prints the whole <code>answer</code> event instead of the value.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="k">if</span> clippy yesno <span class="s2">&#34;Deploy to production?&#34;</span><span class="p">;</span> <span class="k">then</span> ./deploy.sh<span class="p">;</span> <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="nv">branch</span><span class="o">=</span><span class="k">$(</span>clippy choose <span class="s2">&#34;Which branch?&#34;</span> main next hotfix<span class="k">)</span> <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span>
+</span></span></code></pre><h3 id="decision-trees">Decision trees</h3>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy tree check FILE<span class="p">|</span>-
+</span></span><span class="line"><span class="cl">clippy tree run FILE<span class="p">|</span>- <span class="o">[</span>--var NAME<span class="o">]</span> <span class="o">[</span>--json<span class="o">]</span>
+</span></span></code></pre><p><code>-</code> reads the tree from standard input. See <a href="decision-trees.html">Decision trees</a>.</p>
+<h3 id="settings">Settings</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clippy settings</code></td>
+<td>Opens the settings panel.</td>
+</tr>
+<tr>
+<td><code>clippy menu</code></td>
+<td>Opens the right-click menu.</td>
+</tr>
+<tr>
+<td><code>clippy config get</code></td>
+<td>Prints the settings as JSON. With no daemon, it prints the saved file.</td>
+</tr>
+<tr>
+<td><code>clippy config set KEY=VALUE ...</code></td>
+<td>Changes settings and prints the result.</td>
+</tr>
+<tr>
+<td><code>clippy characters [--json]</code></td>
+<td>Lists the characters. A <code>*</code> marks the one in use.</td>
+</tr>
+</tbody>
+</table>
+<p><code>config set</code> takes the keys <code>character</code>, <code>scale</code>, <code>opacity</code>, <code>idle</code>, <code>balloonTime</code>, <code>theme</code>,
+<code>quiet</code>, <code>corner</code>, and <code>onTop</code>. <code>true</code> and <code>false</code> become booleans. Numbers become numbers.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy config <span class="nb">set</span> <span class="nv">scale</span><span class="o">=</span>1.5 <span class="nv">theme</span><span class="o">=</span>dark <span class="nv">quiet</span><span class="o">=</span><span class="nb">true</span>
+</span></span><span class="line"><span class="cl">clippy characters
+</span></span></code></pre><p>The ranges and the meaning of each key are in <a href="settings.html">Settings</a>.</p>
+<h3 id="the-text-prompt">The text prompt</h3>
+<p>When the user presses Clippy, a text prompt opens. The answer has no client to go to. The daemon
+sends it to every client that listens.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy listen          <span class="c1"># prints what the user types after a click</span>
+</span></span><span class="line"><span class="cl">clippy listen --all    <span class="c1"># prints every event that has no owner</span>
+</span></span></code></pre><p><code>listen</code> stays running until you press Ctrl-C. It prints one JSON line for each answer.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;event&#34;</span><span class="p">:</span><span class="s2">&#34;answer&#34;</span><span class="p">,</span><span class="nt">&#34;id&#34;</span><span class="p">:</span><span class="s2">&#34;click&#34;</span><span class="p">,</span><span class="nt">&#34;kind&#34;</span><span class="p">:</span><span class="s2">&#34;text&#34;</span><span class="p">,</span><span class="nt">&#34;value&#34;</span><span class="p">:</span><span class="s2">&#34;how do I deploy?&#34;</span><span class="p">,</span><span class="nt">&#34;text&#34;</span><span class="p">:</span><span class="s2">&#34;how do I deploy?&#34;</span><span class="p">}</span>
+</span></span></code></pre><p>Read the lines to react to the user. This script answers each question.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy listen <span class="p">|</span> <span class="k">while</span> <span class="nb">read</span> -r line<span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">text</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$line</span><span class="s2">&#34;</span> <span class="p">|</span> jq -r .text<span class="k">)</span>
+</span></span><span class="line"><span class="cl">  clippy say <span class="s2">&#34;You said: </span><span class="nv">$text</span><span class="s2">&#34;</span> --timeout <span class="m">5</span>
+</span></span><span class="line"><span class="cl"><span class="k">done</span>
+</span></span></code></pre><p><code>--all</code> prints the events that have no owner, such as <code>visible</code>, <code>settings</code>, and the answers
+to the text prompt. An event that belongs to another client goes to that client only.</p>
+<p>Turn the prompt off with <code>clippy daemon --no-click</code>, or with the policy.</p>
+<h3 id="the-voice">The voice</h3>
+<p>The voice is off by default. Turn it on with <code>clippy config set voice=true</code>. Only the window
+frontend plays sound. <code>clippy voice test [--preset clippy|pip|robot|villager]</code> says a test line and puts
+the settings back. See <a href="voice.html">Voice and typing</a>.</p>
+<h3 id="other">Other</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clippy play ANIMATION</code></td>
+<td>Plays an animation. See <a href="characters.html">Characters</a>.</td>
+</tr>
+<tr>
+<td><code>clippy move X Y</code></td>
+<td>Moves the window to screen position <code>X</code>, <code>Y</code>.</td>
+</tr>
+<tr>
+<td><code>clippy pipe</code></td>
+<td>Copies JSON lines between standard input, standard output, and the daemon.</td>
+</tr>
+<tr>
+<td><code>clippy render DIR</code></td>
+<td>Draws the pictures of the documentation into <code>DIR</code>.</td>
+</tr>
+<tr>
+<td><code>clippy version</code></td>
+<td>Prints the version.</td>
+</tr>
+<tr>
+<td><code>clippy help</code></td>
+<td>Prints the usage.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-daemon">The daemon</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy daemon <span class="o">[</span>--frontend F<span class="o">]</span> <span class="o">[</span>--socket PATH<span class="o">]</span> <span class="o">[</span>--characters DIR ...<span class="o">]</span> <span class="o">[</span>--policy FILE<span class="p">|</span>JSON<span class="o">]</span> <span class="o">[</span>--no-click<span class="o">]</span> <span class="o">[</span>--no-audio<span class="o">]</span>
+</span></span></code></pre><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--frontend</code></td>
+<td><code>window</code>, <code>term</code>, <code>headless</code>, or <code>auto</code>.</td>
+</tr>
+<tr>
+<td><code>--socket</code></td>
+<td>The socket path. It sets <code>CLIPPY_SOCKET</code> for this run.</td>
+</tr>
+<tr>
+<td><code>--characters</code></td>
+<td>A folder of Clippy.JS characters. Repeat it for more folders.</td>
+</tr>
+<tr>
+<td><code>--policy</code></td>
+<td>What the user may do. A JSON file, or a JSON object.</td>
+</tr>
+<tr>
+<td><code>--no-click</code></td>
+<td>Pressing Clippy opens no text prompt.</td>
+</tr>
+<tr>
+<td><code>--no-audio</code></td>
+<td>Play no sound. <code>CLIPPY_NO_AUDIO=1</code> does the same. Only the window frontend makes sound.</td>
+</tr>
+</tbody>
+</table>
+<p>The daemon stops on <code>clippy stop</code>, on SIGINT, on SIGTERM, and when the user picks Quit in the
+menu. It writes the settings to disk before it exits.</p>
+<h3 id="the-policy">The policy</h3>
+<p>The policy limits what the user can change. It has three keys.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;allow&#34;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&#34;scale&#34;</span><span class="p">,</span> <span class="s2">&#34;theme&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;menu&#34;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&#34;settings&#34;</span><span class="p">,</span> <span class="s2">&#34;hide&#34;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;click&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;off&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Ask me anything.&#34;</span><span class="p">,</span> <span class="nt">&#34;placeholder&#34;</span><span class="p">:</span> <span class="s2">&#34;Type here&#34;</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre><p><code>allow</code> lists the settings the user can change. <code>menu</code> lists the menu items: <code>settings</code>,
+<code>animate</code>, <code>quiet</code>, <code>hide</code>, and <code>quit</code>. <code>click</code> sets the text prompt. The daemon refuses an
+unknown key, an unknown setting, and an unknown menu item, and it doesn't start. An operator
+can still change every setting with <code>clippy config set</code>. The policy limits the user only. See
+<a href="settings.html">Settings</a>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy daemon --policy <span class="s1">&#39;{&#34;allow&#34;: []}&#39;</span>      <span class="c1"># no settings, so the panel never opens</span>
+</span></span><span class="line"><span class="cl">clippy daemon --policy <span class="s1">&#39;{&#34;menu&#34;: []}&#39;</span>       <span class="c1"># no right click menu</span>
+</span></span><span class="line"><span class="cl">clippy daemon --no-click                    <span class="c1"># no prompt on a click</span>
+</span></span></code></pre><h3 id="files-and-folders">Files and folders</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The settings</td>
+<td><code>settings.json</code> in <code>clippy</code> in the user config directory. <code>CLIPPY_CONFIG</code> names another file.</td>
+</tr>
+<tr>
+<td>The log</td>
+<td><code>clippy.log</code> in <code>clippy</code> in the user cache directory.</td>
+</tr>
+<tr>
+<td>The socket</td>
+<td>See <a href="#the-socket">The socket</a>.</td>
+</tr>
+<tr>
+<td>The characters</td>
+<td>See below.</td>
+</tr>
+</tbody>
+</table>
+<p>The daemon looks for Clippy.JS characters in these places, in this order. Each folder under a
+place is one character.</p>
+<ol>
+<li>Each <code>--characters</code> flag.</li>
+<li>Each folder in <code>CLIPPY_CHARACTERS</code>, a path list like <code>PATH</code>.</li>
+<li><code>clippy/characters</code> and <code>wintc/assistant/characters</code> under <code>XDG_DATA_HOME</code>, which defaults
+to <code>~/.local/share</code>.</li>
+<li>The same two names under each folder in <code>XDG_DATA_DIRS</code>, which defaults to
+<code>/usr/local/share:/usr/share</code>.</li>
+<li>On macOS, <code>~/Library/Application Support/clippy/characters</code>.</li>
+</ol>
+<p>The daemon scans again each time it needs the list, so art that you install later shows up at
+once. The built-in characters are always there. See <a href="characters.html">Characters</a>.</p>
+<h2 id="exit-codes">Exit codes</h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Done, or the user said yes.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The user said no to <code>yesno</code>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The balloon closed with no answer: a timeout, a dismissal, or Clippy went away.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A failure, such as a bad argument, a bad tree, or a refused request.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>There is no daemon, and the command couldn't start one.</td>
+</tr>
+</tbody>
+</table>
+<p>A script can tell an answer from a refusal with these codes.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="features.html"><span>Previous</span>Features</a>
+      <a class="next" href="settings.html"><span>Next</span>Settings</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#the-socket">The socket</a></li><li class="l2"><a href="#frontends">Frontends</a></li><li class="l3"><a href="#the-window">The window</a></li><li class="l3"><a href="#the-terminal-frontend">The terminal frontend</a></li><li class="l2"><a href="#commands">Commands</a></li><li class="l3"><a href="#appear-and-disappear">Appear and disappear</a></li><li class="l3"><a href="#talk">Talk</a></li><li class="l3"><a href="#decision-trees">Decision trees</a></li><li class="l3"><a href="#settings">Settings</a></li><li class="l3"><a href="#the-text-prompt">The text prompt</a></li><li class="l3"><a href="#the-voice">The voice</a></li><li class="l3"><a href="#other">Other</a></li><li class="l2"><a href="#the-daemon">The daemon</a></li><li class="l3"><a href="#the-policy">The policy</a></li><li class="l3"><a href="#files-and-folders">Files and folders</a></li><li class="l2"><a href="#exit-codes">Exit codes</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

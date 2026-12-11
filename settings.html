@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | Clippy</title>
+
+
+<meta name="description" content="The user changes the settings in Clippy itself. The core draws a right-click menu and a settings panel. They look the same on the desktop and in a page.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Settings | Clippy">
+<meta property="og:description" content="The user changes the settings in Clippy itself. The core draws a right-click menu and a settings panel. They look the same on the desktop and in a page.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Settings | Clippy">
+<meta name="twitter:description" content="The user changes the settings in Clippy itself. The core draws a right-click menu and a settings panel. They look the same on the desktop and in a page.">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html" aria-current="page">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Use</p>
+    <h1 class="doc-title">Settings</h1>
+    <div class="prose">
+<h1 id="settings">Settings</h1>
+<p>The user changes the settings in Clippy itself. The core draws a right-click menu and a
+settings panel. They look the same on the desktop and in a page.</p>
+<h2 id="the-right-click-menu">The right-click menu</h2>
+<p>Right-click Clippy, its balloon, or a button. On a touch screen, a long press does the
+same. The menu opens next to the character.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Settings...</code></td>
+<td>Opens the settings panel.</td>
+</tr>
+<tr>
+<td><code>Animate!</code></td>
+<td>Plays a random animation.</td>
+</tr>
+<tr>
+<td><code>Quiet mode</code></td>
+<td>Turns quiet mode on or off. A check mark shows when it's on.</td>
+</tr>
+<tr>
+<td><code>Hide</code></td>
+<td>Makes Clippy go away.</td>
+</tr>
+<tr>
+<td><code>Quit</code></td>
+<td>Stops Clippy. It shows only when the host can quit.</td>
+</tr>
+</tbody>
+</table>
+<p><img src="img/context-menu.png" alt="The right-click menu"></p>
+<p>The arrow keys move through the menu. Escape closes it. A right-click, or a press outside the
+menu, closes it too.</p>
+<p>From code, send <code>{&quot;op&quot;:&quot;menu&quot;}</code> to open the menu and <code>{&quot;op&quot;:&quot;settings&quot;}</code> to open the panel.</p>
+<h2 id="the-settings-panel">The settings panel</h2>
+<p><img src="img/settings-panel.png" alt="The settings panel"></p>
+<p>The panel has up to six tabs. A tab shows only when the host and the policy leave something in it. The arrow keys flip the pages of the Character tab. Escape or Enter
+closes the panel. While the panel is open, the timers of a balloon wait.</p>
+<h3 id="character">Character</h3>
+<p>A grid of cards, six to a page. Each card shows a thumbnail of the character. Art characters
+carry the note <code>art pack</code>. Press a card to switch. The new character starts at once.</p>
+<h3 id="behaviour">Behaviour</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle animations</td>
+<td><code>idle</code></td>
+<td>Blink and look around while you work.</td>
+</tr>
+<tr>
+<td>Quiet mode</td>
+<td><code>quiet</code></td>
+<td>Hide plain messages. Questions still show.</td>
+</tr>
+<tr>
+<td>Balloon time</td>
+<td><code>balloonTime</code></td>
+<td>A slider from 0.5 to 3. It scales how long a message stays.</td>
+</tr>
+<tr>
+<td>Play an animation</td>
+<td>none</td>
+<td>Plays a random animation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="look">Look</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td><code>scale</code></td>
+<td>A slider from 0.6 to 2.</td>
+</tr>
+<tr>
+<td>Opacity</td>
+<td><code>opacity</code></td>
+<td>A slider from 0.4 to 1.</td>
+</tr>
+<tr>
+<td>Balloon theme</td>
+<td><code>theme</code></td>
+<td>Light, Dark, or Auto. Auto follows the system.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="voice">Voice</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Babble voice</td>
+<td><code>voice</code></td>
+<td>Play a blip for every second letter while text types out.</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td><code>voiceVolume</code></td>
+<td>A slider from 0 to 1.</td>
+</tr>
+<tr>
+<td>Voice</td>
+<td><code>voicePreset</code></td>
+<td><code>clippy</code>, <code>pip</code>, <code>robot</code>, or <code>villager</code>.</td>
+</tr>
+<tr>
+<td>Type text out</td>
+<td><code>typewriter</code></td>
+<td>Show text letter by letter, even with the voice off.</td>
+</tr>
+<tr>
+<td>Hear the voice</td>
+<td>none</td>
+<td>Says a short test line.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="voice.html">Voice and typing</a>.</p>
+<h3 id="position">Position</h3>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Corner</td>
+<td><code>corner</code></td>
+<td>Top left, top right, bottom left, or bottom right.</td>
+</tr>
+<tr>
+<td>Always on top</td>
+<td><code>onTop</code></td>
+<td>Stay on top of other windows.</td>
+</tr>
+</tbody>
+</table>
+<p>The core shows a control on this tab only when the host can act on it. A page can pin Clippy
+to a corner of the viewport, but it can't keep Clippy on top of other windows. The panel shows what the
+host offers.</p>
+<h3 id="about">About</h3>
+<p>Shows the version of the protocol, the name of the character, and the number of characters on
+offer. The button &quot;Reset all settings&quot; puts every setting back to its default.</p>
+<h2 id="the-settings">The settings</h2>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Range</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>character</code></td>
+<td>string</td>
+<td>An id from the list of characters. Empty picks the default.</td>
+<td>empty</td>
+</tr>
+<tr>
+<td><code>scale</code></td>
+<td>number</td>
+<td>0.6 to 2</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>opacity</code></td>
+<td>number</td>
+<td>0.4 to 1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>idle</code></td>
+<td>boolean</td>
+<td></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>balloonTime</code></td>
+<td>number</td>
+<td>0.5 to 3</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td>string</td>
+<td><code>light</code>, <code>dark</code>, or <code>auto</code></td>
+<td><code>auto</code></td>
+</tr>
+<tr>
+<td><code>quiet</code></td>
+<td>boolean</td>
+<td></td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>corner</code></td>
+<td>string</td>
+<td><code>bottom-right</code>, <code>bottom-left</code>, <code>top-right</code>, <code>top-left</code>, or <code>free</code></td>
+<td><code>bottom-right</code></td>
+</tr>
+<tr>
+<td><code>onTop</code></td>
+<td>boolean</td>
+<td></td>
+<td>true</td>
+</tr>
+<tr>
+<td><code>voice</code></td>
+<td>boolean</td>
+<td></td>
+<td>false</td>
+</tr>
+<tr>
+<td><code>voiceVolume</code></td>
+<td>number</td>
+<td>0 to 1</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td><code>voicePreset</code></td>
+<td>string</td>
+<td><code>clippy</code>, <code>pip</code>, <code>robot</code>, or <code>villager</code></td>
+<td><code>clippy</code></td>
+</tr>
+<tr>
+<td><code>typewriter</code></td>
+<td>boolean</td>
+<td></td>
+<td>false</td>
+</tr>
+</tbody>
+</table>
+<p>A value outside its range moves to the nearest end of the range. An unknown theme or corner
+goes back to the default.</p>
+<h3 id="what-the-core-owns-and-what-the-host-owns">What the core owns, and what the host owns</h3>
+<p>The core applies <code>character</code>, <code>scale</code>, <code>opacity</code>, <code>idle</code>, <code>balloonTime</code>, <code>theme</code>, <code>quiet</code>, and the four voice settings. A host plays the sound.</p>
+<p>The host applies <code>corner</code> and <code>onTop</code>. They need the window, so the core only keeps the value
+and tells the host. The settings panel shows them only when the host passes the features
+<code>corner</code> and <code>ontop</code>.</p>
+<p>The <code>free</code> corner means the user placed Clippy by hand. The host sets it when the user drags
+Clippy out of its corner. The panel doesn't offer it.</p>
+<h3 id="quiet-mode">Quiet mode</h3>
+<p>Quiet mode refuses a message that has no question. The client gets a <code>closed</code> event with the
+reason <code>quiet</code>. A question, a message with buttons, and a tree still show. Turning quiet mode
+on drops the plain messages that wait in the queue. It mutes the voice too.</p>
+<h2 id="limit-what-the-user-can-change">Limit what the user can change</h2>
+<p>The program that embeds Clippy can decide which settings exist. This is the policy. It has
+three parts.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>allow</code></td>
+<td>The settings the user can change in the panel. Leave it out to give the user every setting that the host supports. An empty list gives none, and the panel never opens.</td>
+</tr>
+<tr>
+<td><code>menu</code></td>
+<td>The items of the right-click menu: <code>settings</code>, <code>animate</code>, <code>quiet</code>, <code>hide</code>, and <code>quit</code>. Leave it out to show every item that fits. An empty list turns the menu off.</td>
+</tr>
+<tr>
+<td><code>click</code></td>
+<td>What happens when the user selects Clippy. Leave it out to open a text prompt. <code>{&quot;off&quot;: true}</code> turns it off. <code>text</code> and <code>placeholder</code> choose the words of the prompt.</td>
+</tr>
+</tbody>
+</table>
+<p>The menu hides an item that makes no sense. <code>Settings...</code> shows only when the user can change at
+least one setting. <code>Quiet mode</code> shows only when the policy lists <code>quiet</code>. <code>Quit</code> shows only when the
+host can quit.</p>
+<p>A policy limits the user only. The host and any client can still change every setting with
+<code>config</code>.</p>
+<p>In Go, set <code>Options.Policy</code> or call <code>SetPolicy</code>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="nx">agent</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">core</span><span class="p">.</span><span class="nf">New</span><span class="p">(</span><span class="nx">core</span><span class="p">.</span><span class="nx">Options</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nx">Policy</span><span class="p">:</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">core</span><span class="p">.</span><span class="nx">Policy</span><span class="p">{</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">Allow</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span><span class="kt">string</span><span class="p">{</span><span class="s">&#34;scale&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;theme&#34;</span><span class="p">},</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">Menu</span><span class="p">:</span><span class="w">  </span><span class="p">[]</span><span class="kt">string</span><span class="p">{</span><span class="s">&#34;settings&#34;</span><span class="p">,</span><span class="w"> </span><span class="s">&#34;hide&#34;</span><span class="p">},</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nx">Click</span><span class="p">:</span><span class="w"> </span><span class="o">&amp;</span><span class="nx">core</span><span class="p">.</span><span class="nx">ClickPrompt</span><span class="p">{</span><span class="nx">Off</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">},</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="p">},</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">})</span><span class="w">
+</span></span></span></code></pre><p>In a page, use the options <code>settings</code>, <code>menu</code>, and <code>click</code>, and the method <code>setPolicy</code>. This
+gives the user only the size and the theme.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span> <span class="nx">settings</span><span class="o">:</span> <span class="p">[</span><span class="s2">&#34;scale&#34;</span><span class="p">,</span> <span class="s2">&#34;theme&#34;</span><span class="p">]</span> <span class="p">});</span>
+</span></span></code></pre><p>This turns everything off.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span> <span class="nx">settings</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">menu</span><span class="o">:</span> <span class="kc">false</span><span class="p">,</span> <span class="nx">click</span><span class="o">:</span> <span class="kc">false</span> <span class="p">});</span>
+</span></span></code></pre><p>See <a href="browser.html">Clippy in the browser</a>. On the desktop, use the daemon flags <code>--policy</code> and
+<code>--no-click</code>. See <a href="desktop.html">The desktop binary</a>.</p>
+<h2 id="read-and-change-the-settings-from-code">Read and change the settings from code</h2>
+<p>On the desktop, use the commands in <a href="desktop.html">The desktop binary</a>. Over the socket, use the
+<code>config</code> operation. With no <code>config</code> field it reads the settings. With a <code>config</code> object it
+merges the patch.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="s2">&#34;c1&#34;</span><span class="p">,</span> <span class="nt">&#34;op&#34;</span><span class="p">:</span> <span class="s2">&#34;config&#34;</span><span class="p">,</span> <span class="nt">&#34;config&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;scale&#34;</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span> <span class="nt">&#34;theme&#34;</span><span class="p">:</span> <span class="s2">&#34;dark&#34;</span><span class="p">}}</span>
+</span></span></code></pre><p>The reply is a <code>settings</code> event. It holds the new settings and the list of characters. An
+unknown key is an error, and nothing changes.</p>
+<p>In a page, use the <code>config</code> and <code>settings</code> methods. See <a href="browser.html">Clippy in the browser</a>.</p>
+<h2 id="where-the-host-saves-the-settings">Where the host saves the settings</h2>
+<p>The core never saves anything. It sends a <code>settings</code> event, with no id, each time a setting
+changes. The host saves them.</p>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The desktop daemon</td>
+<td>A file named <code>settings.json</code> in a folder called <code>clippy</code> in the user config directory. <code>CLIPPY_CONFIG</code> names another file.</td>
+</tr>
+<tr>
+<td>A page</td>
+<td>The local storage of the browser, under the key <code>clippy.settings</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The daemon writes the file after the settings stop changing for 300 ms, so a slider writes
+once. It writes to a temporary file and renames it. The file is private to the user. A key
+that the file lacks keeps its default.</p>
+<p>The daemon loads the file when it starts. The page loads its copy when it creates Clippy.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="desktop.html"><span>Previous</span>The desktop binary</a>
+      <a class="next" href="decision-trees.html"><span>Next</span>Decision trees</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#the-right-click-menu">The right-click menu</a></li><li class="l2"><a href="#the-settings-panel">The settings panel</a></li><li class="l3"><a href="#character">Character</a></li><li class="l3"><a href="#behaviour">Behaviour</a></li><li class="l3"><a href="#look">Look</a></li><li class="l3"><a href="#voice">Voice</a></li><li class="l3"><a href="#position">Position</a></li><li class="l3"><a href="#about">About</a></li><li class="l2"><a href="#the-settings">The settings</a></li><li class="l3"><a href="#what-the-core-owns-and-what-the-host-owns">What the core owns, and what the host owns</a></li><li class="l3"><a href="#quiet-mode">Quiet mode</a></li><li class="l2"><a href="#limit-what-the-user-can-change">Limit what the user can change</a></li><li class="l2"><a href="#read-and-change-the-settings-from-code">Read and change the settings from code</a></li><li class="l2"><a href="#where-the-host-saves-the-settings">Where the host saves the settings</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building and testing | Clippy</title>
+
+
+<meta name="description" content="This page covers the Go parts of the project: the core, the desktop binary, the browser library, and the site. The Arch and Alpine packages are in...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Building and testing | Clippy">
+<meta property="og:description" content="This page covers the Go parts of the project: the core, the desktop binary, the browser library, and the site. The Arch and Alpine packages are in...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Building and testing | Clippy">
+<meta name="twitter:description" content="This page covers the Go parts of the project: the core, the desktop binary, the browser library, and the site. The Arch and Alpine packages are in...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html" aria-current="page">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Project</p>
+    <h1 class="doc-title">Building and testing</h1>
+    <div class="prose">
+<h1 id="building-and-testing">Building and testing</h1>
+<p>This page covers the Go parts of the project: the core, the desktop binary, the browser
+library, and the site. The Arch and Alpine packages are in <a href="packaging.html">Packaging</a>.</p>
+<p>You need Go 1.26 or newer. Only the WebAssembly tests need Node. A build runs on a Mac and in
+a container.</p>
+<h2 id="build-the-desktop-binary">Build the desktop binary</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">go build -o clippy ./cmd/clippy
+</span></span></code></pre><table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Command</th>
+<th>Window</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code>go build ./cmd/clippy</code></td>
+<td>Yes. It needs no cgo.</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>GOOS=windows go build ./cmd/clippy</code></td>
+<td>Yes. It needs no cgo.</td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>go build ./cmd/clippy</code></td>
+<td>Yes, with cgo and the X11 headers.</td>
+</tr>
+<tr>
+<td>Linux with no cgo</td>
+<td><code>CGO_ENABLED=0 go build ./cmd/clippy</code></td>
+<td>No. Use <code>--frontend term</code> or <code>headless</code>.</td>
+</tr>
+<tr>
+<td>Any</td>
+<td><code>go build -tags nowindow ./cmd/clippy</code></td>
+<td>No.</td>
+</tr>
+</tbody>
+</table>
+<p>A build with no window frontend still runs the daemon. Clients work as before.</p>
+<p>Name the version with a linker flag.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">go build -ldflags <span class="s2">&#34;-X main.version=1.0.0&#34;</span> -o clippy ./cmd/clippy
+</span></span></code></pre><h2 id="build-the-browser-library">Build the browser library</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">tools/build-web.sh <span class="o">[</span>OUT_DIR<span class="o">]</span>
+</span></span></code></pre><p>The script builds <code>cmd/clippy-wasm</code> with <code>GOOS=js GOARCH=wasm</code>, copies <code>wasm_exec.js</code> from
+your Go install, and copies <code>web/clippy.js</code>. The output goes to <code>dist/web</code> unless you name
+another folder. See <a href="browser.html">Clippy in the browser</a>.</p>
+<h2 id="run-the-tests">Run the tests</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">go <span class="nb">test</span> ./...
+</span></span><span class="line"><span class="cl">go <span class="nb">test</span> -race ./internal/daemon
+</span></span></code></pre><p>The tests of the core run on the desktop and under WebAssembly. They give the same results,
+because the core has no operating system code.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="nv">GOOS</span><span class="o">=</span>js <span class="nv">GOARCH</span><span class="o">=</span>wasm go <span class="nb">test</span> -exec<span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>go env GOROOT<span class="k">)</span><span class="s2">/lib/wasm/go_js_wasm_exec&#34;</span> ./core
+</span></span></code></pre><p>The <code>go_js_wasm_exec</code> wrapper runs the test binary in Node.</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Tests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core</code></td>
+<td>Trees, balloons, the settings panel and the menu, the policy, idle animations, speaking, and the Clippy.JS loader.</td>
+</tr>
+<tr>
+<td><code>internal/daemon</code></td>
+<td>The socket, routing by request id, subscribers, and settings files.</td>
+</tr>
+<tr>
+<td><code>cmd/clippy</code></td>
+<td>Settings patches and the policy loader.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="check-the-code">Check the code</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">gofmt -l core cmd internal
+</span></span><span class="line"><span class="cl">go vet ./...
+</span></span><span class="line"><span class="cl"><span class="nv">GOOS</span><span class="o">=</span>js <span class="nv">GOARCH</span><span class="o">=</span>wasm go vet ./cmd/clippy-wasm ./core
+</span></span></code></pre><p><code>gofmt -l</code> prints the files that need formatting. It prints nothing when all is well.</p>
+<h2 id="make-the-pictures">Make the pictures</h2>
+<p>The pictures in this documentation come from the core. <code>clippy render</code> draws them.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">go run ./cmd/clippy render docs/img
+</span></span></code></pre><p>The command writes the main picture (<code>hero.png</code>), the Pip states, the four balloons, the menu, the settings
+panel, the Pip sprite sheet, and the animated tree. It uses a fixed seed, so a run gives the
+same pictures each time. Commit the pictures when you change how the core draws.</p>
+<p>The pictures show Pip. The pictures that end in <code>-art</code> show Clippy, and they come from
+<code>clippy render docs/img --art DIR</code>. The owner permits both. See <a href="characters.html">Characters</a>.</p>
+<h2 id="build-the-site">Build the site</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">tools/build-site.sh <span class="o">[</span>OUT_DIR<span class="o">]</span>
+</span></span></code></pre><p>The script builds the web bundle. Then it runs <code>cmd/sitegen</code> over <code>docs/</code> and <code>site-src/</code>. The
+site goes to <code>site/</code> unless you name another folder. Every link in the site is relative, so a
+host can serve it under any path.</p>
+<p>To look at it, serve the folder with a static file server.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">python3 -m http.server -d site <span class="m">8000</span>
+</span></span></code></pre><h3 id="how-the-site-works">How the site works</h3>
+<ul>
+<li><code>docs/nav.json</code> lists the pages, their titles, and their groups. A page that the file
+leaves out isn't in the site.</li>
+<li>Each <code>.md</code> file in <code>docs/</code> becomes a page. A link to another <code>.md</code> file turns into a link to
+the page.</li>
+<li><code>docs/index.md</code> becomes <code>docs.html</code>. The landing page comes from <code>site-src/index.html</code>.</li>
+<li>The playground page runs scripts and trees on the WebAssembly core.</li>
+<li>The generator writes a search index.</li>
+</ul>
+<h3 id="publish-the-site">Publish the site</h3>
+<p>The workflow <code>.forgejo/workflows/pages.yml</code> builds the site on Forgejo on each push to <code>main</code>
+that changes the docs, the site, or the code. It builds with the Clippy art, because only
+Forgejo can read the private art repository. Then <code>tools/publish-pages.sh</code> pushes the site to
+the branch <code>gh-pages</code> of the GitHub repository. It adds one commit on top, and it pushes nothing
+when the site has not changed. It never rewrites history. A build with no art, such as a CI
+build, shows Pip in the playground.</p>
+<p>The canonical repository is on Forgejo. GitHub holds only the releases and the site, at
+<code>github.com/matthewbaggett/clippy</code>. It holds no source and no push mirror. The only branch is
+<code>gh-pages</code>. The site is at <code>https://matthewbaggett.github.io/clippy/</code>.</p>
+<p>Set up once:</p>
+<ol>
+<li>In the Forgejo repository, add the secret <code>MIRROR_GITHUB_TOKEN</code> and the variable
+<code>MIRROR_GITHUB_REPO</code>, as in <a href="#release">Release</a>. The token needs write access to the
+contents of the GitHub repository. <code>SOURCE_TOKEN</code> must read the art repository.</li>
+<li>On GitHub, turn Pages on: Settings, Pages, Source = Deploy from a branch, Branch =
+<code>gh-pages</code>, the folder <code>/ (root)</code>.</li>
+<li>Start the workflow <code>pages.yml</code> by hand once. It makes the branch <code>gh-pages</code>. Do this before
+the first release, so the repository has a branch.</li>
+<li>Don't add a push mirror from Forgejo to this repository. A push mirror can remove a branch
+that Forgejo doesn't hold, and it would copy the source.</li>
+</ol>
+<p>The art is in the public site, as the owner decided on 2026-12-11. It never goes to the Forgejo
+repository.</p>
+<h2 id="release">Release</h2>
+<p>A release is a tag that starts with <code>v</code>. The workflow <code>.forgejo/workflows/release.yml</code> runs on
+Forgejo, because only Forgejo can read the private art repository. It builds the files with
+<code>tools/build-release.sh --art</code>. It checks that the web bundle holds the art. Then it runs
+<code>tools/publish-release.sh</code> twice: once for the Forgejo release page, and once for the GitHub
+release page. The download page of the site reads the GitHub page. A tag on GitHub points at
+the head of <code>gh-pages</code>, because the repository holds no source. The tag on Forgejo points at the
+commit that the workflow built.</p>
+<p>The workflow needs these in the Forgejo repository:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Kind</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SOURCE_TOKEN</code></td>
+<td>Secret</td>
+<td>Read access to <code>os/win-tc-assistant-art</code>.</td>
+</tr>
+<tr>
+<td><code>MIRROR_GITHUB_TOKEN</code></td>
+<td>Secret</td>
+<td>A GitHub token that can make releases and write contents in the GitHub repository.</td>
+</tr>
+<tr>
+<td><code>MIRROR_GITHUB_REPO</code></td>
+<td>Variable</td>
+<td>The GitHub repository, for example <code>matthewbaggett/clippy</code>.</td>
+</tr>
+<tr>
+<td><code>RELEASE_TOKEN</code></td>
+<td>Secret, optional</td>
+<td>A Forgejo token that can make releases. The job token is the default.</td>
+</tr>
+</tbody>
+</table>
+<p>Without the two mirror settings, the job publishes on Forgejo only and prints a warning. To
+publish a tag again, start the workflow by hand with the tag. A second run reuses the release
+and replaces the files of the same name.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clippy-&lt;version&gt;-darwin-arm64</code>, <code>-darwin-amd64</code></td>
+<td>The macOS binaries.</td>
+</tr>
+<tr>
+<td><code>clippy-&lt;version&gt;-windows-amd64.exe</code></td>
+<td>The Windows binary.</td>
+</tr>
+<tr>
+<td><code>clippy-&lt;version&gt;-linux-amd64</code>, <code>-linux-arm64</code></td>
+<td>The Linux binaries. They have no window frontend.</td>
+</tr>
+<tr>
+<td><code>clippy-web-&lt;version&gt;.zip</code></td>
+<td>The browser bundle.</td>
+</tr>
+<tr>
+<td><code>SHA256SUMS</code></td>
+<td>The checksum of each file in this table.</td>
+</tr>
+</tbody>
+</table>
+<p>The binaries hold the Clippy art, and Clippy is the default character. The web bundle ships each
+character as its own folder with its own sprite sheet, so a page loads only the one it uses. See
+<a href="characters.html">Characters</a>.</p>
+<p>To make a release:</p>
+<ol>
+<li>Open a pull request that renames <code>## Unreleased</code> in <a href="changelog.html">the changelog</a> to
+<code>## 1.2.3 - 2026-01-31</code>. Put a new empty <code>## Unreleased</code> before it.</li>
+<li>Merge the pull request.</li>
+<li>Tag the merge commit with <code>v1.2.3</code> and push the tag.</li>
+</ol>
+<p>The release notes are the section of that version. <code>tools/changelog-section.sh v1.2.3</code> prints
+it. The workflow fails when the tag has no section.</p>
+<h2 id="the-changelog-and-the-feature-list">The changelog and the feature list</h2>
+<p><a href="changelog.html">The changelog</a> and <a href="features.html">the feature list</a> are part of the product. A
+check keeps them current. <code>tools/check-changelog.sh</code> runs on each pull request in CI.</p>
+<table>
+<thead>
+<tr>
+<th>The pull request</th>
+<th>The check needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Changes a file in <code>core/</code>, <code>cmd/</code>, <code>internal/</code>, <code>web/</code>, <code>site-src/</code>, or <code>packaging/</code>, other than a test</td>
+<td>A new or changed line under <code>## Unreleased</code> in <code>docs/changelog.md</code>.</td>
+</tr>
+<tr>
+<td>Adds a line under <code>### Added</code></td>
+<td>A change to <code>docs/features.md</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>A commit message of the branch can hold the line <code>No changelog: &lt;reason&gt;</code> or
+<code>No feature entry: &lt;reason&gt;</code>. The check then lets the rule go, and CI prints the reason.
+<code>sh tools/check-changelog.test.sh</code> tests the check.</p>
+<h2 id="continuous-integration">Continuous integration</h2>
+<p><code>.forgejo/workflows/ci.yml</code> runs on each pull request, each push to <code>main</code>, and each tag that
+starts with <code>v</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code></td>
+<td>The wiring check, ShellCheck, the changelog check, the PKGBUILD syntax, the Python syntax, and the tests of the cycle driver and the tablet script.</td>
+</tr>
+<tr>
+<td><code>go</code></td>
+<td>Runs <code>gofmt</code> and <code>go vet</code>. Runs the tests on the desktop and under WebAssembly. Builds the binary for Linux, Windows, and macOS. Builds the site. Checks that the pictures are current.</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>Builds the Arch packages.</td>
+</tr>
+<tr>
+<td><code>alpine</code></td>
+<td>Builds the Alpine packages.</td>
+</tr>
+<tr>
+<td><code>art</code></td>
+<td>Builds all three Arch packages and keeps only the art package.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>go</code> job builds with <code>CGO_ENABLED=0</code>, so it builds the version with no window frontend on
+Linux.</p>
+<h2 id="check-the-prose">Check the prose</h2>
+<p>The documentation follows ASD-STE100, a Simplified Technical English. A linter checks it.
+The first command checks the lines you added since <code>origin/main</code>. The second checks one file.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">php bin/lint-prose-quality.php --base origin/main
+</span></span><span class="line"><span class="cl">php bin/lint-prose-quality.php --file docs/desktop.md
+</span></span></code></pre><p>The rules are in <code>.claude/agent-standards/docs/Topics/ASD-STE100.md</code> and
+<code>.claude/agent-standards/docs/Topics/Prose-Quality.md</code>.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="protocol.html"><span>Previous</span>Wire protocol</a>
+      <a class="next" href="packaging.html"><span>Next</span>Packaging</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#build-the-desktop-binary">Build the desktop binary</a></li><li class="l2"><a href="#build-the-browser-library">Build the browser library</a></li><li class="l2"><a href="#run-the-tests">Run the tests</a></li><li class="l2"><a href="#check-the-code">Check the code</a></li><li class="l2"><a href="#make-the-pictures">Make the pictures</a></li><li class="l2"><a href="#build-the-site">Build the site</a></li><li class="l3"><a href="#how-the-site-works">How the site works</a></li><li class="l3"><a href="#publish-the-site">Publish the site</a></li><li class="l2"><a href="#release">Release</a></li><li class="l2"><a href="#the-changelog-and-the-feature-list">The changelog and the feature list</a></li><li class="l2"><a href="#continuous-integration">Continuous integration</a></li><li class="l2"><a href="#check-the-prose">Check the prose</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

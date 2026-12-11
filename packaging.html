@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Packaging | Clippy</title>
+
+
+<meta name="description" content="The Arch and Alpine packages of the Win-TC desktop assistant: a Clippy-style animated helper that speaks in a balloon. The player source lives in...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Packaging | Clippy">
+<meta property="og:description" content="The Arch and Alpine packages of the Win-TC desktop assistant: a Clippy-style animated helper that speaks in a balloon. The player source lives in...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Packaging | Clippy">
+<meta name="twitter:description" content="The Arch and Alpine packages of the Win-TC desktop assistant: a Clippy-style animated helper that speaks in a balloon. The player source lives in...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html" aria-current="page">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Project</p>
+    <h1 class="doc-title">Packaging</h1>
+    <div class="prose">
+<h1 id="packaging">Packaging</h1>
+<p>The Arch and Alpine packages of the Win-TC desktop assistant: a Clippy-style animated helper that
+speaks in a balloon. The player source lives in <a href="https://git.grey.ooo/os/win-tc">os/win-tc</a>
+(private), in <code>assistant/</code>. This repository packages it and holds the Grey.ooo glue.</p>
+<p>The helper is <strong>off by default</strong>. A user turns it on with <code>enabled=true</code> under <code>[assistant]</code> in
+<code>~/.config/wintc/assistant.conf</code>.</p>
+<p>This page covers the packages. The bridge, the cycle driver, and the tablet test are in
+<a href="bridge.html">Bridge and tablet tests</a>. The portable Go core of this repository is a separate
+part. See <a href="architecture.html">Architecture</a>.</p>
+<h2 id="packages">Packages</h2>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Holds</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grey-clippy</code></td>
+<td>The player <code>wintc-assistant</code> and the command <code>wintc-assistant-say</code>. No art</td>
+<td>General Public Licence v2</td>
+</tr>
+<tr>
+<td><code>grey-clippy-glue</code></td>
+<td>The bridge, a systemd user unit, and a demo of a fake dev, user, and hardware cycle</td>
+<td>Undecided. The owner chooses</td>
+</tr>
+<tr>
+<td><code>grey-clippy-art</code></td>
+<td>The original Microsoft Office and Agent characters, with sounds</td>
+<td>Non-free</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-art-is-an-owner-decision">The art is an owner decision</h2>
+<p>The owner chose the original characters as the default art on 2026-11-17 and took the risk.
+Microsoft owns the characters. The art comes from the private repo
+<a href="https://git.grey.ooo/os/win-tc-assistant-art">os/win-tc-assistant-art</a>. No commit of
+this repository holds it.</p>
+<ul>
+<li><strong>Never publish <code>grey-clippy-art</code></strong> to a public repository or registry before the owner says so.</li>
+<li>The CI of this repository builds that package on each run and keeps the file with the run. It
+never publishes it to the registry.</li>
+<li>A build needs read access to the art repo. <code>GREY_CLIPPY_NO_ART=1</code> skips the package.</li>
+</ul>
+<h2 id="build">Build</h2>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="nb">cd</span> packaging/arch/grey-clippy
+</span></span><span class="line"><span class="cl">makepkg -f                                    <span class="c1"># the pinned commit of os/win-tc</span>
+</span></span><span class="line"><span class="cl"><span class="nv">GREY_CLIPPY_SRC</span><span class="o">=</span>/path/to/win-tc makepkg -f    <span class="c1"># a local checkout of os/win-tc</span>
+</span></span><span class="line"><span class="cl"><span class="nv">GREY_CLIPPY_NO_ART</span><span class="o">=</span><span class="m">1</span> makepkg -f               <span class="c1"># no art package</span>
+</span></span></code></pre><p>Build in a container on Cargo Cult or Limiting Factor. Never on the Mac. <code>makepkg</code> can't run as
+root. A stale <code>archlinux</code> image fails <code>pacman -S</code>, so run <code>pacman -Syu</code> first.</p>
+<h3 id="alpine">Alpine</h3>
+<p><code>packaging/alpine/grey-clippy/APKBUILD</code> makes the same three packages for Alpine, for <code>aarch64</code>
+and <code>x86_64</code>. It builds the same pinned commit of <code>os/win-tc</code>. It takes the glue scripts from
+the Arch folder. Alpine has no systemd user units, so <code>grey-clippy-glue</code> holds no service file.</p>
+<p>Both source repositories are private, so <code>abuild</code> can't download them. Make the archives first,
+next to the recipe or in <code>SRCDEST</code>. The names are in the header of the recipe.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="nb">cd</span> packaging/alpine/grey-clippy
+</span></span><span class="line"><span class="cl">git -C /path/to/win-tc archive --prefix<span class="o">=</span>win-tc/ -o win-tc-&lt;commit&gt;.tar.gz &lt;commit&gt;
+</span></span><span class="line"><span class="cl"><span class="nv">GREY_CLIPPY_NO_ART</span><span class="o">=</span><span class="m">1</span> abuild -r                <span class="c1"># no art package</span>
+</span></span></code></pre><h2 id="the-automatic-build">The automatic build</h2>
+<p><code>.forgejo/workflows/ci.yml</code> runs on each pull request, each push to main, and each tag <code>v*</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check</code></td>
+<td>Wiring, ShellCheck, the PKGBUILD syntax, the Python syntax, and the tests of the cycle driver and of the tablet script</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>Builds <code>grey-clippy</code> and <code>grey-clippy-glue</code> in an Arch container. Keeps the files with the run</td>
+</tr>
+<tr>
+<td><code>alpine</code></td>
+<td>Builds <code>grey-clippy</code> and <code>grey-clippy-glue</code> for Alpine with <code>abuild</code>, in an Alpine container. <code>tools/build-alpine.sh</code> makes the source archive with <code>git archive</code>. It never builds or publishes the art package. Keeps the files with the run</td>
+</tr>
+<tr>
+<td><code>art</code></td>
+<td>Builds all three packages. Keeps only the art package with the run, for 7 days</td>
+</tr>
+</tbody>
+</table>
+<p>Publishing is manual. Start the workflow by hand and set <code>publish</code> to <code>yes</code>. That uploads
+<code>grey-clippy</code> and <code>grey-clippy-glue</code> to the registry repository <code>grey</code>. Nothing uploads
+<code>grey-clippy-art</code>. The owner chooses the licence of the glue and decides any public release, so
+nobody sets <code>publish</code> to <code>yes</code> before that.</p>
+<p>The builds need two secrets in this repository. <code>SOURCE_TOKEN</code> reads <code>os/win-tc</code> and
+<code>os/win-tc-assistant-art</code>, which belong to another organisation. <code>PACKAGES_TOKEN</code> has the scope
+<code>write:package</code>, and only a publish needs it. A job fails with a clear message when
+<code>SOURCE_TOKEN</code> is missing.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="building.html"><span>Previous</span>Building and testing</a>
+      <a class="next" href="bridge.html"><span>Next</span>Bridge and tablet tests</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#packages">Packages</a></li><li class="l2"><a href="#the-art-is-an-owner-decision">The art is an owner decision</a></li><li class="l2"><a href="#build">Build</a></li><li class="l3"><a href="#alpine">Alpine</a></li><li class="l2"><a href="#the-automatic-build">The automatic build</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

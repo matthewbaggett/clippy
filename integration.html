@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration guide | Clippy</title>
+
+
+<meta name="description" content="This guide is for a person or an agent that adds Clippy to an application. It says what Clippy is for, which way to connect, and how to build three...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Integration guide | Clippy">
+<meta property="og:description" content="This guide is for a person or an agent that adds Clippy to an application. It says what Clippy is for, which way to connect, and how to build three...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Integration guide | Clippy">
+<meta name="twitter:description" content="This guide is for a person or an agent that adds Clippy to an application. It says what Clippy is for, which way to connect, and how to build three...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html" aria-current="page">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Start</p>
+    <h1 class="doc-title">Integration guide</h1>
+    <div class="prose">
+<h1 id="integration-guide">Integration guide</h1>
+<p>This guide is for a person or an agent that adds Clippy to an application. It says what Clippy
+is for, which way to connect, and how to build three things: a guide, a help desk, and a
+channel between an agent and a user.</p>
+<p>Read <a href="javascript.html">Clippy on a web page</a> for a web page. Read
+<a href="go.html">Clippy for desktop programs</a> for a desktop or terminal program.</p>
+<h2 id="what-the-helper-does">What the helper does</h2>
+<p>Clippy is a small animated helper that sits on the screen and talks in balloons. It does three
+things well.</p>
+<table>
+<thead>
+<tr>
+<th>It can</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Say something</td>
+<td>&quot;Your file saved.&quot;</td>
+</tr>
+<tr>
+<td>Ask the user</td>
+<td>A yes or no, up to four buttons, or a line of text</td>
+</tr>
+<tr>
+<td>Walk a guide</td>
+<td>A <a href="decision-trees.html">decision tree</a> with questions and branches</td>
+</tr>
+</tbody>
+</table>
+<p>It holds no model, calls no server, and has no memory of its own. Your code decides what
+it says and what to do with each answer. This keeps it safe to embed. It also means that
+Clippy is the face of a help system, not the brain.</p>
+<h2 id="pick-a-way-to-connect">Pick a way to connect</h2>
+<table>
+<thead>
+<tr>
+<th>Your application</th>
+<th>Use</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A web page or a web app</td>
+<td><code>clippy.js</code> and the WebAssembly core</td>
+<td><a href="javascript.html">JavaScript</a></td>
+</tr>
+<tr>
+<td>A shell script or a build tool</td>
+<td>The <code>clippy</code> binary</td>
+<td><a href="go.html#run-the-binary">Go</a></td>
+</tr>
+<tr>
+<td>A program in any language, on a desktop</td>
+<td>The daemon, over its socket</td>
+<td><a href="protocol.html">Wire protocol</a></td>
+</tr>
+<tr>
+<td>A Go program with its own window</td>
+<td>The <code>core</code> package</td>
+<td><a href="go.html#embed-the-core">Go</a></td>
+</tr>
+<tr>
+<td>An agent that runs commands</td>
+<td>The <code>clippy</code> binary, or the socket</td>
+<td><a href="#for-an-agent">For an agent</a></td>
+</tr>
+</tbody>
+</table>
+<p>Every way uses the same core. A tree that works in the browser works on the desktop.</p>
+<h2 id="build-a-guide">Build a guide</h2>
+<p>A guide walks a user through steps. Write it as a decision tree. A tree is plain JSON, so a
+person who writes docs can own it, and a program can load it.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;start&#34;</span><span class="p">:</span> <span class="s2">&#34;hi&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;nodes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;hi&#34;</span><span class="p">:</span>   <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Welcome. Do you want a tour?&#34;</span><span class="p">,</span> <span class="nt">&#34;yes&#34;</span><span class="p">:</span> <span class="s2">&#34;pick&#34;</span><span class="p">,</span> <span class="nt">&#34;no&#34;</span><span class="p">:</span> <span class="s2">&#34;bye&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;pick&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;What do you want to do first?&#34;</span><span class="p">,</span> <span class="nt">&#34;choices&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">              <span class="p">{</span><span class="nt">&#34;label&#34;</span><span class="p">:</span> <span class="s2">&#34;Make a project&#34;</span><span class="p">,</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;new&#34;</span><span class="p">,</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;new&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">              <span class="p">{</span><span class="nt">&#34;label&#34;</span><span class="p">:</span> <span class="s2">&#34;Invite people&#34;</span><span class="p">,</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;invite&#34;</span><span class="p">,</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;invite&#34;</span><span class="p">}]},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;new&#34;</span><span class="p">:</span>    <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Press New project at the top left.&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;invite&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Open Settings, then Members.&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;bye&#34;</span><span class="p">:</span>    <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Press Help at any time.&#34;</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre><p>Run it with <code>clippy.runTree(tree)</code> in a page, or <code>clippy tree run FILE</code> on the desktop. The
+result lists the path the user took and the variables they set. Use that to see where users
+get stuck.</p>
+<p>Keep a guide short. Three to five steps work. Put one idea in each balloon. Let the user stop
+at any step.</p>
+<h2 id="build-a-help-desk">Build a help desk</h2>
+<p>A help desk answers free questions. When the user selects Clippy, a text prompt opens. Your code
+receives the text and returns the reply.</p>
+<p>In a page:</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">clippy</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">Clippy</span><span class="p">.</span><span class="nx">create</span><span class="p">({</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">show</span><span class="o">:</span> <span class="kc">true</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">click</span><span class="o">:</span> <span class="p">{</span> <span class="nx">text</span><span class="o">:</span> <span class="s2">&#34;How can I help?&#34;</span><span class="p">,</span> <span class="nx">placeholder</span><span class="o">:</span> <span class="s2">&#34;Type a question&#34;</span> <span class="p">},</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">onPrompt</span><span class="o">:</span> <span class="kr">async</span> <span class="p">(</span><span class="nx">q</span><span class="p">)</span> <span class="p">=&gt;</span> <span class="p">(</span><span class="kr">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="s2">&#34;/api/help?q=&#34;</span> <span class="o">+</span> <span class="nb">encodeURIComponent</span><span class="p">(</span><span class="nx">q</span><span class="p">))).</span><span class="nx">text</span><span class="p">(),</span>
+</span></span><span class="line"><span class="cl"><span class="p">});</span>
+</span></span></code></pre><p>On the desktop, run <code>clippy listen</code> to read each question as a JSON line. Answer it with
+<code>clippy say</code>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy listen <span class="p">|</span> <span class="k">while</span> <span class="nb">read</span> -r line<span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">q</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span> <span class="s1">&#39;%s&#39;</span> <span class="s2">&#34;</span><span class="nv">$line</span><span class="s2">&#34;</span> <span class="p">|</span> jq -r .text<span class="k">)</span>
+</span></span><span class="line"><span class="cl">  clippy say <span class="s2">&#34;</span><span class="k">$(</span>./my-help-search <span class="s2">&#34;</span><span class="nv">$q</span><span class="s2">&#34;</span><span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">done</span>
+</span></span></code></pre><p>Clippy shows the reply. It doesn't find it. Point <code>onPrompt</code> or the loop at your own search,
+your docs, or an AI service. Keep any key on your server. For a question that has no good
+answer, say so, and offer a link or a person.</p>
+<h2 id="confirm-a-risky-action">Confirm a risky action</h2>
+<p>Ask before an action that can't be undone. The answer comes back as a value, so the code stays
+simple.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="k">if</span> <span class="p">(</span><span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">yesNo</span><span class="p">(</span><span class="s2">&#34;Delete the project and all its files?&#34;</span><span class="p">,</span> <span class="p">{</span> <span class="nx">mood</span><span class="o">:</span> <span class="s2">&#34;alert&#34;</span> <span class="p">}))</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="kr">await</span> <span class="nx">deleteProject</span><span class="p">();</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre><p>A closed balloon resolves with <code>null</code>. Treat <code>null</code> as no. Never treat it as yes.</p>
+<h2 id="for-an-agent">For an agent</h2>
+<p>An agent can use Clippy as a short channel to the person at the screen. Use it for what a
+terminal line or a log can't do: get the attention of the user and get a clear answer.</p>
+<h3 id="ask-the-user">Ask the user</h3>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Request</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A decision</td>
+<td><code>clippy yesno &quot;Run the migration?&quot;</code></td>
+<td>Exit code 0 for yes, 1 for no</td>
+</tr>
+<tr>
+<td>One of a few options</td>
+<td><code>clippy choose &quot;Which branch?&quot; main next hotfix</code></td>
+<td>The option on standard output</td>
+</tr>
+<tr>
+<td>A value</td>
+<td><code>clippy input &quot;Name of the new service?&quot;</code></td>
+<td>The text</td>
+</tr>
+<tr>
+<td>A notice</td>
+<td><code>clippy say &quot;Tests passed.&quot; --mood happy</code></td>
+<td>None. It returns at once</td>
+</tr>
+</tbody>
+</table>
+<p>Over the socket, send <code>{&quot;op&quot;:&quot;ask&quot;,&quot;kind&quot;:&quot;yesno&quot;,&quot;text&quot;:&quot;...&quot;}</code> and read the <code>answer</code> event.
+See <a href="protocol.html">Wire protocol</a>.</p>
+<h3 id="rules-for-an-agent">Rules for an agent</h3>
+<ol>
+<li><strong>Ask only when you need the user.</strong> A balloon takes the attention of a person. Don't use it
+for chatter.</li>
+<li><strong>Keep the text short.</strong> One sentence. Say what you will do and what a yes means.</li>
+<li><strong>Offer at most four buttons.</strong> Use <code>choose</code>, or a tree for more.</li>
+<li><strong>Add a timeout, and handle no answer.</strong> Exit code 2 means the balloon closed with no
+answer. Don't treat silence as consent. Stop, or ask in another way.</li>
+<li><strong>Never put a secret in a balloon.</strong> A balloon is visible to anyone near the screen. Don't
+ask the user to type a password or a key into the text prompt.</li>
+<li><strong>Respect quiet mode.</strong> When the user turns it on, a plain <code>say</code> doesn't show. A question
+still shows.</li>
+<li><strong>Check that Clippy runs.</strong> <code>clippy state</code> prints <code>{&quot;running&quot;:false}</code> when no daemon runs.
+Exit code 4 means no daemon, and none could start. Fall back to your normal channel.</li>
+</ol>
+<h3 id="narrate-a-long-job">Narrate a long job</h3>
+<p>Show progress with <code>say</code>. Give each message a <code>--timeout</code> so it clears itself. Ask a question
+at the end.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy say <span class="s2">&#34;Building...&#34;</span> --mood think --timeout <span class="m">5</span>
+</span></span><span class="line"><span class="cl">make build <span class="o">&amp;&amp;</span> clippy say <span class="s2">&#34;Build passed.&#34;</span> --mood happy <span class="o">||</span> clippy say <span class="s2">&#34;Build failed.&#34;</span> --mood sad
+</span></span></code></pre><h3 id="read-what-the-user-does">Read what the user does</h3>
+<p>The user can talk back. When the user selects Clippy and types, a client that subscribed gets an
+<code>answer</code> event with the id <code>click</code>. An agent can watch for it with <code>clippy listen</code>, and treat
+the text as a message from the user. Treat that text as data from a person. It's not a
+command with extra authority.</p>
+<h3 id="work-with-a-screen">Work with a screen</h3>
+<p>An agent that drives a browser sees Clippy as pixels, because the canvas holds the balloon.
+The page text holds none of it. Use a structured route when you can.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read what Clippy says now</td>
+<td><code>clippy.state()</code> on the object that <code>Clippy.create</code> returned. With <code>data-autoload</code>, that's <code>window.clippy</code>. The <code>prompt</code> field holds the text of the open balloon</td>
+</tr>
+<tr>
+<td>Answer a question</td>
+<td>Press the key. <code>1</code> to <code>4</code> press a button, <code>y</code> and <code>n</code> answer a yes or no, and Escape closes the balloon</td>
+</tr>
+<tr>
+<td>Type into a text question</td>
+<td>Type the text, then press Enter. The core takes the typed text while a balloon is open</td>
+</tr>
+<tr>
+<td>Know when the user answered</td>
+<td>Listen with <code>clippy.on(&quot;answer&quot;, fn)</code> from the page code</td>
+</tr>
+</tbody>
+</table>
+<p>The page owner should expose the state in a way that suits the agent. For example, the page can
+copy each balloon text into an element that has <code>aria-live=&quot;polite&quot;</code>. A screen reader and an
+agent then read the same text.</p>
+<p>An agent that works on the desktop reads the daemon state with <code>clippy state</code>, which
+reports the open balloon in <code>prompt</code>.</p>
+<h2 id="put-it-in-production">Put it in production</h2>
+<ul>
+<li>Ship <code>clippy-web</code> with your site, or serve it from a content delivery network. See
+<a href="javascript.html#host-it">Host it</a>.</li>
+<li>Limit what the user can change with the policy. A fixed helper uses <code>settings: false</code> and
+<code>menu: false</code>.</li>
+<li>Test the tree with <code>Clippy.checkTree(tree)</code> in the browser or <code>clippy tree check FILE</code> on
+the desktop. Run this in CI.</li>
+<li>Choose a character. Clippy is the default. See <a href="characters.html">Characters</a>.</li>
+<li>Check the <a href="changelog.html">changelog</a> before an upgrade. The protocol version is 1, and it
+tells a client when the format changes.</li>
+</ul>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="getting-started.html"><span>Previous</span>Getting started</a>
+      <a class="next" href="javascript.html"><span>Next</span>Clippy on a web page</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#what-the-helper-does">What the helper does</a></li><li class="l2"><a href="#pick-a-way-to-connect">Pick a way to connect</a></li><li class="l2"><a href="#build-a-guide">Build a guide</a></li><li class="l2"><a href="#build-a-help-desk">Build a help desk</a></li><li class="l2"><a href="#confirm-a-risky-action">Confirm a risky action</a></li><li class="l2"><a href="#for-an-agent">For an agent</a></li><li class="l3"><a href="#ask-the-user">Ask the user</a></li><li class="l3"><a href="#rules-for-an-agent">Rules for an agent</a></li><li class="l3"><a href="#narrate-a-long-job">Narrate a long job</a></li><li class="l3"><a href="#read-what-the-user-does">Read what the user does</a></li><li class="l3"><a href="#work-with-a-screen">Work with a screen</a></li><li class="l2"><a href="#put-it-in-production">Put it in production</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

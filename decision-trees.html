@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision trees | Clippy</title>
+
+
+<meta name="description" content="A decision tree is plain JSON. You write it once. Clippy walks the user through it, one balloon at a time. The user can answer with buttons, with yes or...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Decision trees | Clippy">
+<meta property="og:description" content="A decision tree is plain JSON. You write it once. Clippy walks the user through it, one balloon at a time. The user can answer with buttons, with yes or...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Decision trees | Clippy">
+<meta name="twitter:description" content="A decision tree is plain JSON. You write it once. Clippy walks the user through it, one balloon at a time. The user can answer with buttons, with yes or...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html" aria-current="page">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Use</p>
+    <h1 class="doc-title">Decision trees</h1>
+    <div class="prose">
+<h1 id="decision-trees">Decision trees</h1>
+<p>A decision tree is plain JSON. You write it once. Clippy walks the user through it, one balloon
+at a time. The user can answer with buttons, with yes or no, or with a line of text.</p>
+<p>Any process can feed a tree to Clippy. Use <code>clippy tree run</code> on the desktop. Use
+<code>clippy.runTree</code> in a page. Use the <code>tree</code> operation of the <a href="protocol.html">wire protocol</a> from
+any other language.</p>
+<p><img src="img/tree-walk.gif" alt="A decision tree, step by step"></p>
+<h2 id="an-example">An example</h2>
+<p>This is the tree behind the picture.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;title&#34;</span><span class="p">:</span> <span class="s2">&#34;Release&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;start&#34;</span><span class="p">:</span> <span class="s2">&#34;hi&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;nodes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;hi&#34;</span><span class="p">:</span>   <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Hi! The build is green. Want help shipping it?&#34;</span><span class="p">,</span> <span class="nt">&#34;mood&#34;</span><span class="p">:</span> <span class="s2">&#34;happy&#34;</span><span class="p">,</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;env&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;env&#34;</span><span class="p">:</span>  <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Where should it go?&#34;</span><span class="p">,</span> <span class="nt">&#34;choices&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">              <span class="p">{</span><span class="nt">&#34;label&#34;</span><span class="p">:</span> <span class="s2">&#34;Staging&#34;</span><span class="p">,</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;staging&#34;</span><span class="p">,</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;who&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">              <span class="p">{</span><span class="nt">&#34;label&#34;</span><span class="p">:</span> <span class="s2">&#34;Production&#34;</span><span class="p">,</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;prod&#34;</span><span class="p">,</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;sure&#34;</span><span class="p">}]},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;sure&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Production touches real users. Sure?&#34;</span><span class="p">,</span> <span class="nt">&#34;mood&#34;</span><span class="p">:</span> <span class="s2">&#34;alert&#34;</span><span class="p">,</span> <span class="nt">&#34;yes&#34;</span><span class="p">:</span> <span class="s2">&#34;who&#34;</span><span class="p">,</span> <span class="nt">&#34;no&#34;</span><span class="p">:</span> <span class="s2">&#34;env&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;who&#34;</span><span class="p">:</span>  <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Who is shipping this?&#34;</span><span class="p">,</span> <span class="nt">&#34;var&#34;</span><span class="p">:</span> <span class="s2">&#34;name&#34;</span><span class="p">,</span> <span class="nt">&#34;placeholder&#34;</span><span class="p">:</span> <span class="s2">&#34;Your name&#34;</span><span class="p">,</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;bye&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;bye&#34;</span><span class="p">:</span>  <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;mood&#34;</span><span class="p">:</span> <span class="s2">&#34;happy&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Done, {{name}}. I will watch the rollout.&#34;</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre><h2 id="the-tree">The tree</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td>Optional. A small heading on each balloon of the tree.</td>
+</tr>
+<tr>
+<td><code>start</code></td>
+<td>The id of the first node. Required.</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td>An object. Each key is a node id. Each value is a node. Required.</td>
+</tr>
+</tbody>
+</table>
+<p>The parser rejects unknown fields. A typo in a field name is an error, not a silent no-op.</p>
+<h2 id="node-types">Node types</h2>
+<p>Each node has a <code>type</code>. When you leave <code>type</code> out, Clippy works it out from the other fields.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Shows</th>
+<th>Needs</th>
+<th>Moves on when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>say</code></td>
+<td>The text and a Next button</td>
+<td><code>text</code>, <code>next</code></td>
+<td>The user presses Next</td>
+</tr>
+<tr>
+<td><code>choice</code></td>
+<td>The text and 1 to 4 buttons</td>
+<td><code>text</code>, <code>choices</code></td>
+<td>The user presses a button</td>
+</tr>
+<tr>
+<td><code>yesno</code></td>
+<td>The text and Yes and No buttons</td>
+<td><code>text</code>, <code>yes</code>, <code>no</code></td>
+<td>The user answers</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>The text and a text field</td>
+<td><code>text</code>, <code>var</code>, <code>next</code></td>
+<td>The user presses Enter or OK</td>
+</tr>
+<tr>
+<td><code>switch</code></td>
+<td>Nothing</td>
+<td><code>var</code>, <code>cases</code> or <code>default</code></td>
+<td>At once</td>
+</tr>
+<tr>
+<td><code>end</code></td>
+<td>The text and a Done button</td>
+<td><code>text</code></td>
+<td>The tree finishes</td>
+</tr>
+</tbody>
+</table>
+<p>The inferred type follows this order. A node with <code>choices</code> is a <code>choice</code>. A node with <code>yes</code> or
+<code>no</code> is a <code>yesno</code>. A node with <code>cases</code> is a <code>switch</code>. A node with <code>var</code> is an <code>input</code>. A node
+with no <code>next</code> is an <code>end</code>. Any other node is a <code>say</code>.</p>
+<h3 id="common-fields">Common fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td>What Clippy says. It can hold <code>{{name}}</code> placeholders and the markup of <a href="voice.html">Voice and typing</a>, such as <code>[em]stress[/em]</code> and <code>{p=300}</code>.</td>
+</tr>
+<tr>
+<td><code>mood</code></td>
+<td>Picks the animation: <code>happy</code>, <code>alert</code>, <code>sad</code>, <code>think</code>, or <code>wave</code>.</td>
+</tr>
+<tr>
+<td><code>voice</code></td>
+<td>A voice for this node: <code>clippy</code>, <code>pip</code>, <code>robot</code>, <code>villager</code>, or <code>off</code>. Empty uses the setting of the user.</td>
+</tr>
+<tr>
+<td><code>personality</code></td>
+<td><code>pip</code>, <code>robot</code>, or <code>none</code>. See <a href="voice.html">Voice and typing</a>.</td>
+</tr>
+<tr>
+<td><code>next</code></td>
+<td>The id of the next node.</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>An object of variables to set when the node starts.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="choice">Choice</h3>
+<p>Each choice has a <code>label</code> for the button and a <code>next</code> node. The <code>value</code> is what the tree
+records as the answer. It defaults to the label. A choice can also hold its own <code>set</code>.</p>
+<p>A choice node holds at most four choices. No two choices can share a value.</p>
+<h3 id="yes-or-no">Yes or no</h3>
+<p><code>yes</code> and <code>no</code> are node ids. The recorded answer is <code>yes</code> or <code>no</code>.</p>
+<h3 id="input">Input</h3>
+<p><code>var</code> names the variable that takes the text. <code>placeholder</code> sets the hint in the empty field.</p>
+<h3 id="switch">Switch</h3>
+<p>A <code>switch</code> node reads the variable named in <code>var</code>. It looks the value up in <code>cases</code>, an object
+from a value to a node id. When no case matches, it goes to <code>default</code>. A switch shows no
+balloon, so the user never sees it.</p>
+<p>A tree that loops through switches without ever showing a balloon stops after 1000 hops with
+an error.</p>
+<h2 id="variables">Variables</h2>
+<p>Variables start empty. They get values from <code>input</code> nodes, from <code>set</code> on a node, and from
+<code>set</code> on a choice. A value in a <code>set</code> can use <code>{{name}}</code> placeholders, so you can copy and
+join variables.</p>
+<p>A placeholder is <code>{{</code> then a name then <code>}}</code>. The name starts with a letter or an underscore. It
+can hold letters, digits, dots, dashes, and underscores. A variable with no value gives an
+empty string.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;start&#34;</span><span class="p">:</span> <span class="s2">&#34;name&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;nodes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;name&#34;</span><span class="p">:</span>  <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;What is your name?&#34;</span><span class="p">,</span> <span class="nt">&#34;var&#34;</span><span class="p">:</span> <span class="s2">&#34;who&#34;</span><span class="p">,</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;hello&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;hello&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Hello, {{who}}.&#34;</span><span class="p">,</span> <span class="nt">&#34;set&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;greeting&#34;</span><span class="p">:</span> <span class="s2">&#34;Hello, {{who}}&#34;</span><span class="p">},</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;done&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;done&#34;</span><span class="p">:</span>  <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;{{greeting}}. Bye.&#34;</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre><h2 id="branching-on-a-variable">Branching on a variable</h2>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;start&#34;</span><span class="p">:</span> <span class="s2">&#34;env&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&#34;nodes&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;env&#34;</span><span class="p">:</span>   <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Where to?&#34;</span><span class="p">,</span> <span class="nt">&#34;choices&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">               <span class="p">{</span><span class="nt">&#34;label&#34;</span><span class="p">:</span> <span class="s2">&#34;Staging&#34;</span><span class="p">,</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;staging&#34;</span><span class="p">,</span> <span class="nt">&#34;set&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;risk&#34;</span><span class="p">:</span> <span class="s2">&#34;low&#34;</span><span class="p">},</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;gate&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">               <span class="p">{</span><span class="nt">&#34;label&#34;</span><span class="p">:</span> <span class="s2">&#34;Production&#34;</span><span class="p">,</span> <span class="nt">&#34;value&#34;</span><span class="p">:</span> <span class="s2">&#34;prod&#34;</span><span class="p">,</span> <span class="nt">&#34;set&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;risk&#34;</span><span class="p">:</span> <span class="s2">&#34;high&#34;</span><span class="p">},</span> <span class="nt">&#34;next&#34;</span><span class="p">:</span> <span class="s2">&#34;gate&#34;</span><span class="p">}]},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;gate&#34;</span><span class="p">:</span>  <span class="p">{</span><span class="nt">&#34;var&#34;</span><span class="p">:</span> <span class="s2">&#34;risk&#34;</span><span class="p">,</span> <span class="nt">&#34;cases&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;high&#34;</span><span class="p">:</span> <span class="s2">&#34;sure&#34;</span><span class="p">},</span> <span class="nt">&#34;default&#34;</span><span class="p">:</span> <span class="s2">&#34;go&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;sure&#34;</span><span class="p">:</span>  <span class="p">{</span><span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Are you sure?&#34;</span><span class="p">,</span> <span class="nt">&#34;yes&#34;</span><span class="p">:</span> <span class="s2">&#34;go&#34;</span><span class="p">,</span> <span class="nt">&#34;no&#34;</span><span class="p">:</span> <span class="s2">&#34;env&#34;</span><span class="p">},</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">&#34;go&#34;</span><span class="p">:</span>    <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Going ahead.&#34;</span><span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span></code></pre><h2 id="validation">Validation</h2>
+<p><code>Validate</code> reports every problem in one pass, not only the first. The checks include:</p>
+<ul>
+<li>The tree has no nodes.</li>
+<li><code>start</code> is empty or names no node.</li>
+<li>A node points at an id that isn't a node.</li>
+<li>A <code>say</code>, <code>choice</code>, <code>yesno</code>, <code>input</code>, or <code>end</code> node has no <code>text</code>.</li>
+<li>A <code>choice</code> node holds no choices, or more than four.</li>
+<li>A choice has no label, or two choices share a value.</li>
+<li>An <code>input</code> or <code>switch</code> node has no <code>var</code>.</li>
+<li>A <code>switch</code> node has no cases and no default.</li>
+<li>A node has an unknown type.</li>
+</ul>
+<p>Check a tree before you run it.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy tree check tour.json
+</span></span></code></pre><p>It prints <code>ok: N nodes, starts at &quot;NAME&quot;</code> for a good tree. For a bad tree it prints every
+problem on one line, separated by semicolons, and exits with 3. It needs no daemon. In a page,
+use <code>Clippy.checkTree</code>.</p>
+<h2 id="run-a-tree">Run a tree</h2>
+<h3 id="from-the-command-line">From the command line</h3>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy tree run tour.json                 <span class="c1"># prints a JSON result</span>
+</span></span><span class="line"><span class="cl">clippy tree run tour.json --var name      <span class="c1"># prints one variable</span>
+</span></span><span class="line"><span class="cl">clippy tree run tour.json --json          <span class="c1"># prints each event as a JSON line</span>
+</span></span><span class="line"><span class="cl">cat tour.json <span class="p">|</span> clippy tree run -         <span class="c1"># reads the tree from standard input</span>
+</span></span></code></pre><p>The default result holds <code>completed</code>, the <code>path</code> the user took, and the <code>vars</code>. When the user
+closes the tree early, the command prints a note and exits with 2.</p>
+<h3 id="from-a-page">From a page</h3>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="kr">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="kr">await</span> <span class="nx">clippy</span><span class="p">.</span><span class="nx">runTree</span><span class="p">(</span><span class="nx">tree</span><span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">completed</span><span class="p">,</span> <span class="nx">result</span><span class="p">.</span><span class="nx">path</span><span class="p">,</span> <span class="nx">result</span><span class="p">.</span><span class="nx">vars</span><span class="p">);</span>
+</span></span></code></pre><p><code>tree</code> can be an object, a JSON string, or the selector of a
+<code>&lt;script type=&quot;application/clippy+json&quot;&gt;</code> tag. See <a href="browser.html">Clippy in the browser</a>.</p>
+<h3 id="from-any-other-process">From any other process</h3>
+<p>Send one JSON line to the socket.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="s2">&#34;t1&#34;</span><span class="p">,</span> <span class="nt">&#34;op&#34;</span><span class="p">:</span> <span class="s2">&#34;tree&#34;</span><span class="p">,</span> <span class="nt">&#34;tree&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;start&#34;</span><span class="p">:</span> <span class="s2">&#34;hi&#34;</span><span class="p">,</span> <span class="nt">&#34;nodes&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;hi&#34;</span><span class="p">:</span> <span class="p">{</span><span class="nt">&#34;type&#34;</span><span class="p">:</span> <span class="s2">&#34;end&#34;</span><span class="p">,</span> <span class="nt">&#34;text&#34;</span><span class="p">:</span> <span class="s2">&#34;Hi.&#34;</span><span class="p">}}}}</span>
+</span></span></code></pre><p>The daemon sends <code>shown</code> for each node and <code>answer</code> for each reply. It ends with a <code>done</code>
+event that holds the <code>path</code> and the <code>vars</code>. See <a href="protocol.html">Wire protocol</a>.</p>
+<h2 id="the-result">The result</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>completed</code></td>
+<td>True when the user reached an <code>end</code> node.</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>Why the tree stopped early, such as <code>dismissed</code> or <code>hidden</code>.</td>
+</tr>
+<tr>
+<td><code>path</code></td>
+<td>A list of steps. Each step has the <code>node</code> and the <code>answer</code>.</td>
+</tr>
+<tr>
+<td><code>vars</code></td>
+<td>The variables at the end.</td>
+</tr>
+</tbody>
+</table>
+<p>A balloon in a tree never times out. A tree holds one balloon at a time. When the
+user presses Escape or the close box, the tree ends with the reason <code>dismissed</code>.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="settings.html"><span>Previous</span>Settings</a>
+      <a class="next" href="voice.html"><span>Next</span>Voice and typing</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#an-example">An example</a></li><li class="l2"><a href="#the-tree">The tree</a></li><li class="l2"><a href="#node-types">Node types</a></li><li class="l3"><a href="#common-fields">Common fields</a></li><li class="l3"><a href="#choice">Choice</a></li><li class="l3"><a href="#yes-or-no">Yes or no</a></li><li class="l3"><a href="#input">Input</a></li><li class="l3"><a href="#switch">Switch</a></li><li class="l2"><a href="#variables">Variables</a></li><li class="l2"><a href="#branching-on-a-variable">Branching on a variable</a></li><li class="l2"><a href="#validation">Validation</a></li><li class="l2"><a href="#run-a-tree">Run a tree</a></li><li class="l3"><a href="#from-the-command-line">From the command line</a></li><li class="l3"><a href="#from-a-page">From a page</a></li><li class="l3"><a href="#from-any-other-process">From any other process</a></li><li class="l2"><a href="#the-result">The result</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
