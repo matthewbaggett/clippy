@@ -66,7 +66,7 @@
       <div class="nav-group">
         <h2>Start</h2>
         <ul>
-          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="php.html">Clippy as a package</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
         </ul>
       </div>
       
@@ -234,6 +234,15 @@ the first release, so the repository has a branch.</li>
 <li>Don't add a push mirror from Forgejo to this repository. A push mirror can remove a branch
 that Forgejo doesn't hold, and it would copy the source.</li>
 </ol>
+<h3 id="publish-the-package">Publish the package</h3>
+<p>The folder <code>composer/</code> holds the package <code>matthewbaggett/clippy</code>. The package is a small
+wrapper. It holds the compiled web bundle, with the art, and no binary. The release workflow runs <code>tools/publish-composer.sh</code>. The script adds one
+commit to the branch <code>composer</code> of the GitHub repository, with the package at the root. The
+GitHub release then names that commit, so the tag holds a <code>composer.json</code>. Packagist reads the
+tags. The test is <code>php composer/tests/run.php</code>. See <a href="php.html">Clippy as a package</a>.</p>
+<p>Set up once: on GitHub, make <code>composer</code> the default branch of the repository. Packagist needs a
+<code>composer.json</code> on the default branch. Pages still serves <code>gh-pages</code>, because the Pages source
+names its branch. Then list the package on Packagist and turn on its GitHub hook.</p>
 <p>The art is in the public site, as the owner decided on 2026-12-11. It never goes to the Forgejo
 repository.</p>
 <h2 id="release">Release</h2>
@@ -398,7 +407,7 @@ The first command checks the lines you added since <code>origin/main</code>. The
     
     <h2>On this page</h2>
     <ul>
-      <li class="l2"><a href="#build-the-desktop-binary">Build the desktop binary</a></li><li class="l2"><a href="#build-the-browser-library">Build the browser library</a></li><li class="l2"><a href="#run-the-tests">Run the tests</a></li><li class="l2"><a href="#check-the-code">Check the code</a></li><li class="l2"><a href="#make-the-pictures">Make the pictures</a></li><li class="l2"><a href="#build-the-site">Build the site</a></li><li class="l3"><a href="#how-the-site-works">How the site works</a></li><li class="l3"><a href="#publish-the-site">Publish the site</a></li><li class="l2"><a href="#release">Release</a></li><li class="l2"><a href="#the-changelog-and-the-feature-list">The changelog and the feature list</a></li><li class="l2"><a href="#continuous-integration">Continuous integration</a></li><li class="l2"><a href="#check-the-prose">Check the prose</a></li>
+      <li class="l2"><a href="#build-the-desktop-binary">Build the desktop binary</a></li><li class="l2"><a href="#build-the-browser-library">Build the browser library</a></li><li class="l2"><a href="#run-the-tests">Run the tests</a></li><li class="l2"><a href="#check-the-code">Check the code</a></li><li class="l2"><a href="#make-the-pictures">Make the pictures</a></li><li class="l2"><a href="#build-the-site">Build the site</a></li><li class="l3"><a href="#how-the-site-works">How the site works</a></li><li class="l3"><a href="#publish-the-site">Publish the site</a></li><li class="l3"><a href="#publish-the-package">Publish the package</a></li><li class="l2"><a href="#release">Release</a></li><li class="l2"><a href="#the-changelog-and-the-feature-list">The changelog and the feature list</a></li><li class="l2"><a href="#continuous-integration">Continuous integration</a></li><li class="l2"><a href="#check-the-prose">Check the prose</a></li>
     </ul>
     
   </aside>

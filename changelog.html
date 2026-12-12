@@ -66,7 +66,7 @@
       <div class="nav-group">
         <h2>Start</h2>
         <ul>
-          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="php.html">Clippy as a package</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
         </ul>
       </div>
       
@@ -111,6 +111,7 @@ fails the pull request when the line is missing. See <a href="#keep-it-current">
 <h2 id="unreleased">Unreleased</h2>
 <h3 id="added">Added</h3>
 <ul>
+<li>A Composer package, <code>matthewbaggett/clippy</code>. It ships the compiled web bundle. It downloads the binary of the matching release and checks it. See <a href="php.html">Clippy as a package</a>.</li>
 <li>Three guides: an <a href="integration.html">integration guide</a> for a person or an agent, a guide for <a href="javascript.html">JavaScript</a>, and a guide for <a href="go.html">Go</a>.</li>
 <li>A workflow on Forgejo that builds the site with the Clippy art and publishes it to GitHub Pages. The playground opens with Clippy.</li>
 <li>A release workflow on Forgejo. A tag that starts with <code>v</code> builds the binaries and the web bundle with the Clippy art. It publishes them on Forgejo, and on GitHub when the mirror is set up.</li>

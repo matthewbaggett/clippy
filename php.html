@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en" data-root="" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clippy as a package | Clippy</title>
+
+
+<meta name="description" content="This page shows how to get Clippy into a project with Composer. The package holds the compiled web bundle: the JavaScript library, the WebAssembly core,...">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clippy">
+<meta property="og:title" content="Clippy as a package | Clippy">
+<meta property="og:description" content="This page shows how to get Clippy into a project with Composer. The package holds the compiled web bundle: the JavaScript library, the WebAssembly core,...">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Clippy as a package | Clippy">
+<meta name="twitter:description" content="This page shows how to get Clippy into a project with Composer. The package holds the compiled web bundle: the JavaScript library, the WebAssembly core,...">
+<meta name="theme-color" content="#10162b">
+<meta name="color-scheme" content="light dark">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("clippy-theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310162b'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23cfd5de' stroke='%232b2f3a' stroke-width='2'/%3E%3Ccircle cx='16' cy='6' r='3' fill='%232fd4b8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/chroma.css">
+</head>
+<body class="page-doc">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+    </button>
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="18" r="10" fill="#cfd5de" stroke="#2b2f3a" stroke-width="2.2"/><circle cx="12.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="19.5" cy="16" r="2.6" fill="#fff" stroke="#2b2f3a" stroke-width="1.4"/><circle cx="12.8" cy="16.4" r="1.2" fill="#2b2f3a"/><circle cx="19.8" cy="16.4" r="1.2" fill="#2b2f3a"/><path d="M16 8V4" stroke="#2b2f3a" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="3.4" r="2.2" fill="#2fd4b8" stroke="#2b2f3a" stroke-width="1.2"/></svg>
+      <span>Clippy</span>
+    </a>
+    <nav class="top-nav" aria-label="Main">
+      <a href="docs.html" aria-current="page">Docs</a>
+      <a href="playground.html">Playground</a>
+      <a href="download.html">Download</a>
+    </nav>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="Search the docs" aria-label="Search the docs" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" hidden></ul>
+    </div>
+    <button class="icon-btn theme-btn" type="button" aria-label="Switch between the light and the dark theme">
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z" fill="currentColor"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<div class="docs">
+  <aside id="sidebar" class="sidebar" aria-label="Documentation">
+    <nav>
+      
+      <div class="nav-group">
+        <h2>Start</h2>
+        <ul>
+          <li><a href="docs.html">Overview</a></li><li><a href="getting-started.html">Getting started</a></li><li><a href="integration.html">Integration guide</a></li><li><a href="javascript.html">Clippy on a web page</a></li><li><a href="go.html">Clippy for desktop programs</a></li><li><a href="php.html" aria-current="page">Clippy as a package</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="features.html">Features</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Use</h2>
+        <ul>
+          <li><a href="desktop.html">The desktop binary</a></li><li><a href="settings.html">Settings</a></li><li><a href="decision-trees.html">Decision trees</a></li><li><a href="voice.html">Voice and typing</a></li><li><a href="browser.html">Clippy in the browser</a></li><li><a href="characters.html">Characters</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Reference</h2>
+        <ul>
+          <li><a href="protocol.html">Wire protocol</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="building.html">Building and testing</a></li><li><a href="packaging.html">Packaging</a></li><li><a href="bridge.html">Bridge and tablet tests</a></li><li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      
+      <div class="nav-group">
+        <h2>Try it</h2>
+        <ul><li><a href="playground.html">Playground</a></li></ul>
+      </div>
+    </nav>
+  </aside>
+  <div class="scrim" hidden></div>
+  <article class="doc">
+    <p class="crumb">Start</p>
+    <h1 class="doc-title">Clippy as a package</h1>
+    <div class="prose">
+<h1 id="clippy-as-a-package">Clippy as a package</h1>
+<p>This page shows how to get Clippy into a project with Composer. The package holds the
+compiled web bundle: the JavaScript library, the WebAssembly core, and the art. The binary is
+too large to ship for each system, so the package downloads it on first use. It compares the
+download with the checksum file of the release.</p>
+<h2 id="install">Install</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">composer require matthewbaggett/clippy
+</span></span></code></pre><p>The version of the package picks the release. Version <code>v0.2.0</code> of the package fetches the
+files of release <code>v0.2.0</code>.</p>
+<h2 id="run-the-binary">Run the binary</h2>
+<pre class="chroma"><code><span class="line"><span class="cl">vendor/bin/clippy --help
+</span></span></code></pre><p>The first run downloads the binary for your system into a cache folder. Later runs reuse it.
+The command passes every argument to the <code>clippy</code> binary, so all the commands of
+<a href="desktop.html">The desktop binary</a> work.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vendor/bin/clippy path</code></td>
+<td>Prints the path of the downloaded binary</td>
+</tr>
+<tr>
+<td><code>vendor/bin/clippy install-web DIR</code></td>
+<td>Copies the web bundle into <code>DIR</code></td>
+</tr>
+<tr>
+<td><code>vendor/bin/clippy ARGS...</code></td>
+<td>Runs the binary with <code>ARGS</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="put-clippy-on-a-page">Put Clippy on a page</h2>
+<p>The compiled bundle is in the package, in <code>vendor/matthewbaggett/clippy/web/</code>. Copy it into a
+folder that your web server serves:</p>
+<pre class="chroma"><code><span class="line"><span class="cl">vendor/bin/clippy install-web public/clippy
+</span></span></code></pre><p>Then follow <a href="javascript.html">Clippy on a web page</a>. A development version of the package has no
+bundle. There, the command downloads the zip file of the release and needs the PHP extension
+<code>zip</code>.</p>
+<h2 id="use-the-classes">Use the classes</h2>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">use</span> <span class="nx">Clippy\Release</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nv">$binary</span> <span class="o">=</span> <span class="nx">Release</span><span class="o">::</span><span class="na">binary</span><span class="p">();</span>          <span class="c1">// the path of the binary, downloaded on first use
+</span></span></span><span class="line"><span class="cl"><span class="nx">Release</span><span class="o">::</span><span class="na">installWeb</span><span class="p">(</span><span class="s1">&#39;public/clippy&#39;</span><span class="p">);</span> <span class="c1">// copies the web bundle
+</span></span></span></code></pre><h2 id="settings">Settings</h2>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLIPPY_VERSION</code></td>
+<td>Forces a release, for example <code>v0.1.1</code>. Use it with a development version of the package</td>
+</tr>
+<tr>
+<td><code>CLIPPY_HOME</code></td>
+<td>Moves the cache folder. The default is <code>~/.cache/clippy-php</code></td>
+</tr>
+<tr>
+<td><code>CLIPPY_BASE_URL</code></td>
+<td>Replaces the download address. Use it for a mirror</td>
+</tr>
+</tbody>
+</table>
+<h2 id="checks">Checks</h2>
+<p>Each download must match the <code>SHA256SUMS</code> file of its release. The package keeps no file that
+fails the check, and the command stops with an error.</p>
+<h2 id="where-the-package-lives">Where the package lives</h2>
+<p>The source is in the folder <code>composer/</code> of the main repository. Each release copies it to the
+branch <code>composer</code> of the GitHub repository. The tag of the release points at that commit, so
+Packagist reads a <code>composer.json</code> from the tag. See <a href="building.html">Building and testing</a>.</p>
+
+    </div>
+    <nav class="pager" aria-label="Pages">
+      <a class="prev" href="go.html"><span>Previous</span>Clippy for desktop programs</a>
+      <a class="next" href="architecture.html"><span>Next</span>Architecture</a>
+    </nav>
+  </article>
+  <aside class="toc" aria-label="On this page">
+    
+    <h2>On this page</h2>
+    <ul>
+      <li class="l2"><a href="#install">Install</a></li><li class="l2"><a href="#run-the-binary">Run the binary</a></li><li class="l2"><a href="#put-clippy-on-a-page">Put Clippy on a page</a></li><li class="l2"><a href="#use-the-classes">Use the classes</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#checks">Checks</a></li><li class="l2"><a href="#where-the-package-lives">Where the package lives</a></li>
+    </ul>
+    
+  </aside>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <strong>Clippy</strong>
+      <p>One Go core. One binary. One WebAssembly library.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="docs.html">Documentation</a></li>
+        <li><a href="playground.html">Playground</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Get it</h2>
+      <ul>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="https://github.com/matthewbaggett/clippy/releases">Releases</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Notes</h2>
+      <p>Pip is original art. It needs no image files.</p>
+      <p>This site loads no code from other hosts.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
