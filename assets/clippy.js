@@ -119,6 +119,9 @@
     this.storageKey = o.storageKey || "clippy.settings";
     this.persist = o.persist !== false;
     this.cur = null; // the last settings of the core, as an object
+    this.holding = null; // the id of the first character, while the page fetches it
+    this.hadChar = false; // true once the core has a character ready
+    this.holdTimer = 0;
     this.canvas = null;
     this.audio = null; // the shared AudioContext, made on the first gesture
     this.voiceSrc = null; // the source node of the line that plays now
@@ -189,6 +192,13 @@
   var P = Clippy.prototype;
 
   P._paint = function () {
+    if (this.holding) {
+      // The core draws Pip until the character it wants has loaded. Draw nothing meanwhile, so
+      // the wrong character never flashes.
+      this.canvas.style.display = "none";
+      this.visible = false;
+      return;
+    }
     var r = this.agent.render(this.scale);
     if (!r.visible) {
       this.canvas.style.display = "none";
@@ -263,9 +273,28 @@
       var err = self.agent.loadCharacter(id, ch.name || id, v[0], new Uint8Array(v[1]));
       if (err) throw new Error(err);
     }).catch(function (err) {
+      self._release(id);
       console.warn("clippy: character " + id + ": " + (err && err.message || err));
       self._emit({ event: "error", message: "character " + id + ": " + (err && err.message || err) });
     }).then(function () { delete self.loading[id]; });
+  };
+
+  // Holds the first picture until character id is ready, or the fetch fails, or the wait ends.
+  // The core sends the loading event before it has any character, and it draws Pip meanwhile.
+  P._hold = function (id) {
+    var self = this, ch = this.chars[id];
+    if (this.hadChar || !ch || !ch.agent || !ch.map) return;
+    this.holding = id;
+    clearTimeout(this.holdTimer);
+    this.holdTimer = setTimeout(function () { self._release(id); }, this.o.characterWait || 4000);
+  };
+
+  // Stops holding the picture for character id.
+  P._release = function (id) {
+    if (this.holding !== id) return;
+    this.holding = null;
+    clearTimeout(this.holdTimer);
+    this.holdTimer = 0;
   };
 
   // Turns the options of the page into the policy of the core. settings is true, false, or a
@@ -287,6 +316,10 @@
     if (e.event === "answer" || e.event === "closed" || e.event === "done") {
       if (this.prompt && (e.event !== "done")) this.prompt = null;
     }
+    if (e.event === "character" && e.reason === "ready") {
+      this.hadChar = true;
+      this._release(this.holding);
+    }
     if (e.event === "settings" && e.settings) {
       this._saveSettings(e.settings);
       if (this.canvas) this._applyCorner(e.settings.corner);
@@ -294,6 +327,7 @@
     if (e.event === "character" && e.reason === "loading") {
       // Do it later: the core can send this while newAgent has not returned yet.
       var self = this;
+      this._hold(e.value); // at once: the first frame must not show Pip
       setTimeout(function () { self._fetchCharacter(e.value); }, 0);
     }
     // A speak event with blips starts a line. One with no blips (reason "skipped") means the
@@ -636,8 +670,11 @@
         var used = false;
         var named = { Backspace: 1, Delete: 1, Enter: 1, Escape: 1, ArrowLeft: 1, ArrowRight: 1, Home: 1, End: 1 };
         if (named[e.key]) used = self.agent.key(e.key);
-        else if (e.key.length === 1 && !typing) used = self.agent.text(e.key);
-        else if (e.key.length === 1 && typing) used = p.kind === "text";
+        // A letter goes straight to the core, and the key press is cancelled, so the hidden
+        // input never sees it. A phone keyboard and an input method send no single letter:
+        // their text arrives as an input event instead. Cancel a letter only when the core took
+        // it. If the core did not, an input event may still deliver it.
+        else if (e.key.length === 1 && !e.isComposing) used = self.agent.text(e.key);
         if (used) e.preventDefault();
       },
       inputev: function () {

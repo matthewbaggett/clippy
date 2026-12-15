@@ -160,6 +160,12 @@ another folder. See <a href="browser.html">Clippy in the browser</a>.</p>
 because the core has no operating system code.</p>
 <pre class="chroma"><code><span class="line"><span class="cl"><span class="nv">GOOS</span><span class="o">=</span>js <span class="nv">GOARCH</span><span class="o">=</span>wasm go <span class="nb">test</span> -exec<span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>go env GOROOT<span class="k">)</span><span class="s2">/lib/wasm/go_js_wasm_exec&#34;</span> ./core
 </span></span></code></pre><p>The <code>go_js_wasm_exec</code> wrapper runs the test binary in Node.</p>
+<p>The browser library has tests too. They run <code>web/clippy.js</code> in Node, with a small fake page and
+the real WebAssembly core. Build the bundle first.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">tools/build-web.sh dist/web
+</span></span><span class="line"><span class="cl">node web/clippy.test.js dist/web
+</span></span></code></pre><p>They check that typed letters reach a text prompt, and that the page draws no character while
+the first one loads.</p>
 <table>
 <thead>
 <tr>
