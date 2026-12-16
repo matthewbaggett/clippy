@@ -215,6 +215,14 @@ with no <code>next</code> is an <code>end</code>. Any other node is a <code>say<
 <td>What Clippy says. It can hold <code>{{name}}</code> placeholders and the markup of <a href="voice.html">Voice and typing</a>, such as <code>[em]stress[/em]</code> and <code>{p=300}</code>.</td>
 </tr>
 <tr>
+<td><code>image</code></td>
+<td>A picture in the balloon, as a data URI or as base64. A node needs a <code>text</code>, an <code>image</code>, or both. See <a href="protocol.html#images">Images</a>.</td>
+</tr>
+<tr>
+<td><code>image_alt</code></td>
+<td>What the picture shows, for a screen reader. It can hold <code>{{name}}</code> placeholders.</td>
+</tr>
+<tr>
 <td><code>mood</code></td>
 <td>Picks the animation: <code>happy</code>, <code>alert</code>, <code>sad</code>, <code>think</code>, or <code>wave</code>.</td>
 </tr>

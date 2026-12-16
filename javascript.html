@@ -199,6 +199,11 @@ when the whole app goes away.</p>
 <td><code>await clippy.say(&quot;Saved.&quot;)</code></td>
 </tr>
 <tr>
+<td>Show a picture</td>
+<td><code>say</code> with <code>image</code></td>
+<td><code>await clippy.say(&quot;Here it is.&quot;, { image: &quot;chart.png&quot;, imageAlt: &quot;Sales&quot; })</code></td>
+</tr>
+<tr>
 <td>Ask a yes or no question</td>
 <td><code>yesNo</code></td>
 <td><code>if (await clippy.yesNo(&quot;Delete it?&quot;)) { ... }</code></td>
@@ -227,6 +232,12 @@ when the whole app goes away.</p>
 </table>
 <p>Each method returns a promise. A balloon that the user closes resolves with <code>null</code>, and you
 handle that like any other answer.</p>
+<p><code>say</code>, <code>ask</code>, <code>choose</code>, <code>yesNo</code>, and <code>input</code> take an <code>image</code> option. The balloon shows the
+picture over the text and crops it to its frame. With no text, the picture is the whole
+balloon. <code>image</code> can be a data URI, a web address, a <code>Blob</code> or <code>File</code>, an <code>ArrayBuffer</code> or a typed array,
+an <code>&lt;img&gt;</code>, a <code>&lt;canvas&gt;</code>, or an <code>ImageBitmap</code>. A web address or an <code>&lt;img&gt;</code> from another origin needs Cross-Origin Resource Sharing (CORS).
+<code>imageAlt</code> says what the picture shows, for a screen reader. A picture that the core can't read
+rejects the promise. See <a href="protocol.html#images">Images</a>.</p>
 <h2 id="add-a-guide-with-no-script">Add a guide with no script</h2>
 <p>Put a <a href="decision-trees.html">decision tree</a> in a <code>script</code> tag. Add <code>data-trigger</code> to start it from
 a button.</p>

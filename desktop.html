@@ -275,7 +275,13 @@ balloon. <code>--mood</code> is <code>happy</code>, <code>alert</code>, <code>sa
 </table>
 <p>Each of them takes <code>--mood</code>, <code>--title</code>, and <code>--timeout</code>. The timeout is the time to wait for an
 answer. 0 waits for ever. <code>--json</code> prints the whole <code>answer</code> event instead of the value.</p>
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="k">if</span> clippy yesno <span class="s2">&#34;Deploy to production?&#34;</span><span class="p">;</span> <span class="k">then</span> ./deploy.sh<span class="p">;</span> <span class="k">fi</span>
+<p><code>say</code> and each question take <code>--image FILE</code> and <code>--image-alt TEXT</code>. The balloon shows the
+picture over the text and crops it to its frame. <code>say</code> needs no text when it has an image. <code>-</code>
+reads the picture from standard input. The file is Portable Network Graphics (PNG), Joint Photographic Experts Group (JPEG), or Graphics Interchange Format (GIF). See
+<a href="protocol.html#images">Images</a>.</p>
+<pre class="chroma"><code><span class="line"><span class="cl">clippy say --image graph.png --image-alt <span class="s2">&#34;Build times this week&#34;</span>
+</span></span><span class="line"><span class="cl">clippy yesno <span class="s2">&#34;Use this wallpaper?&#34;</span> --image sunset.jpg
+</span></span></code></pre><pre class="chroma"><code><span class="line"><span class="cl"><span class="k">if</span> clippy yesno <span class="s2">&#34;Deploy to production?&#34;</span><span class="p">;</span> <span class="k">then</span> ./deploy.sh<span class="p">;</span> <span class="k">fi</span>
 </span></span><span class="line"><span class="cl"><span class="nv">branch</span><span class="o">=</span><span class="k">$(</span>clippy choose <span class="s2">&#34;Which branch?&#34;</span> main next hotfix<span class="k">)</span> <span class="o">||</span> <span class="nb">exit</span> <span class="m">1</span>
 </span></span></code></pre><h3 id="decision-trees">Decision trees</h3>
 <pre class="chroma"><code><span class="line"><span class="cl">clippy tree check FILE<span class="p">|</span>-

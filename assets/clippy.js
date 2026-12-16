@@ -103,6 +103,57 @@
     });
   }
 
+  // Base64 of a byte array, in chunks, so a large image does not overflow the stack.
+  function bytesBase64(u8) {
+    var out = "";
+    for (var i = 0; i < u8.length; i += 0x8000) {
+      out += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    }
+    return btoa(out);
+  }
+
+  function blobData(blob) {
+    if (blob.arrayBuffer) {
+      return blob.arrayBuffer().then(function (b) { return bytesBase64(new Uint8Array(b)); });
+    }
+    return new Promise(function (resolve, reject) {
+      var r = new FileReader();
+      r.onload = function () { resolve(r.result); };
+      r.onerror = function () { reject(r.error); };
+      r.readAsDataURL(blob);
+    });
+  }
+
+  // imageData turns the image option of a balloon into the data the core reads: a data URI or
+  // base64. It takes a data URI, a URL, a Blob or File, an ArrayBuffer or a typed array, or an
+  // <img>, a <canvas>, an ImageBitmap or a <video>. A URL on another origin needs CORS.
+  function imageData(src) {
+    if (src == null || src === "") return Promise.resolve(undefined);
+    if (typeof src === "string") {
+      if (/^data:/i.test(src)) return Promise.resolve(src);
+      return fetch(src).then(function (r) {
+        if (!r.ok) throw new Error("could not load the image " + src + ": " + r.status);
+        return r.blob ? r.blob().then(blobData) : r.arrayBuffer().then(function (b) { return bytesBase64(new Uint8Array(b)); });
+      });
+    }
+    if (typeof Blob !== "undefined" && src instanceof Blob) return blobData(src);
+    if (typeof src.byteLength === "number") {
+      var u8 = src.buffer ? new Uint8Array(src.buffer, src.byteOffset, src.byteLength) : new Uint8Array(src);
+      return Promise.resolve(bytesBase64(u8));
+    }
+    var ready = src.decode ? src.decode().catch(function () {}) : Promise.resolve();
+    return ready.then(function () {
+      var c = src;
+      if (!c.toDataURL) {
+        c = document.createElement("canvas");
+        c.width = src.naturalWidth || src.videoWidth || src.width;
+        c.height = src.naturalHeight || src.videoHeight || src.height;
+        c.getContext("2d").drawImage(src, 0, 0);
+      }
+      return c.toDataURL("image/png");
+    });
+  }
+
   function Clippy(core, o) {
     var self = this;
     this.core = core;
@@ -456,28 +507,39 @@
   P.state = function () { return JSON.parse(this.agent.state()); };
   P.sleep = sleep;
 
-  /** Say something. Resolves when the balloon closes, with the reason. Pass {wait:false} to resolve at once. */
+  /**
+   * Say something. Resolves when the balloon closes, with the reason. Pass {wait:false} to resolve at once.
+   * opts.image shows a picture in the balloon, with the text or in its place. The balloon crops
+   * it to its frame. It may be a data URI, a URL, a Blob, bytes, an <img> or a <canvas>.
+   * opts.imageAlt says what the picture shows, for a screen reader.
+   */
   P.say = function (text, opts) {
     opts = opts || {};
-    var req = { op: "say", text: text, title: opts.title, mood: opts.mood, timeout: opts.timeout,
-                voice: opts.voice, personality: opts.personality,
-                buttons: opts.buttons ? normButtons(opts.buttons) : undefined };
-    if (opts.wait === false) return this._send(req, ack).then(function () {});
-    var id = null;
-    return this._send(req, function (e) {
-      if (e.event === "closed") return e.reason;
-      if (e.event === "answer") return e.value;
+    var self = this;
+    return imageData(opts.image).then(function (image) {
+      var req = { op: "say", text: text || undefined, title: opts.title, mood: opts.mood, timeout: opts.timeout,
+                  voice: opts.voice, personality: opts.personality, image: image, image_alt: opts.imageAlt,
+                  buttons: opts.buttons ? normButtons(opts.buttons) : undefined };
+      if (opts.wait === false) return self._send(req, ack).then(function () {});
+      return self._send(req, function (e) {
+        if (e.event === "closed") return e.reason;
+        if (e.event === "answer") return e.value;
+      });
     });
   };
 
+  /** Ask a question. Takes the same image and imageAlt options as say. */
   P.ask = function (text, opts) {
     opts = opts || {};
-    var req = { op: "ask", text: text, kind: opts.kind, title: opts.title, mood: opts.mood, voice: opts.voice, personality: opts.personality,
-                timeout: opts.timeout, placeholder: opts.placeholder,
-                buttons: opts.buttons ? normButtons(opts.buttons) : undefined };
-    return this._send(req, function (e) {
-      if (e.event === "answer") return { value: e.value, button: e.button, text: e.text };
-      if (e.event === "closed") return null;
+    var self = this;
+    return imageData(opts.image).then(function (image) {
+      var req = { op: "ask", text: text || undefined, kind: opts.kind, title: opts.title, mood: opts.mood, voice: opts.voice, personality: opts.personality,
+                  timeout: opts.timeout, placeholder: opts.placeholder, image: image, image_alt: opts.imageAlt,
+                  buttons: opts.buttons ? normButtons(opts.buttons) : undefined };
+      return self._send(req, function (e) {
+        if (e.event === "answer") return { value: e.value, button: e.button, text: e.text };
+        if (e.event === "closed") return null;
+      });
     });
   };
 

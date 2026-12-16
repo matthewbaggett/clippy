@@ -168,7 +168,17 @@ seconds after standard input ends.</p>
 <tr>
 <td><code>text</code></td>
 <td>string</td>
-<td>The words in the balloon.</td>
+<td>The words in the balloon. A <code>say</code> or an <code>ask</code> needs a <code>text</code>, an <code>image</code>, or both.</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td>string</td>
+<td>A picture in the balloon. See <a href="#images">Images</a>.</td>
+</tr>
+<tr>
+<td><code>image_alt</code></td>
+<td>string</td>
+<td>What the picture shows. A screen reader reads it.</td>
 </tr>
 <tr>
 <td><code>title</code></td>
@@ -331,6 +341,20 @@ request with none is a <code>yesno</code> question. A <code>buttons</code> quest
 A question holds at most 4 buttons.</p>
 <p><code>config</code> takes a JSON object of settings. It rejects unknown keys. Keys you leave out stay as
 they are. With no <code>config</code>, it only reads. See <a href="settings.html">Settings</a> for the keys.</p>
+<h3 id="images">Images</h3>
+<p>A <code>say</code> or an <code>ask</code> can show a picture. Put the picture in <code>image</code>, as a data URI or as plain
+base64. The core reads Portable Network Graphics (PNG), Joint Photographic Experts Group (JPEG), and Graphics Interchange Format (GIF). It shows the first frame of an animated GIF.</p>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;op&#34;</span><span class="p">:</span><span class="s2">&#34;say&#34;</span><span class="p">,</span><span class="nt">&#34;image&#34;</span><span class="p">:</span><span class="s2">&#34;data:image/png;base64,iVBORw0KGgo...&#34;</span><span class="p">,</span><span class="nt">&#34;image_alt&#34;</span><span class="p">:</span><span class="s2">&#34;The build graph&#34;</span><span class="p">}</span>
+</span></span></code></pre><p>The picture fills the balloon from edge to edge. It goes under the title and over the text. It
+keeps its shape, up to 220 logical pixels high. The core scales the picture to fill its box and
+crops the rest from the centre. The frame of the balloon crops the corners. With no text and no
+buttons, the picture is the whole balloon.</p>
+<p><img src="img/balloon-image.png" alt="A balloon with a picture over a question"></p>
+<p>The <code>image</code> field holds at most 8 MiB of text. The picture is at most 4096 pixels on each side.
+A picture that's too large, or that the core can't read, gives an <code>error</code> event. Then no balloon
+opens. A <code>say</code> with an image stays 2 seconds longer.</p>
+<p>The core can't load a file or a web address. A host reads the file and sends its bytes. The <code>clippy</code>
+command and <code>clippy.js</code> do this for you.</p>
 <h3 id="buttons">Buttons</h3>
 <p>A button has an id and a label. The reply names the button by its id. Three forms work.</p>
 <pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;id&#34;</span><span class="p">:</span> <span class="s2">&#34;main&#34;</span><span class="p">,</span> <span class="nt">&#34;label&#34;</span><span class="p">:</span> <span class="s2">&#34;Deploy main&#34;</span><span class="p">}</span>
@@ -550,7 +574,7 @@ the lines with the id <code>click</code>. <code>clippy listen</code> does this f
     
     <h2>On this page</h2>
     <ul>
-      <li class="l2"><a href="#the-socket">The socket</a></li><li class="l2"><a href="#talk-to-it-from-a-shell">Talk to it from a shell</a></li><li class="l2"><a href="#requests">Requests</a></li><li class="l3"><a href="#operations">Operations</a></li><li class="l3"><a href="#buttons">Buttons</a></li><li class="l3"><a href="#the-old-bridge-form">The old bridge form</a></li><li class="l2"><a href="#events">Events</a></li><li class="l3"><a href="#the-value-of-an-answer">The value of an answer</a></li><li class="l3"><a href="#closing-reasons">Closing reasons</a></li><li class="l3"><a href="#state">State</a></li><li class="l3"><a href="#who-gets-an-event">Who gets an event</a></li><li class="l3"><a href="#the-text-prompt">The text prompt</a></li><li class="l2"><a href="#a-session">A session</a></li>
+      <li class="l2"><a href="#the-socket">The socket</a></li><li class="l2"><a href="#talk-to-it-from-a-shell">Talk to it from a shell</a></li><li class="l2"><a href="#requests">Requests</a></li><li class="l3"><a href="#operations">Operations</a></li><li class="l3"><a href="#images">Images</a></li><li class="l3"><a href="#buttons">Buttons</a></li><li class="l3"><a href="#the-old-bridge-form">The old bridge form</a></li><li class="l2"><a href="#events">Events</a></li><li class="l3"><a href="#the-value-of-an-answer">The value of an answer</a></li><li class="l3"><a href="#closing-reasons">Closing reasons</a></li><li class="l3"><a href="#state">State</a></li><li class="l3"><a href="#who-gets-an-event">Who gets an event</a></li><li class="l3"><a href="#the-text-prompt">The text prompt</a></li><li class="l2"><a href="#a-session">A session</a></li>
     </ul>
     
   </aside>
