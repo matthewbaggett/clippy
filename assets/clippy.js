@@ -19,7 +19,7 @@
  * browser keeps audio locked until the user acts on the page, so the first click, tap or key
  * unlocks it, and a line that starts before that is dropped. Call clippy.unlockAudio() from
  * your own click handler to unlock it earlier. Settings: voice, voiceVolume (0 to 1),
- * voicePreset (clippy, pip, robot, villager), typewriter. Event: speak.
+ * voicePreset (clippy, pip, robot, villager, speech), typewriter. Event: speak.
  *
  * A release bundle ships the Microsoft art as separate files, one folder for each character.
  * The library loads the one in use, and no other. A page owner can also pass the files of a

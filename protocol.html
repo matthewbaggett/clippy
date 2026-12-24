@@ -208,7 +208,7 @@ seconds after standard input ends.</p>
 <tr>
 <td><code>voice</code></td>
 <td>string</td>
-<td>A voice: <code>clippy</code>, <code>pip</code>, <code>robot</code>, or <code>villager</code>. <code>off</code> mutes this balloon. Empty uses the setting.</td>
+<td>A voice: <code>clippy</code>, <code>pip</code>, <code>robot</code>, <code>villager</code>, or <code>speech</code>. <code>off</code> mutes this balloon. Empty uses the setting.</td>
 </tr>
 <tr>
 <td><code>personality</code></td>
@@ -402,7 +402,7 @@ same requests.</p>
 <tr>
 <td><code>speak</code></td>
 <td>A balloon starts to talk, and the voice is on</td>
-<td><code>id</code>, <code>speak</code> with <code>preset</code>, <code>ms</code>, and <code>blips</code>, or <code>text</code> and <code>gain</code> for the villager voice. With no <code>speak</code> payload and the reason <code>skipped</code>, the user skipped the typing, so stop the sound. See <a href="voice.html">Voice and typing</a></td>
+<td><code>id</code>, <code>speak</code> with <code>preset</code>, <code>ms</code>, and <code>blips</code>, or <code>text</code> and <code>gain</code> for a libbbb voice. With no <code>speak</code> payload and the reason <code>skipped</code>, the user skipped the typing, so stop the sound. See <a href="voice.html">Voice and typing</a></td>
 </tr>
 <tr>
 <td><code>closed</code></td>
@@ -503,7 +503,7 @@ same requests.</p>
 <p>When a client goes away, the daemon drops its balloons. It sends no event, because nobody
 remains to read it.</p>
 <h3 id="state">State</h3>
-<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;event&#34;</span><span class="p">:</span><span class="s2">&#34;state&#34;</span><span class="p">,</span><span class="nt">&#34;id&#34;</span><span class="p">:</span><span class="s2">&#34;2&#34;</span><span class="p">,</span><span class="nt">&#34;ok&#34;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&#34;state&#34;</span><span class="p">:{</span><span class="nt">&#34;visible&#34;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&#34;character&#34;</span><span class="p">:</span><span class="s2">&#34;Pip&#34;</span><span class="p">,</span><span class="nt">&#34;animation&#34;</span><span class="p">:</span><span class="s2">&#34;Rest&#34;</span><span class="p">,</span><span class="nt">&#34;pending&#34;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">&#34;protocol&#34;</span><span class="p">:</span><span class="mi">1</span><span class="p">}}</span>
+<pre class="chroma"><code><span class="line"><span class="cl"><span class="p">{</span><span class="nt">&#34;event&#34;</span><span class="p">:</span><span class="s2">&#34;state&#34;</span><span class="p">,</span><span class="nt">&#34;id&#34;</span><span class="p">:</span><span class="s2">&#34;2&#34;</span><span class="p">,</span><span class="nt">&#34;ok&#34;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&#34;state&#34;</span><span class="p">:{</span><span class="nt">&#34;visible&#34;</span><span class="p">:</span><span class="kc">true</span><span class="p">,</span><span class="nt">&#34;character&#34;</span><span class="p">:</span><span class="s2">&#34;Pip&#34;</span><span class="p">,</span><span class="nt">&#34;animation&#34;</span><span class="p">:</span><span class="s2">&#34;Rest&#34;</span><span class="p">,</span><span class="nt">&#34;pending&#34;</span><span class="p">:</span><span class="mi">0</span><span class="p">,</span><span class="nt">&#34;protocol&#34;</span><span class="p">:</span><span class="mi">1</span><span class="p">,</span><span class="nt">&#34;libbbb&#34;</span><span class="p">:</span><span class="kc">true</span><span class="p">}}</span>
 </span></span></code></pre><table>
 <thead>
 <tr>

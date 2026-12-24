@@ -172,7 +172,7 @@ leaving <code>voice</code> off.</p>
 <tr>
 <td><code>voicePreset</code></td>
 <td><code>clippy</code></td>
-<td><code>clippy</code>, <code>pip</code>, <code>robot</code>, or <code>villager</code>.</td>
+<td><code>clippy</code>, <code>pip</code>, <code>robot</code>, <code>villager</code>, or <code>speech</code>.</td>
 </tr>
 <tr>
 <td><code>typewriter</code></td>
@@ -183,16 +183,56 @@ leaving <code>voice</code> off.</p>
 </table>
 <p>The user changes these in the Voice tab. A host can hide them with the
 <a href="settings.html">policy</a>. The desktop flag <code>--no-audio</code>, or <code>CLIPPY_NO_AUDIO=1</code>, plays no sound.</p>
-<h2 id="the-villager-voice">The villager voice</h2>
-<p>The first three voices make one blip for every second letter. The <code>villager</code> voice is
-different. It says one short sound for each syllable of a word, in the style of a game
-villager. The same syllable always makes the same sound. The Go package <code>core/voice</code> makes it.</p>
+<h2 id="the-libbbb-voices">The libbbb voices</h2>
+<p>The first three voices make one blip for every second letter. Two more voices come from
+<a href="https://git.grey.ooo/packages/libbbb">libbbb</a>. Both say one sound for each syllable of a word.</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>villager</code></td>
+<td>The chopped babble of a game villager. The same syllable always makes the same sound</td>
+</tr>
+<tr>
+<td><code>speech</code></td>
+<td>Words that a listener can follow</td>
+</tr>
+</tbody>
+</table>
+<p><img src="img/voice-panel.png" alt="The Voice tab with libbbb"></p>
+<h3 id="where-the-library-comes-from">Where the library comes from</h3>
+<table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop</td>
+<td>The <code>bbb</code> command, beside the <code>clippy</code> program or on the <code>PATH</code>. A release has a <code>bbb</code> file for each <code>clippy</code> file. Keep the two names as they're, or rename the download to <code>bbb</code></td>
+</tr>
+<tr>
+<td>Browser</td>
+<td>The library is part of the module</td>
+</tr>
+</tbody>
+</table>
+<p>With no <code>bbb</code>, the two voices are off. The Voice tab says why. The three blip voices still
+work, and your choice of voice stays for later. Start Clippy again after you install <code>bbb</code>.</p>
+<p><img src="img/voice-panel-no-libbbb.png" alt="The Voice tab without libbbb"></p>
 <table>
 <thead>
 <tr>
 <th>Item</th>
 <th>Blip voices</th>
-<th>Villager</th>
+<th>libbbb voices</th>
 </tr>
 </thead>
 <tbody>
@@ -226,7 +266,7 @@ villager. The same syllable always makes the same sound. The Go package <code>co
 <p>The voice stops after 20 seconds of speech. The text keeps typing.</p>
 <h2 id="pacing">Pacing</h2>
 <p>The core types one letter every 36 ms with a blip voice. Pauses make it feel like speech.
-The villager voice sets its own pace.</p>
+A libbbb voice sets its own pace.</p>
 <table>
 <thead>
 <tr>
@@ -348,11 +388,11 @@ settings of the user.</p>
 </tr>
 <tr>
 <td><code>text</code></td>
-<td>The villager voice only: the visible text to say.</td>
+<td>A libbbb voice only: the visible text to say.</td>
 </tr>
 <tr>
 <td><code>gain</code></td>
-<td>The villager voice only: the volume from 0 to 1.</td>
+<td>A libbbb voice only: the volume from 0 to 1.</td>
 </tr>
 <tr>
 <td><code>blips[].at</code></td>
@@ -381,12 +421,12 @@ stops the sound.</p>
 <p>The browser has the helpers <code>clippyCore.synthSpeak(speakJSON)</code>, which makes the samples of any
 <code>speak</code> event, <code>clippyCore.synthesize(preset, blipsJSON)</code>, which makes blips only, and
 <code>clippyCore.voicePresets()</code>. The samples come as a <code>Float32Array</code> at <code>clippyCore.sampleRate</code>.
-In Go, call <code>core.SynthSpeak</code>.</p>
+In Go, call <code>core.SynthSpeak</code> with a <code>core.Voicer</code>.</p>
 <h2 id="try-it">Try it</h2>
 <pre class="chroma"><code><span class="line"><span class="cl">clippy voice <span class="nb">test</span> --preset robot
 </span></span></code></pre><p>The command turns the voice on for one line, says it, and puts the settings back.</p>
 <h2 id="credit">Credit</h2>
-<p>The villager voice is also original code, with a syllable table of its own. The blip recipe follows the idea of <a href="https://github.com/hakihakii/bibibobo">bibibobo</a>, an MIT
+<p>The libbbb voices are also original code. The blip recipe follows the idea of <a href="https://github.com/hakihakii/bibibobo">bibibobo</a>, an MIT
 project. Clippy ports the idea in Go and adds no dependency and no sound file. The personality
 lines are original.</p>
 
@@ -400,7 +440,7 @@ lines are original.</p>
     
     <h2>On this page</h2>
     <ul>
-      <li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#turn-it-on">Turn it on</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#the-villager-voice">The villager voice</a></li><li class="l2"><a href="#pacing">Pacing</a></li><li class="l2"><a href="#markup">Markup</a></li><li class="l2"><a href="#personality">Personality</a></li><li class="l2"><a href="#in-a-decision-tree">In a decision tree</a></li><li class="l2"><a href="#the-speak-event">The speak event</a></li><li class="l2"><a href="#try-it">Try it</a></li><li class="l2"><a href="#credit">Credit</a></li>
+      <li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#turn-it-on">Turn it on</a></li><li class="l2"><a href="#settings">Settings</a></li><li class="l2"><a href="#the-libbbb-voices">The libbbb voices</a></li><li class="l3"><a href="#where-the-library-comes-from">Where the library comes from</a></li><li class="l2"><a href="#pacing">Pacing</a></li><li class="l2"><a href="#markup">Markup</a></li><li class="l2"><a href="#personality">Personality</a></li><li class="l2"><a href="#in-a-decision-tree">In a decision tree</a></li><li class="l2"><a href="#the-speak-event">The speak event</a></li><li class="l2"><a href="#try-it">Try it</a></li><li class="l2"><a href="#credit">Credit</a></li>
     </ul>
     
   </aside>
