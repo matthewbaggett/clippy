@@ -165,7 +165,36 @@ next to the recipe or in <code>SRCDEST</code>. The names are in the header of th
 <pre class="chroma"><code><span class="line"><span class="cl"><span class="nb">cd</span> packaging/alpine/grey-clippy
 </span></span><span class="line"><span class="cl">git -C /path/to/win-tc archive --prefix<span class="o">=</span>win-tc/ -o win-tc-&lt;commit&gt;.tar.gz &lt;commit&gt;
 </span></span><span class="line"><span class="cl"><span class="nv">GREY_CLIPPY_NO_ART</span><span class="o">=</span><span class="m">1</span> abuild -r                <span class="c1"># no art package</span>
-</span></span></code></pre><h2 id="the-automatic-build">The automatic build</h2>
+</span></span></code></pre><h2 id="go-program-package-for-alpine">Go program package for Alpine</h2>
+<p><code>packaging/alpine/grey-clippy-go/APKBUILD</code> packages the Go program of this repository, for
+<code>aarch64</code> and <code>x86_64</code>. It installs <code>/usr/bin/clippy</code> and a menu entry. It holds the built-in
+character Pip and no other art. It installs beside <code>grey-clippy</code>, and the two share no file.
+The package starts nothing.</p>
+<p>Build it from a clean checkout, as root in an Alpine container:</p>
+<pre class="chroma"><code><span class="line"><span class="cl">docker run --rm -v <span class="s2">&#34;</span><span class="nv">$PWD</span><span class="s2">&#34;</span>:/src -w /src alpine:3.24 sh tools/build-alpine-go.sh
+</span></span></code></pre><p>The package lands in <code>alpine-out/</code>, signed with a throwaway key. Install it with
+<code>apk add --allow-untrusted</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Voice</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clippy, Pip, Robot</td>
+<td>The package alone</td>
+</tr>
+<tr>
+<td>Villager, Speech</td>
+<td>Also the <code>bbb</code> command of <a href="https://git.grey.ooo/packages/libbbb">libbbb</a></td>
+</tr>
+</tbody>
+</table>
+<p><code>libbbb</code> isn't in the package registry yet, so build it from its own repository. Neither
+job publishes either package.</p>
+<h2 id="the-automatic-build">The automatic build</h2>
 <p><code>.forgejo/workflows/ci.yml</code> runs on each pull request, each push to main, and each tag <code>v*</code>.</p>
 <table>
 <thead>
@@ -178,6 +207,10 @@ next to the recipe or in <code>SRCDEST</code>. The names are in the header of th
 <tr>
 <td><code>check</code></td>
 <td>Wiring, ShellCheck, the PKGBUILD syntax, the Python syntax, and the tests of the cycle driver and of the tablet script</td>
+</tr>
+<tr>
+<td><code>alpine-go</code></td>
+<td>Builds <code>grey-clippy-go</code> for Alpine on <code>amd64</code> and <code>arm64</code>. Keeps the files with the run</td>
 </tr>
 <tr>
 <td><code>packages</code></td>
@@ -212,7 +245,7 @@ nobody sets <code>publish</code> to <code>yes</code> before that.</p>
     
     <h2>On this page</h2>
     <ul>
-      <li class="l2"><a href="#packages">Packages</a></li><li class="l2"><a href="#the-art-is-an-owner-decision">The art is an owner decision</a></li><li class="l2"><a href="#build">Build</a></li><li class="l3"><a href="#alpine">Alpine</a></li><li class="l2"><a href="#the-automatic-build">The automatic build</a></li>
+      <li class="l2"><a href="#packages">Packages</a></li><li class="l2"><a href="#the-art-is-an-owner-decision">The art is an owner decision</a></li><li class="l2"><a href="#build">Build</a></li><li class="l3"><a href="#alpine">Alpine</a></li><li class="l2"><a href="#go-program-package-for-alpine">Go program package for Alpine</a></li><li class="l2"><a href="#the-automatic-build">The automatic build</a></li>
     </ul>
     
   </aside>
